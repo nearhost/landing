@@ -11,6 +11,8 @@ Needs Nearhost 0.10.0 or later; `--on` needs 0.16.0. Run `nearhost update` to ge
 
 A coding agent on a server starts a dev server, or a page of sketches, and tells you it is at `localhost` and a port. That is the server's localhost, not yours. With Nearhost, the agent asks to forward that one port, and once you allow it the page opens in your own browser while the agent works.
 
+For the plain-SSH version of the problem, see [Claude Code shows a localhost URL you can't open](/docs/guides/claude-code-localhost-url/).
+
 New to Nearhost? [Install it](/docs/getting-started/install/) and [add a server](/docs/getting-started/add-a-server/) first.
 
 ## 1. Give your agent the skill

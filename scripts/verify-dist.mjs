@@ -710,6 +710,7 @@ const newGuides = [
   'esp32-boards-in-the-browser',
   'review-claude-code-plans',
   'agent-browser-previews',
+  'claude-code-localhost-url',
 ];
 const llmsFile = join(dist, 'llms.txt');
 const llmsText = existsSync(llmsFile) ? readFileSync(llmsFile, 'utf8') : '';
