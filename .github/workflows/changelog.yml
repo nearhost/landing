@@ -1,0 +1,70 @@
+name: changelog
+
+# Drafts friendly notes for Nearhost releases with Claude and opens a pull request with them.
+# nearhost/nearhost's release workflow dispatches nearhost-release when a release is published; the
+# Actions tab runs it by hand for one release, a list, or "missing" (every release with no
+# notes yet). A dispatch and "missing" never overwrite notes on main or in an open pull request;
+# naming a release by hand redrafts it and replaces its branch.
+on:
+  repository_dispatch:
+    types: [nearhost-release]
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: A version, a comma-separated list, or missing
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read # the draft step lists open changelog pull requests
+  id-token: write # Workload Identity Federation for the Anthropic API
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          # The read-only token, and not kept in .git/config: npm ci and the draft step run
+          # third-party code and model output, so the write-capable App token must not exist yet.
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: ./.github/actions/changelog-setup
+      # Inputs reach the shell through env, never through interpolation.
+      - name: Draft the notes
+        env:
+          VERSIONS: ${{ github.event.client_payload.version || inputs.versions }}
+          TRIGGER: ${{ github.event_name == 'repository_dispatch' && 'dispatch' || 'manual' }}
+          # Read-only: this step runs model output and a third-party SDK. Only the next step writes.
+          GITHUB_TOKEN: ${{ github.token }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+        run: npm run changelog:draft -- --versions "$VERSIONS" --trigger "$TRIGGER"
+      # The App's token, unlike GITHUB_TOKEN, starts CI and the preview on the pull request.
+      - name: Mint App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NH_APP_PRIVATE_KEY }}
+          owner: nearhost
+          repositories: landing
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          # Only this step can push: git gets the App token here, after drafting is done.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash .github/scripts/changelog-pr.sh
