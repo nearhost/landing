@@ -22,5 +22,6 @@ pnpm-debug.log*
 !**/docs/
 
 # local scratch
+.tmp/
 .superpowers/
 .lighthouseci/
