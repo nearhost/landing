@@ -21,6 +21,9 @@ pnpm-debug.log*
 # Some global gitignores exclude "docs"; the Starlight content collection must be tracked.
 !**/docs/
 
+# the changelog drafting step's hand-off to the pull request step
+changelog-run.json
+
 # local scratch
 .tmp/
 .superpowers/
