@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { lastModified, sourcesFor } from './lastmod.mjs';
 
 test('maps the landing page to its components', () => {
@@ -51,8 +52,12 @@ test('an index page is dated by its index.md', () => {
   ]);
 });
 
-test('the changelog page is dated by its release notes', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'changelog-'));
+test('the changelog page is dated by its release notes', (t) => {
+  // Scratch goes in the repo's git-ignored .tmp/, not the system temp directory.
+  const root = fileURLToPath(new URL('../../.tmp/', import.meta.url));
+  mkdirSync(root, { recursive: true });
+  const dir = mkdtempSync(join(root, 'changelog-'));
+  t.after(() => rmSync(dir, { recursive: true }));
   writeFileSync(join(dir, '.gitkeep'), '');
   assert.deepEqual(sourcesFor('docs/changelog/', dir), []);
   writeFileSync(join(dir, '0.1.0.md'), '');
@@ -61,5 +66,4 @@ test('the changelog page is dated by its release notes', () => {
     join(dir, '0.1.0.md'),
     join(dir, '0.2.0.md'),
   ]);
-  rmSync(dir, { recursive: true });
 });

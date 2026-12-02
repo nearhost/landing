@@ -618,7 +618,11 @@ if (existsSync(changelogPage)) {
     (html.match(/<h1[\s>]/g) ?? []).length === 1,
     'the changelog page must have exactly one h1',
   );
-  check(/<title>[^<]*Changelog/.test(html), 'the changelog page <title> must contain "Changelog"');
+  const titles = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => decodeEntities(m[1]));
+  check(
+    titles.length === 1 && titles[0] === "Changelog: what's new in each Nearhost release",
+    `the changelog page needs one <title>, "Changelog: what's new in each Nearhost release"; found ${JSON.stringify(titles)}`,
+  );
   const description = decodeEntities(
     html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
   );

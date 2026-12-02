@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   checkVersionIds,
   compareVersions,
@@ -11,6 +11,13 @@ import {
   releaseAnchor,
   releaseUrl,
 } from './changelog.mjs';
+
+// Scratch directories go in the repo's git-ignored .tmp/, not the system temp directory.
+const scratchRoot = fileURLToPath(new URL('../../.tmp/', import.meta.url));
+const scratch = () => {
+  mkdirSync(scratchRoot, { recursive: true });
+  return mkdtempSync(join(scratchRoot, 'changelog-'));
+};
 
 test('compareVersions orders by number, not by text', () => {
   assert.ok(compareVersions('0.9.0', '0.10.0') < 0);
@@ -45,7 +52,7 @@ test('checkVersionIds rejects a file whose version does not match its name', () 
 });
 
 test('hasChangelog is true only once the directory holds a Markdown file', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'changelog-'));
+  const dir = scratch();
   try {
     assert.equal(hasChangelog(dir), false);
     writeFileSync(join(dir, '.gitkeep'), '');
@@ -58,5 +65,5 @@ test('hasChangelog is true only once the directory holds a Markdown file', () =>
 });
 
 test('hasChangelog is false for a directory that does not exist', () => {
-  assert.equal(hasChangelog(join(tmpdir(), 'no-such-changelog-dir')), false);
+  assert.equal(hasChangelog(join(scratchRoot, 'no-such-changelog-dir')), false);
 });
