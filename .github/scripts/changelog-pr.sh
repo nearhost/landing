@@ -32,9 +32,10 @@ if [ "${DRY_RUN:-}" != 1 ]; then
 fi
 
 if [ "$existing" = true ]; then
-  # Put main's copy back, move to the pull request's branch, then lay the drafts over it.
-  run_step git stash push --include-untracked -- src/content/changelog
-  run_step git stash drop
+  # Put main's copy back, move to the pull request's branch, then lay the drafts over it. The
+  # drafts were copied out above. Unlike a stash, this can't fail when nothing changed.
+  run_step git checkout -- src/content/changelog
+  run_step git clean -fd -- src/content/changelog
   run_step git fetch origin "$branch"
   run_step git switch --track "origin/$branch"
   run_step cp "$drafts"/*.md src/content/changelog/
@@ -52,9 +53,21 @@ if [ "$existing" = true ]; then
   fi
   run_step gh pr comment "$number" --body-file "$body_file"
 else
-  # A branch of this name can only be left from a closed pull request, so replacing it is safe.
+  # The drafting step found no open pull request holding these releases, but one could still
+  # use this branch name without holding them. The push below replaces the branch, so stop
+  # rather than drop that pull request's notes. A branch left from a closed one is safe to replace.
+  if [ "${DRY_RUN:-}" = 1 ]; then
+    echo "+ gh pr list --head $branch --state open --json number --jq length"
+  elif [ "$(gh pr list --head "$branch" --state open --json number --jq length)" -gt 0 ]; then
+    echo "::error::An open pull request already uses $branch. Merge or close it, or redraft its releases by name."
+    exit 1
+  fi
   run_step git switch -c "$branch"
   run_step git add src/content/changelog
+  if [ "${DRY_RUN:-}" != 1 ] && git diff --cached --quiet; then
+    echo "The drafted notes match main's, so there is nothing to open"
+    exit 0
+  fi
   run_step git commit -m "$title"
   run_step git push --force origin "$branch"
   run_step gh pr create --base main --head "$branch" --title "$title" --body-file "$body_file"

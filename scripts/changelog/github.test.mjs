@@ -94,7 +94,7 @@ const ours = { full_name: 'nearhost/landing' };
 test('openPrBranches maps each version in an open notes pull request to its branch', async () => {
   const get = fakeGet({
     '/repos/nearhost/landing/pulls?state=open&per_page=100': [
-      { number: 70, head: { ref: 'notes/backfill', repo: ours } },
+      { number: 70, head: { ref: 'notes/0.1.0-0.1.1', repo: ours } },
       { number: 71, head: { ref: 'seo-page-titles', repo: ours } },
       { number: 72, head: { ref: 'changelog/2-draft', repo: ours } },
     ],
@@ -107,8 +107,8 @@ test('openPrBranches maps each version in an open notes pull request to its bran
   assert.deepEqual(
     await openPrBranches(get),
     new Map([
-      ['0.1.0', 'notes/backfill'],
-      ['0.1.1', 'notes/backfill'],
+      ['0.1.0', 'notes/0.1.0-0.1.1'],
+      ['0.1.1', 'notes/0.1.0-0.1.1'],
     ]),
   );
   assert.ok(!get.calls.some((path) => path.includes('/pulls/72/')));
@@ -176,7 +176,7 @@ test('openPrBranches ignores notes branches on forks', async () => {
   const get = fakeGet({
     '/repos/nearhost/landing/pulls?state=open&per_page=100': [
       { number: 80, head: { ref: 'notes/0.2.0', repo: { full_name: 'someone/landing' } } },
-      { number: 81, head: { ref: 'notes/backfill', repo: null } },
+      { number: 81, head: { ref: 'notes/0.1.0-0.1.1', repo: null } },
       { number: 82, head: { ref: 'notes/0.3.0', repo: ours } },
     ],
     '/repos/nearhost/landing/pulls/82/files?per_page=100': [
@@ -223,4 +223,49 @@ test('collectChanges drafts from pull request bodies without the cubic summary',
   });
   const [change] = await collectChanges(get, '0.1.0', '0.2.0');
   assert.equal(change?.pr?.body, 'Adds x.');
+});
+
+test('collectChanges reads pull requests a few at a time, once each, in commit order', async () => {
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const subjects = [...numbers.map((n) => `feat: change ${n} (#${n})`), 'fix: again (#3)'];
+  let running = 0;
+  let most = 0;
+  /** @type {string[]} */
+  const calls = [];
+  /** @type {import('./github.mjs').GitHubGet} */
+  const get = async (path) => {
+    if (path === '/repos/nearhost/nearhost/compare/v0.1.0...v0.2.0') {
+      return { total_commits: subjects.length, commits: subjects.map((s) => commit(s)) };
+    }
+    calls.push(path);
+    running += 1;
+    most = Math.max(most, running);
+    const number = Number(path.split('/').at(-1));
+    // Later pull requests answer first, so order can't come from arrival.
+    await new Promise((resolve) => setTimeout(resolve, (11 - number) * 2));
+    running -= 1;
+    return { title: `PR ${number}`, body: '' };
+  };
+  const changes = await collectChanges(get, '0.1.0', '0.2.0');
+  assert.deepEqual(
+    changes.map(({ subject, pr }) => [subject, pr?.title]),
+    subjects.map((subject) => [subject, `PR ${/#(\d+)/.exec(subject)?.[1]}`]),
+  );
+  assert.equal(calls.length, numbers.length);
+  assert.equal(most, 4);
+});
+
+test('collectChanges fails when a pull request read fails other than with a 404', async () => {
+  /** @type {import('./github.mjs').GitHubGet} */
+  const get = async (path) => {
+    if (path === '/repos/nearhost/nearhost/compare/v0.1.0...v0.2.0') {
+      return {
+        total_commits: 3,
+        commits: [commit('feat: a (#1)'), commit('feat: b (#2)'), commit('feat: c (#3)')],
+      };
+    }
+    if (path.endsWith('/pulls/2')) throw new GitHubError(502, path);
+    return { title: 'x', body: '' };
+  };
+  await assert.rejects(collectChanges(get, '0.1.0', '0.2.0'), /502/);
 });
