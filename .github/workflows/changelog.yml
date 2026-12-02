@@ -60,6 +60,8 @@ jobs:
           private-key: ${{ secrets.NH_APP_PRIVATE_KEY }}
           owner: nearhost
           repositories: landing
+          permission-contents: write
+          permission-pull-requests: write
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}

@@ -87,26 +87,51 @@ const prNumber = /\(#(\d+)\)/g;
 export async function collectChanges(get, base, version) {
   const commits =
     base === null ? await firstReleaseCommits(get, version) : await compare(get, base, version);
-  /** @type {Map<string, Promise<Change['pr']>>} */
-  const prs = new Map();
-  /** @type {Change[]} */
-  const changes = [];
+  /** @type {{ change: Change, number: string | undefined }[]} */
+  const found = [];
   for (const { commit, parents } of commits) {
     if (parents.length > 1) continue;
     const [subject = '', ...rest] = commit.message.split('\n');
     if (releaseChore.test(subject)) continue;
-    /** @type {Change} */
-    const change = { subject, body: rest.join('\n').trim() };
     // The last number is the pull request that made the commit; a revert quotes the one it undoes.
     const number = [...subject.matchAll(prNumber)].at(-1)?.[1];
-    if (number) {
-      if (!prs.has(number)) prs.set(number, readPr(get, number));
-      const pr = await prs.get(number);
-      if (pr) change.pr = pr;
-    }
-    changes.push(change);
+    found.push({ change: { subject, body: rest.join('\n').trim() }, number });
   }
-  return changes;
+  // Each pull request is read once, a few at a time: one by one, a long backfill spends minutes
+  // on requests before drafting starts.
+  const numbers = [...new Set(found.flatMap(({ number }) => number ?? []))];
+  const read = await mapLimit(numbers, prReads, (number) => readPr(get, number));
+  const prs = new Map(numbers.map((number, i) => [number, read[i]]));
+  return found.map(({ change, number }) => {
+    const pr = number ? prs.get(number) : undefined;
+    return pr ? { ...change, pr } : change;
+  });
+}
+
+/** How many pull requests collectChanges reads at once. */
+const prReads = 4;
+
+/**
+ * Maps each item through `fn` with at most `limit` calls running at once, keeping the items'
+ * order. Rejects with the first error.
+ * @template T, R
+ * @param {T[]} items
+ * @param {number} limit
+ * @param {(item: T) => Promise<R>} fn
+ * @returns {Promise<R[]>}
+ */
+async function mapLimit(items, limit, fn) {
+  /** @type {R[]} */
+  const results = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(/** @type {T} */ (items[i]));
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
 }
 
 /**
