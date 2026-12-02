@@ -50,3 +50,16 @@ test('an index page is dated by its index.md', () => {
     'src/content/docs/docs/coding-agents/index.md',
   ]);
 });
+
+test('the changelog page is dated by its release notes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'changelog-'));
+  writeFileSync(join(dir, '.gitkeep'), '');
+  assert.deepEqual(sourcesFor('docs/changelog/', dir), []);
+  writeFileSync(join(dir, '0.1.0.md'), '');
+  writeFileSync(join(dir, '0.2.0.md'), '');
+  assert.deepEqual(sourcesFor('docs/changelog/', dir).sort(), [
+    join(dir, '0.1.0.md'),
+    join(dir, '0.2.0.md'),
+  ]);
+  rmSync(dir, { recursive: true });
+});
