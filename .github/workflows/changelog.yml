@@ -29,19 +29,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # The App's token, unlike GITHUB_TOKEN, starts CI and the preview on the pull request.
-      - name: Mint App token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.NH_APP_CLIENT_ID }}
-          private-key: ${{ secrets.NH_APP_PRIVATE_KEY }}
-          owner: nearhost
-          repositories: landing
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
-          token: ${{ steps.app-token.outputs.token }}
+          # The read-only token, and not kept in .git/config: npm ci and the draft step run
+          # third-party code and model output, so the write-capable App token must not exist yet.
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
@@ -58,8 +51,20 @@ jobs:
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
         run: npm run changelog:draft -- --versions "$VERSIONS" --trigger "$TRIGGER"
+      # The App's token, unlike GITHUB_TOKEN, starts CI and the preview on the pull request.
+      - name: Mint App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NH_APP_PRIVATE_KEY }}
+          owner: nearhost
+          repositories: landing
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-        run: bash .github/scripts/changelog-pr.sh
+        run: |
+          # Only this step can push: git gets the App token here, after drafting is done.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash .github/scripts/changelog-pr.sh
