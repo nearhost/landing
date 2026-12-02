@@ -140,6 +140,24 @@ async function compare(get, base, version) {
   return commits;
 }
 
+const cubicStart = '<!-- This is an auto-generated description by cubic. -->';
+const cubicEnd = '<!-- End of auto-generated description by cubic. -->';
+
+/**
+ * A pull request body without the summary the cubic reviewer adds to it, which repeats the
+ * description and brings links and vendor names Claude would only have to leave out. A summary
+ * with no end marker is cut to the end of the body.
+ * @param {string} body
+ * @returns {string}
+ */
+export function withoutCubicSummary(body) {
+  const start = body.indexOf(cubicStart);
+  if (start === -1) return body;
+  const end = body.indexOf(cubicEnd, start);
+  const after = end === -1 ? '' : body.slice(end + cubicEnd.length);
+  return `${body.slice(0, start).trimEnd()}\n\n${after.trimStart()}`.trim();
+}
+
 /**
  * A pull request's title and body, or undefined when the number isn't a pull request.
  * @param {GitHubGet} get
@@ -151,7 +169,7 @@ async function readPr(get, number) {
     const { title, body } = /** @type {{ title: string, body: string | null }} */ (
       await get(`${source}/pulls/${number}`)
     );
-    return { title, body: body ?? '' };
+    return { title, body: withoutCubicSummary(body ?? '') };
   } catch (error) {
     if (error instanceof GitHubError && error.status === 404) return undefined;
     throw error;
@@ -160,17 +178,23 @@ async function readPr(get, number) {
 
 /**
  * Each release whose notes sit in an open notes pull request on nearhost/landing, and its
- * branch. Only `notes/` branches count: `changelog/` is for hand-made work on the page itself.
+ * branch. Only `notes/` branches on the repo count: `changelog/` is for hand-made work on the
+ * page itself.
  * @param {GitHubGet} get
  * @returns {Promise<Map<string, string>>}
  */
 export async function openPrBranches(get) {
-  const pulls = /** @type {{ number: number, head: { ref: string } }[]} */ (
-    await get(`${landing}/pulls?state=open&per_page=100`)
-  );
+  const pulls =
+    /** @type {{ number: number, head: { ref: string, repo: { full_name: string } | null } }[]} */ (
+      await get(`${landing}/pulls?state=open&per_page=100`)
+    );
   /** @type {Map<string, string>} */
   const branches = new Map();
-  for (const pull of pulls.filter(({ head }) => head.ref.startsWith('notes/'))) {
+  // A fork's branch can share a name, so only branches on nearhost/landing itself count.
+  const ours = pulls.filter(
+    ({ head }) => head.repo?.full_name === 'nearhost/landing' && head.ref.startsWith('notes/'),
+  );
+  for (const pull of ours) {
     const files = /** @type {{ filename: string }[]} */ (
       await get(`${landing}/pulls/${pull.number}/files?per_page=100`)
     );

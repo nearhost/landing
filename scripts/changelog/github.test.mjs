@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectChanges, GitHubError, listReleases, openPrBranches } from './github.mjs';
+import {
+  collectChanges,
+  GitHubError,
+  listReleases,
+  openPrBranches,
+  withoutCubicSummary,
+} from './github.mjs';
 
 /**
  * @param {Record<string, unknown>} responses
@@ -83,12 +89,14 @@ test('collectChanges reads every commit up to the first release, oldest first', 
   );
 });
 
+const ours = { full_name: 'nearhost/landing' };
+
 test('openPrBranches maps each version in an open notes pull request to its branch', async () => {
   const get = fakeGet({
     '/repos/nearhost/landing/pulls?state=open&per_page=100': [
-      { number: 70, head: { ref: 'notes/backfill' } },
-      { number: 71, head: { ref: 'seo-page-titles' } },
-      { number: 72, head: { ref: 'changelog/2-draft' } },
+      { number: 70, head: { ref: 'notes/backfill', repo: ours } },
+      { number: 71, head: { ref: 'seo-page-titles', repo: ours } },
+      { number: 72, head: { ref: 'changelog/2-draft', repo: ours } },
     ],
     '/repos/nearhost/landing/pulls/70/files?per_page=100': [
       { filename: 'src/content/changelog/0.1.0.md' },
@@ -162,4 +170,57 @@ test('listReleases leaves out draft releases', async () => {
     (await listReleases(get)).map(({ version }) => version),
     ['0.2.0'],
   );
+});
+
+test('openPrBranches ignores notes branches on forks', async () => {
+  const get = fakeGet({
+    '/repos/nearhost/landing/pulls?state=open&per_page=100': [
+      { number: 80, head: { ref: 'notes/0.2.0', repo: { full_name: 'someone/landing' } } },
+      { number: 81, head: { ref: 'notes/backfill', repo: null } },
+      { number: 82, head: { ref: 'notes/0.3.0', repo: ours } },
+    ],
+    '/repos/nearhost/landing/pulls/82/files?per_page=100': [
+      { filename: 'src/content/changelog/0.3.0.md' },
+    ],
+  });
+  assert.deepEqual(await openPrBranches(get), new Map([['0.3.0', 'notes/0.3.0']]));
+  assert.ok(!get.calls.some((path) => /\/pulls\/8[01]\//.test(path)));
+});
+
+const cubicStart = '<!-- This is an auto-generated description by cubic. -->';
+const cubicEnd = '<!-- End of auto-generated description by cubic. -->';
+
+test('withoutCubicSummary removes the summary cubic adds and keeps the rest', () => {
+  const body = [
+    'Adds x.',
+    '',
+    cubicStart,
+    '---',
+    '## Summary by cubic',
+    'Adds x, reviewed at https://cubic.dev.',
+    cubicEnd,
+    '',
+    'Tests: go test.',
+  ].join('\n');
+  assert.equal(withoutCubicSummary(body), 'Adds x.\n\nTests: go test.');
+  assert.equal(withoutCubicSummary('Adds x.\n\n---\n\nMore.'), 'Adds x.\n\n---\n\nMore.');
+  assert.equal(
+    withoutCubicSummary(`Adds x.\n\n${cubicStart}\n## Summary by cubic\nCut.`),
+    'Adds x.',
+  );
+});
+
+test('collectChanges drafts from pull request bodies without the cubic summary', async () => {
+  const get = fakeGet({
+    '/repos/nearhost/nearhost/compare/v0.1.0...v0.2.0': {
+      total_commits: 1,
+      commits: [commit('feat: x (#12)')],
+    },
+    '/repos/nearhost/nearhost/pulls/12': {
+      title: 'feat: x',
+      body: `Adds x.\n\n${cubicStart}\n## Summary by cubic\n${cubicEnd}`,
+    },
+  });
+  const [change] = await collectChanges(get, '0.1.0', '0.2.0');
+  assert.equal(change?.pr?.body, 'Adds x.');
 });

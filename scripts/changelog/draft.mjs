@@ -62,8 +62,9 @@ async function main() {
     if (!values.stdout) writeRun({ versions });
     return;
   }
-  // Chosen before drafting, so a run that can't be placed spends nothing.
-  const { branch, existing } = chooseBranch(versions, openPrs);
+  // Chosen before drafting, so a run that can't be placed spends nothing. Printing the notes
+  // places nothing, so --stdout skips it.
+  const placement = values.stdout ? null : chooseBranch(versions, openPrs);
 
   const anthropic = new Anthropic();
   /** @type {import('./notes.mjs').NotesClient} */
@@ -82,6 +83,8 @@ async function main() {
     }
     return;
   }
+  if (!placement) throw new Error('No branch chosen');
+  const { branch, existing } = placement;
   /** @type {Map<string, import('./scan.mjs').Finding[]>} */
   const findings = new Map();
   for (const { version, date, notes } of drafts) {
