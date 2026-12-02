@@ -56,11 +56,16 @@ else
   # The drafting step found no open pull request holding these releases, but one could still
   # use this branch name without holding them. The push below replaces the branch, so stop
   # rather than drop that pull request's notes. A branch left from a closed one is safe to replace.
+  # Assigned on its own line so a failed gh stops the script under set -e; inside the test it
+  # would only make the comparison fail and let the push go ahead.
   if [ "${DRY_RUN:-}" = 1 ]; then
     echo "+ gh pr list --head $branch --state open --json number --jq length"
-  elif [ "$(gh pr list --head "$branch" --state open --json number --jq length)" -gt 0 ]; then
-    echo "::error::An open pull request already uses $branch. Merge or close it, or redraft its releases by name."
-    exit 1
+  else
+    open=$(gh pr list --head "$branch" --state open --json number --jq length)
+    if [ "$open" -gt 0 ]; then
+      echo "::error::An open pull request already uses $branch. Merge or close it, or redraft its releases by name."
+      exit 1
+    fi
   fi
   run_step git switch -c "$branch"
   run_step git add src/content/changelog
