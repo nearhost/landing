@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-For a step-by-step walk-through, see [Open a coding agent's localhost preview in your browser](/docs/guides/agent-browser-previews/).
+For a step-by-step walk-through, see [Open a coding agent's localhost preview in your browser](/docs/guides/agent-browser-previews/). If Claude Code gave you a `localhost` address that does not open, see [Claude Code shows a localhost URL you can't open](/docs/guides/claude-code-localhost-url/).
 
 With the [`nearhost` skill installed](/docs/coding-agents/#install-the-skill), an agent on a server can start a dev server, but you cannot see it in your browser until its port is forwarded to your laptop. With a passthrough, the agent asks Nearhost to forward that one port for the rest of the session, and you approve it first. The preview then opens on your laptop. It works for any HTTP dev server, whatever it is built with, as long as the page loads everything from that one port. Needs Nearhost 0.10.0 or later; an older Nearhost answers without passthrough, and the agent tells you to update it.
 
