@@ -8,7 +8,7 @@ sidebar:
 
 Nearhost normally serves your projects to the machine it runs on. Networked mode lets one core serve them to other devices too: a tablet, a second laptop, a phone. The core usually runs on an always-on machine, such as a desktop or a home server. Paired devices on your local network or your VPN open Nearhost's web app and your projects at real HTTPS names.
 
-Networked mode is off by default. It is for private networks only: a home or office LAN, or a VPN such as Tailscale. Nearhost refuses an `allow` range wider than a private one, so a core is never open to the whole internet. Don't try to expose it there.
+Networked mode is off by default. It is for private networks only: a home or office LAN, or a VPN such as Tailscale. Nearhost refuses a very wide `allow` range, so a core is never open to the whole internet. Don't try to expose it there.
 
 If you leave it off, nothing changes. Projects keep their `.test` names, and the core serves only the machine it runs on.
 
@@ -30,7 +30,7 @@ The pages in this section follow the order you do things in:
 4. Pair each device with `nearhost pair`.
 5. Install the web app on the device.
 
-Each step has its own page, and the pages are added to this section one at a time.
+Each step gets its own page: turning it on, names, certificates, pairing and the web app.
 
 ## One name everywhere
 
