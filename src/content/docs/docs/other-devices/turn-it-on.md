@@ -173,4 +173,4 @@ The core checks the section when it reads the file. A problem is reported with t
 - `allow entry "0.0.0.0/0" is too wide: a range must be /8 or narrower, so a core is never open to the whole internet`: narrow the range. For an IPv6 range the limit is `/7`.
 - `project "shop": nearhost.lab.example.com is Nearhost's own page on the network; choose another name`: the project's alias or one of its route hosts is `nearhost.<domain>`. Change it.
 
-A device that isn't paired gets nothing, so the next steps are [names](/docs/other-devices/names/), [certificates](/docs/other-devices/certificates/) and pairing.
+A device that isn't paired gets nothing, so the next steps are [names](/docs/other-devices/names/), [certificates](/docs/other-devices/certificates/) and [pairing](/docs/other-devices/pairing/).
