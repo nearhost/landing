@@ -24,7 +24,7 @@ Your iPad or phone can now open your dev servers over your own network. Pair it 
 
 ### Improved
 
-- **Clearer messages.** Errors, warnings and notes now look the same everywhere: in the terminal, the interface, the core log, Nearhost's pages and doctor. Each says what went wrong and why, with the fix as steps. Commands sit on their own lines, so you can copy them easily.
+- **Clearer messages.** Errors, warnings and notes now look the same everywhere: in the terminal, the interface, the background Nearhost's log, Nearhost's pages and doctor. Each says what went wrong and why, with the fix as steps. Commands sit on their own lines, so you can copy them easily.
 - **Alerts and toasts in the interface.** An error from something you just did opens an alert box, and `c` copies its first command. Background problems appear as toasts instead.
 - **Clean crash reports.** If Nearhost crashes, it restores your terminal and points you to a crash file to attach to an issue.
 - **Tidier server panels.** Server panels show a short count of what coding agents have open. The first-run screen steps aside while anything is open.
@@ -168,10 +168,6 @@ Nearhost now runs on Windows. Install it on a Windows laptop and open dev server
 - The Windows app is unsigned. SmartScreen may warn you the first time, and Smart App Control can block it on some machines.
 - For coding agents on a server to reach a Windows laptop, the server needs curl 7.55 or later. A server with an older Nearhost skill or plugin needs to update it first.
 
-### Improved
-
-- The documentation now says that on servers with a private runtime folder, such as Fedora and its relatives, Nearhost also keeps its agent socket in a `nearhost` folder there, not only in `~/.nearhost`.
-
 [Full changelog on GitHub](https://github.com/nearhost/nearhost/releases/tag/v0.13.0)
 
 ## 0.12.0 (17 November 2026)
@@ -228,7 +224,7 @@ Coding agents working on a server can now ask Nearhost to open one of its ports 
 - When a coding agent such as Claude Code or Codex asks to open a server port on your laptop, Nearhost shows a box with Yes, No and Always allow. Press `p` to answer the oldest waiting request. Home shows how many requests are waiting.
 - Always allow lets that coding agent open ports on that server later without asking. It is not offered when Nearhost can't tell which coding agent is asking.
 - The server panel lists the passthroughs open on that server and the coding agents you have always allowed. Press `tab` to select them, then `x` to close a passthrough or stop always allowing a coding agent.
-- Home shows open passthroughs per server, such as `apollo 2 · mini 1`.
+- Home shows open passthroughs per server, such as `devbox 2 · mini 1`.
 - The Nearhost skill can open a dev server's port in your laptop browser with `nearhost.sh passthrough <port>`. In Claude Code, its passthroughs close when the session ends.
 - A passthrough closes by itself when you disconnect or remove its server, when the server has been away for 10 minutes, or when nothing has answered on the port for 5 minutes. Nearhost tells you why it closed.
 
@@ -324,7 +320,6 @@ Opening `https://localhost` now works as soon as Nearhost is running, even befor
 
 - With no projects, `https://localhost` used to refuse the connection even though Nearhost showed the proxy as running. It now shows the Nearhost page from startup, and keeps showing it after your last project stops. `http://localhost` redirects to it.
 - On the first-run screen, the Nearhost mark no longer looks stretched in terminals with a tall line height. Nearhost now draws a shorter version of the mark there, so it keeps its shape.
-- The first-run screen has one blank line fewer before "Nothing to serve yet.".
 
 [Full changelog on GitHub](https://github.com/nearhost/nearhost/releases/tag/v0.7.1)
 
@@ -374,7 +369,6 @@ This release lets a project serve several web routes, each at several hosts, inc
 - A host another project already serves is refused with a clear message naming that project.
 - Port 80 now drops requests from other machines, and requests for hosts Nearhost doesn't serve, as port 443 already did.
 - DNS answers are cached, so the interface stays quick with many hosts.
-- Caddy no longer logs warnings every time the config reloads.
 
 ### Fixed
 
