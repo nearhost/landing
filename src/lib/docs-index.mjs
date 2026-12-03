@@ -11,6 +11,7 @@ import { twinPath } from './markdown-twin.mjs';
 export const sidebarGroups = [
   { label: 'Getting started', directory: 'docs/getting-started' },
   { label: 'Coding agents', directory: 'docs/coding-agents' },
+  { label: 'Other devices', directory: 'docs/other-devices' },
   { label: 'Concepts', directory: 'docs/concepts' },
   { label: 'Reference', directory: 'docs/reference' },
   { label: 'Troubleshooting', directory: 'docs/troubleshooting' },
