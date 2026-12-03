@@ -17,7 +17,7 @@ New to Nearhost? [Install it](/docs/getting-started/install/) and [add a server]
 
 - A Mac with Apple Silicon, Xcode's command line tools and Node 20 or later. These are serve-sim's own requirements; it does not run on Intel Macs.
 - That Mac added to Nearhost as a server.
-- For a tablet or phone, the Nearhost web app.
+- For a tablet or phone, the Nearhost [web app](/docs/other-devices/the-web-app/).
 
 ## 1. Start serve-sim on the Mac
 
@@ -44,7 +44,7 @@ Ask the agent to start serve-sim and show it to you. With the [skill installed](
 
 ## 3. Use it from a tablet
 
-Open the project from the web app on your tablet to get the Simulator's screen.
+Open the project from the [web app](/docs/other-devices/the-web-app/) on your tablet to get the Simulator's screen.
 
 serve-sim forwards keyboard commands to the Simulator, including `⌘⇧H` to go home, and you can swipe up from the bottom of the screen to go home too. Hold the option key to pinch.
 

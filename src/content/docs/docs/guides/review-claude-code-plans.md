@@ -9,7 +9,7 @@ sidebar:
 Needs Nearhost 0.11.0 or later; the web app needs 0.17.0. Run `nearhost update` to get it. See [CLI](/docs/reference/cli/#nearhost-update).
 :::
 
-Claude Code on a server writes a plan or a spec as a Markdown file. Reading it in the terminal means scrolling, and reading it anywhere else means copying it off the server. With Nearhost, Claude Code asks to show it, and the plan opens in your browser as a page. Open it on your laptop, or from the web app on a tablet.
+Claude Code on a server writes a plan or a spec as a Markdown file. Reading it in the terminal means scrolling, and reading it anywhere else means copying it off the server. With Nearhost, Claude Code asks to show it, and the plan opens in your browser as a page. Open it on your laptop, or from the [web app](/docs/other-devices/the-web-app/) on a tablet.
 
 New to Nearhost? [Install it](/docs/getting-started/install/) and [add a server](/docs/getting-started/add-a-server/) first.
 
