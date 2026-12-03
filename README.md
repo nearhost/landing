@@ -43,6 +43,10 @@ Once a day `.github/workflows/stats.yml` runs `scripts/collect-stats.mjs`, which
 
 Commits are conventional-commit titles with no body. Prettier and ESLint run on staged files before each commit. Copy stays in the components as plain text, labels are sentence case, and the landing page is dark only. Dependent pull requests are managed as a stack with the gh stack extension.
 
+## Security
+
+Security scanning is provided by [Snyk](https://snyk.io/) through its open source programme.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). Logo files for avatars and app icons are in [brand/](brand/).
