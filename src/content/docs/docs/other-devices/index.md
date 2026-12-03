@@ -16,7 +16,7 @@ If you leave it off, nothing changes. Projects keep their `.test` names, and the
 
 Three things:
 
-- A domain you control, such as `lab.example.com`. It doesn't have to be a public site. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca` and Pi-hole, dnsmasq or router DNS. Let's Encrypt can't issue for it. Nearhost serves names under it, like `nearhost.lab.example.com` for its own page.
+- A domain you control, such as `lab.example.com`. It doesn't have to be a public site. Nearhost serves names under it, like `nearhost.lab.example.com` for its own page. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca` and Pi-hole, dnsmasq or router DNS. Let's Encrypt can't issue for it.
 - A DNS answer that points `*.<domain>` at the machine running the core. Public DNS, a Pi-hole, Tailscale split DNS or your router can all do it.
 - A certificate for those names. Nearhost can get a Let's Encrypt certificate through Cloudflare DNS, or run its own local certificate authority and give each device a profile to trust.
 
