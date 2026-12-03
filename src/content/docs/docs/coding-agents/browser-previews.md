@@ -53,6 +53,28 @@ If no Nearhost reaches that machine, the skill falls back to forwarding the port
 
 A session can open passthroughs on several machines. When the session ends, Claude Code's `SessionEnd` hook closes all of them, within about 2.5 seconds. One it cannot close in time, because that host is unreachable, stays open until Nearhost drops that server's connection or you close it with `x` in the `passthroughs` panel. The same option works from `nearhost.ps1` on Windows; the host it runs on must be a Linux or macOS server.
 
+## On a networked core
+
+A [networked core](/docs/other-devices/) allows passthroughs of its own ports as well. An agent on the core's machine asks for a port it runs a dev server on, and you approve it as usual. A paired device, such as a tablet, can then open the preview, because the passthrough gets an HTTPS name:
+
+```text
+https://p5173-box.lab.example.com
+```
+
+The name is `p<port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a passthrough of the core's own port. See [Passthrough names](/docs/other-devices/names/#passthrough-names). The agent gives you this link as well as the laptop URL. A paired device opens it from the web app's Opened list with Open in browser. See [On a networked core](/docs/other-devices/the-web-app/#on-a-networked-core).
+
+If a project or another passthrough already forwards the port, a request for it is answered with that one, with no prompt. A link for another passthrough lasts only as long as that passthrough, so the agent asks again before giving it again.
+
+## On a laptop that isn't networked
+
+A laptop whose Nearhost isn't networked gives no passthrough for its own ports. The agent's request is refused with `agent.local-passthrough`:
+
+```text
+Nearhost on dev is not networked, so it gives no passthrough for its own ports; use http://localhost:5173/ as it is.
+```
+
+The agent then gives you the `localhost` URL as it is. It already works on that machine. To reach a dev server there from a tablet, [turn on networked mode](/docs/other-devices/turn-it-on/).
+
 ## When a passthrough ends
 
 A passthrough ends when any of these happens:

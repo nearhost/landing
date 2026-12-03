@@ -17,7 +17,7 @@ New to Nearhost? [Install it](/docs/getting-started/install/) and [add a server]
 
 - [Preflash installed](https://github.com/edcs/preflash#install) on the machine that builds the firmware. It runs on Apple Silicon Macs and x86_64 Linux.
 - That machine added to Nearhost as a server, unless it is your laptop.
-- For a tablet or phone, the Nearhost web app.
+- For a tablet or phone, the Nearhost [web app](/docs/other-devices/the-web-app/).
 
 ## 1. Start `preflash web`
 

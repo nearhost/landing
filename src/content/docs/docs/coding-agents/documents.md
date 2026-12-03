@@ -17,6 +17,10 @@ If the background Nearhost cannot open a browser, as when it runs outside your d
 
 With Always allow, the document opens in your browser at once, and Nearhost shows `Claude Code on mini opened plans/2026-10-28-x.md` in the status line. That holds for folders you have approved; a document in another folder prompts first. A server may open 5 documents a minute without a prompt, and past that you are asked. The same document opened again by the same agent within 5 seconds opens no second tab.
 
+## On a networked core
+
+A [networked core](/docs/other-devices/) opens nothing in a browser on its own machine. What it would open shows in the web app's Opened list on a paired device, and in the app's Documents. Asking Nearhost to open one there from a terminal is refused with `documents.open-in-app`: `Nearhost on <machine> doesn't open a browser.` It says the core is networked, so what it would open is in the app instead, and gives the page's address to open on a paired device. The document's address works on a paired device. See [Documents in the web app](/docs/other-devices/the-web-app/#documents), and [Links on the core's machine](/docs/other-devices/turn-it-on/#links-on-the-cores-machine) to open links on the machine too.
+
 ## What is served
 
 Nearhost serves the document's git repository, so its images, stylesheets and linked documents work. A document that is not in a repository serves its own folder. A repository at your home folder, or above it, is never served whole: Nearhost serves the document's own folder instead. A document directly in your home folder, or in `/`, is refused with `save the document in a project or a folder of its own`. Nearhost never serves dotfiles or the contents of dot folders inside that folder, and never follows a link out of it.
