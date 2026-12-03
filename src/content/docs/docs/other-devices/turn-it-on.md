@@ -17,7 +17,7 @@ network:
   certificates: ca
 ```
 
-The section is on as soon as it has a `domain`. `certificates: ca` makes Nearhost run its own certificate authority, so you need no account anywhere. The other choice is `acme`, below. Nearhost then serves its own page at `https://nearhost.lab.example.com`, and your projects under the same domain.
+The section is on as soon as it has a `domain`. `certificates: ca` makes Nearhost run its own certificate authority, so you need no account anywhere. The other choice is `acme`, below. Nearhost then serves its own page at `https://nearhost.lab.example.com`, followed by the web port unless that is 443 (`https://nearhost.lab.example.com:6327`), and your projects under the same domain.
 
 Nothing resolves `lab.example.com` for you yet. Each device needs DNS to point `*.lab.example.com` at this machine, which the names page covers.
 
@@ -171,6 +171,6 @@ The core checks the section when it reads the file. A problem is reported with t
 - `certificates: acme needs an acme: block with dns: cloudflare`: add the `acme:` block shown above.
 - `acme dns "route53" is not supported, only cloudflare is`: Cloudflare is the only DNS provider.
 - `allow entry "0.0.0.0/0" is too wide: a range must be /8 or narrower, so a core is never open to the whole internet`: narrow the range. For an IPv6 range the limit is `/7`.
-- `nearhost.lab.example.com is Nearhost's own page on the network; choose another name`: a project is called `nearhost`. Rename it.
+- `project "shop": nearhost.lab.example.com is Nearhost's own page on the network; choose another name`: the project's alias or one of its route hosts is `nearhost.<domain>`. Change it.
 
 A device that isn't paired gets nothing, so the next steps are names, certificates and pairing.
