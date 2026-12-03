@@ -44,7 +44,7 @@ network:
 
 The domain must be one whose DNS Cloudflare runs. The core also needs a token for it, which the next section covers.
 
-The older `web_app` key is still accepted, and ignored. Every core serves the web app now.
+The older `web_app` key is still accepted, and ignored. Every core serves the [web app](/docs/other-devices/the-web-app/) now.
 
 ## The DNS token
 
