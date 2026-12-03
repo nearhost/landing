@@ -55,15 +55,15 @@ A session can open passthroughs on several machines. When the session ends, Clau
 
 ## On a networked core
 
-A [networked core](/docs/other-devices/) allows passthroughs of its own ports as well. An agent on the core's machine asks for a port it runs a dev server on, and you approve it as usual. A paired device, such as a tablet, can then open the preview, because the passthrough gets an HTTPS name:
+A [networked core](/docs/other-devices/) allows passthroughs of its own ports as well. An agent on the core's machine asks for a port it runs a dev server on, and you approve it as usual. A paired device, such as a tablet, can then open the preview, because the passthrough gets an HTTPS name. Here the core's machine is called `core`:
 
 ```text
-https://p5173-box.lab.example.com
+https://p5173-core.lab.example.com
 ```
 
 The name is `p<port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a passthrough of the core's own port. See [Passthrough names](/docs/other-devices/names/#passthrough-names). The agent gives you this link as well as the laptop URL. A paired device opens it from the web app's Opened list with Open in browser. See [On a networked core](/docs/other-devices/the-web-app/#on-a-networked-core).
 
-If a project or another passthrough already forwards the port, a request for it is answered with that one, with no prompt. A link for another passthrough lasts only as long as that passthrough, so the agent asks again before giving it again.
+Two requests are answered at once, with no prompt. If a running project covers the port, the answer is `via: project`, whichever machine the request is for. If the request is for the core's own port and an open passthrough from a server already forwards it there, the answer is `via: passthrough`. Neither answer has an `id`, so there is nothing to wait for or close. The skill tells the agent that a `via: passthrough` link lasts only as long as that other passthrough, so the agent asks again before giving it again.
 
 ## On a laptop that isn't networked
 

@@ -19,7 +19,7 @@ With Always allow, the document opens in your browser at once, and Nearhost show
 
 ## On a networked core
 
-A [networked core](/docs/other-devices/) opens nothing in a browser on its own machine. What it would open shows in the web app's Opened list on a paired device, and in the app's Documents. Asking Nearhost to open one there from a terminal is refused with `documents.open-in-app`: `Nearhost on <machine> doesn't open a browser.` It says the core is networked, so what it would open is in the app instead, and gives the page's address to open on a paired device. The document's address works on a paired device. See [Documents in the web app](/docs/other-devices/the-web-app/#documents), and [Links on the core's machine](/docs/other-devices/turn-it-on/#links-on-the-cores-machine) to open links on the machine too.
+A [networked core](/docs/other-devices/) opens nothing in a browser on its own machine. What it would open shows in the web app's Opened list on a paired device, and in the app's Documents. Asking Nearhost to open one on that machine is refused with `documents.open-in-app`: `Nearhost on <machine> doesn't open a browser.` It says the core is networked, so what it would open is in the app instead, and gives the page's address to open on a paired device. The document's address works on a paired device. See [Documents in the web app](/docs/other-devices/the-web-app/#documents), and [Links on the core's machine](/docs/other-devices/turn-it-on/#links-on-the-cores-machine) to open links on the machine too.
 
 ## What is served
 
