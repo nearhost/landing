@@ -82,14 +82,14 @@ network:
   open_locally: false
 ```
 
-| Key                    | Type    | Meaning                                                                                                                                                                                           |
-| ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `network.enabled`      | boolean | On when the section has a `domain`. `false` turns it off and keeps the rest.                                                                                                                      |
-| `network.domain`       | string  | Required. A domain you control, such as `lab.example.com`. It cannot be `localhost`, `test` or a name under them.                                                                                 |
-| `network.certificates` | string  | `acme` or `ca`. The default is `ca`. See [Certificates](/docs/other-devices/certificates/).                                                                                                       |
-| `network.acme.dns`     | string  | Required with `certificates: acme`: the `acme:` block with `dns: cloudflare`, the only provider. The token is saved with [`nearhost network token`](/docs/reference/cli/#nearhost-network-token). |
-| `network.allow`        | list    | Client address ranges, as CIDRs. The default is `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10` and `fc00::/7`. A range is at most `/8` for IPv4 and `/7` for IPv6.              |
-| `network.open_locally` | boolean | Whether a networked core also opens links in a browser on its own machine. The default is `false`: links show in the app.                                                                         |
+| Key                    | Type    | Meaning                                                                                                                                                                                                    |
+| ---------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `network.enabled`      | boolean | On when the section has a `domain`. `false` turns it off and keeps the rest.                                                                                                                               |
+| `network.domain`       | string  | Required. A domain you control, such as `lab.example.com`. It cannot be `localhost`, `test` or a name under them.                                                                                          |
+| `network.certificates` | string  | `acme` or `ca`. The default is `ca`. See [Certificates](/docs/other-devices/certificates/).                                                                                                                |
+| `network.acme.dns`     | string  | Required with `certificates: acme`: the `acme:` block with `dns: cloudflare`, the only provider. The token is saved with [`nearhost network token`](/docs/reference/cli/#nearhost-network-token).          |
+| `network.allow`        | list    | Client address ranges, as CIDRs. The default is `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10` and `fc00::/7`. A range must be `/8` or narrower for IPv4, and `/7` or narrower for IPv6. |
+| `network.open_locally` | boolean | Whether a networked core also opens links in a browser on its own machine. The default is `false`: links show in the app.                                                                                  |
 
 While `network.domain` is set, a project whose main name or route host is `nearhost.<domain>` is refused with `project "<name>": nearhost.<domain> is Nearhost's own page on the network; choose another name`. That name is Nearhost's own page. The other messages:
 

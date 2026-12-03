@@ -13,11 +13,11 @@ nearhost status                what the background Nearhost serves (--json for J
 nearhost service install       start Nearhost at login, as a service
 nearhost service uninstall     remove the service
 nearhost daemon                the background Nearhost, run in the foreground; what a service runs
-nearhost pair                  pair a device, such as a tablet, with this Nearhost
-nearhost devices               list the paired devices
-nearhost devices revoke <name> unpair a device
-nearhost network token         save the DNS provider's token for the network's certificate
-nearhost network firewall      let other devices reach Nearhost through Windows Firewall
+nearhost pair                  Pair a device, such as an iPad, with this Nearhost
+nearhost devices               List the devices paired with this Nearhost
+nearhost devices revoke <name> Unpair a device
+nearhost network token         Save the DNS provider's API token for the network's certificate
+nearhost network firewall      Let other devices reach Nearhost through Windows Firewall
 nearhost up [project...]       start projects without the interface, until Ctrl-C
 nearhost add [path]            add a project, discovering its ports
 nearhost export [project]      write a project's setup to its .nearhostrc
@@ -377,7 +377,7 @@ With no Nearhost running, it edits the list of devices directly. An unknown name
 
 ### nearhost network token
 
-Saves the DNS provider's API token, which `certificates: acme` needs to get a certificate. It reads the token from the terminal without showing it, or from a pipe, and saves it where only you can read it. A running Nearhost reloads at once.
+Saves the DNS provider's API token, which `certificates: acme` needs to get a certificate. It reads the token from the terminal without showing it, or from a pipe, and saves it where only you can read it. A running Nearhost reloads at once, and `Nearhost reloaded.` follows `Saved the DNS token.` or `Removed the DNS token.` when one is running.
 
 ```text
 DNS provider token:
