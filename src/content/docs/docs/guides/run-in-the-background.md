@@ -124,7 +124,7 @@ A service does not get your shell's environment, so `service install` writes wha
 
 `nearhost doctor` checks the core's view of this. See [What doctor says](#what-doctor-says).
 
-A service on Linux runs while you are logged in. Nearhost does not turn on lingering (`loginctl enable-linger`), so the core stops when your last session ends, and starts again at your next login. Run `loginctl enable-linger` yourself if you want it to run without a session.
+A service on Linux runs while you are logged in. Nearhost does not turn on lingering (`loginctl enable-linger`), so the core stops when your last session ends, and starts again at your next login. Run `loginctl enable-linger` yourself if you want it to run without a session. A core that serves other devices should run this way. See [Turn on networked mode](/docs/other-devices/turn-it-on/).
 
 On macOS, run `nearhost service install` from Terminal on the Mac's desktop, not over SSH. The service then runs in your desktop session, where it can open links.
 
