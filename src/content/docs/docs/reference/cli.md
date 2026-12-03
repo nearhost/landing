@@ -342,9 +342,9 @@ Pairs a device, such as a tablet, with the running Nearhost, which must have [ne
 
 ```text
 Open this on the device:
-  https://nearhost.lab.example.com/pair/K7M4Q2XP
+  https://nearhost.lab.example.com:6327/pair/K7M2QX9P
 
-Or go to the page and type the code: K7M4Q2XP
+Or go to the page and type the code: K7M2QX9P
 
 Waiting for the device. The code works once and expires in 10 minutes.
 Paired "Ada's iPad".

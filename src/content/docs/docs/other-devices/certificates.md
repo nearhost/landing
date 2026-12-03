@@ -63,12 +63,12 @@ With `certificates: ca`, the core signs names with its own certificate authority
 `nearhost doctor` prints where to get it:
 
 ```text
-local CA (install the profile on each device from https://nearhost.lab.example.com/profile.mobileconfig)
+local CA (install the profile on each device from https://nearhost.lab.example.com:6327/profile.mobileconfig)
 ```
 
 ### On an iPhone or iPad
 
-1. On the device, open `https://nearhost.lab.example.com/profile.mobileconfig`. Your browser will warn about the certificate, since the device doesn't trust it yet. Continue to download the profile.
+1. On the device, open `https://nearhost.lab.example.com:6327/profile.mobileconfig`. Your browser will warn about the certificate, since the device doesn't trust it yet. Continue to download the profile.
 2. Allow the download when it asks. The profile is called "Nearhost: Nearhost Local CA".
 3. Open Settings. Tap "Profile Downloaded", or find it under General → VPN & Device Management, and install it. Enter your passcode if asked.
 4. Turn on trust for it. Go to Settings → General → About → Certificate Trust Settings and switch on "Nearhost Local CA".
@@ -79,8 +79,8 @@ Do this before you pair the device, so the page opens without a warning.
 
 ### On other devices
 
-The profile is made for iPhone and iPad. On another device, trust the Nearhost local CA in that device's own certificate store, then check that `https://nearhost.lab.example.com` opens with no warning.
+The profile is made for iPhone and iPad. On another device, trust the Nearhost local CA in that device's own certificate store, then check that `https://nearhost.lab.example.com:6327` opens with no warning.
 
-### On the laptop
+### On the core's machine
 
-On the laptop that runs Nearhost, nothing changes. The local CA is already trusted in the laptop's stores, and it covers every alias, including names under the base domain.
+On the machine that runs the core, nothing changes. The local CA is already trusted in that machine's stores, and it covers every alias, including names under the base domain.

@@ -19,7 +19,7 @@ nearhost pair
 
 ```text
 Open this on the device:
-  https://nearhost.lab.example.com/pair/K7M2QX9P
+  https://nearhost.lab.example.com:6327/pair/K7M2QX9P
 
 Or go to the page and type the code: K7M2QX9P
 
@@ -37,7 +37,7 @@ The pairing code expired before a device used it.
 You have two ways to use it on the device:
 
 - Scan the QR code, or open the address.
-- Go to `https://nearhost.<domain>/pair` and type the code under "Pairing code".
+- Go to `https://nearhost.<domain>:6327/pair` and type the code under "Pairing code".
 
 The pair page says "Pair this device" and "With Nearhost on" followed by the machine's name. It asks for a name for the device, then you tap Pair. When it works, `nearhost pair` prints `Paired "iPad".` and exits.
 

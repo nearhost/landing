@@ -17,7 +17,7 @@ network:
   certificates: ca
 ```
 
-The section is on as soon as it has a `domain`. `certificates: ca` makes Nearhost run its own certificate authority, so you need no account anywhere. The other choice is `acme`, below. [Certificates](/docs/other-devices/certificates/) compares the two. Nearhost then serves its own page at `https://nearhost.lab.example.com`, followed by the web port unless that is 443 (`https://nearhost.lab.example.com:6327`), and your projects under the same domain.
+The section is on as soon as it has a `domain`. `certificates: ca` makes Nearhost run its own certificate authority, so you need no account anywhere. The other choice is `acme`, below. [Certificates](/docs/other-devices/certificates/) compares the two. Nearhost then serves its own page at `https://nearhost.lab.example.com:6327`, on the web port (`--web-port` changes it), and your projects under the same domain.
 
 Nothing resolves `lab.example.com` for you yet. Each device needs DNS to point `*.lab.example.com` at this machine, which the [names page](/docs/other-devices/names/) covers.
 
@@ -125,7 +125,7 @@ networks can reach Nearhost.
 
 Run again with the rule in place, it says `The firewall rule is already in place.` If you decline the Windows prompt, it says to run it again and choose Yes.
 
-Until the rule exists, the core waits and shows "waiting for the firewall rule" in `nearhost status`. It looks again every 30 seconds, so it starts to serve the network soon after you add the rule. On macOS and Linux, `nearhost network firewall` says there is nothing to do.
+Until the rule exists, the core waits and shows "waiting for the firewall rule" in `nearhost status`. It looks again every 30 seconds, so it starts to serve the network soon after you add the rule. On macOS and Linux, `nearhost network firewall` says there is nothing to do. On Linux, a host firewall such as firewalld or ufw may still block port 443 and the web port, so allow them for your LAN or VPN.
 
 ## Check that it works
 
@@ -133,7 +133,7 @@ Until the rule exists, the core waits and shows "waiting for the firewall rule" 
 
 ```text
 Page: https://nearhost.localhost:6327
-Network: https://nearhost.lab.example.com (local CA)
+Network: https://nearhost.lab.example.com:6327 (local CA)
 ```
 
 The parentheses say where the certificate comes from: `Let's Encrypt` or `local CA`. A problem adds a warning, such as `(warning: waiting for the firewall rule)`. When the core doesn't serve the network, the line reads `Network: off (<reason>)`. Each project also gets a `NETWORK` column with its name on the domain.
@@ -170,6 +170,8 @@ The core checks the section when it reads the file. A problem is reported with t
 - `network domain "lab.test" must be a real domain you control, not a name that only resolves on this machine`: the domain is `localhost`, `.localhost`, `test` or `.test`. Those names only work on one machine, so devices can't use them. Use a domain you control.
 - `certificates: acme needs an acme: block with dns: cloudflare`: add the `acme:` block shown above.
 - `acme dns "route53" is not supported, only cloudflare is`: Cloudflare is the only DNS provider.
+- `certificates "letsencrypt" must be acme or ca`: `certificates` is `acme` or `ca`.
+- `allow entry "10.0.0.0" is not a CIDR range such as 192.168.0.0/16`: write the entry as a range, such as `10.0.0.0/8`.
 - `allow entry "0.0.0.0/0" is too wide: a range must be /8 or narrower, so a core is never open to the whole internet`: narrow the range. For an IPv6 range the limit is `/7`.
 - `project "shop": nearhost.lab.example.com is Nearhost's own page on the network; choose another name`: the project's alias or one of its route hosts is `nearhost.<domain>`. Change it.
 
