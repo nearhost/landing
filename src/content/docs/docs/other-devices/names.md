@@ -40,7 +40,7 @@ The name `nearhost` is taken by the page. A project can't use `nearhost.<domain>
 Use this if you own the domain at a DNS host such as Cloudflare. It works on your LAN, and on any VPN that routes to the LAN, such as Tailscale with a subnet route.
 
 1. Open the DNS settings for your domain at your DNS host.
-2. Add an `A` record for `*.lab.example.com` that points at the core machine's LAN address, `192.168.1.20`. If the page may also be reached at the bare domain, add the same record for `lab.example.com`.
+2. Add an `A` record for `*.lab.example.com` that points at the core machine's LAN address, `192.168.1.20`.
 3. Make sure the record is DNS only. Don't proxy it, since a proxy can't reach a private address.
 4. If a name doesn't resolve on your network, check your router for rebind protection, below.
 
@@ -64,7 +64,7 @@ address=/lab.example.com/192.168.1.20
 
 That answers `lab.example.com` and every name under it. Restart dnsmasq to apply it.
 
-On Pi-hole, put the line in a file in `/etc/dnsmasq.d/`, such as `/etc/dnsmasq.d/02-nearhost.conf`, and restart the DNS service. Pi-hole's Local DNS Records screen has no wildcards, so it can't do this on its own.
+On Pi-hole, put the line in a file in `/etc/dnsmasq.d/`, such as `/etc/dnsmasq.d/02-nearhost.conf`, and restart the DNS service. Pi-hole v6 doesn't read that folder unless `misc.etc_dnsmasq_d` is on. Turn it on with `sudo pihole-FTL --config misc.etc_dnsmasq_d true`, or in Settings → All settings (expert mode) → Miscellaneous. Or put the line in `misc.dnsmasq_lines` on that same screen. Pi-hole's Local DNS Records screen has no wildcards, so it can't do this on its own.
 
 Each device must use the Pi-hole or dnsmasq as its resolver. On your LAN, set it in your router's DHCP. Over a VPN, a device only asks it if the VPN says so. On Tailscale, set it as a nameserver or use the next setup.
 
@@ -84,7 +84,7 @@ Tailscale devices then ask your resolver for `lab.example.com` names and use the
 Use this on Tailscale if you have no domain of your own. The `domain` is the core machine's tailnet name, and its subdomains resolve through Tailscale itself.
 
 1. Make sure Tailscale is v1.96 or newer on the core machine and on each device.
-2. Turn on the `dns-subdomain-resolve` node attribute for the core machine, in your tailnet's access controls. This may be gated per tailnet. If you can't turn it on, use another setup.
+2. Add the `dns-subdomain-resolve` node attribute for the core machine in the `nodeAttrs` section of your tailnet policy file. This may be gated per tailnet. If you can't turn it on, use another setup.
 3. In the core's config, set `domain` to the machine's full tailnet name, such as `leto.tail1234.ts.net`, and set `certificates: ca`.
 
 ```yaml
@@ -110,7 +110,7 @@ This works on the LAN only, unless your VPN also uses the router as its DNS. Rou
 `nearhost doctor` checks that `nearhost.<domain>` resolves to an address of the machine running the core. Its row is `Network name`. When it fails, the detail says the name does not resolve, or what it resolves to instead, and the fix reads:
 
 ```text
-point `*.lab.example.com` at this machine's LAN address in your DNS (public DNS, Pi-hole, Tailscale split DNS or your router)
+point `*.lab.example.com` at this machine's LAN address in your DNS (public DNS, Pi-hole, Tailscale split DNS or your router). See nearhost.dev/docs/other-devices/
 ```
 
 The code is [`network.dns`](/docs/reference/errors/#network.dns). The check runs on the core's machine, so a device on another network can still fail to resolve the name when the doctor passes. Test from the device itself by opening `https://nearhost.lab.example.com` there. Next is [certificates](/docs/other-devices/certificates/).
