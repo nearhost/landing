@@ -59,11 +59,47 @@ presets:
 | `registry_prompt`           | boolean | `false` stops Nearhost offering to trust the official registry. Absent means ask.                                                                                                                             |
 | `notifications`             | boolean | `false` stops the terminal notification when an agent asks for a project, preview or document. Absent means on.                                                                                               |
 | `keep_running`              | boolean | What quitting does to a Nearhost that the interface started, while no other interface is open on it: `true` leaves it running in the background, `false` stops it. Absent means `q` asks and Ctrl-C stops it. |
+| `network`                   | map     | Optional. Turns on networked mode. See [The network section](#the-network-section).                                                                                                                           |
+| `web_app`                   | boolean | An older key, at the top level. It is still accepted, and ignored: every core serves the [web app](/docs/other-devices/the-web-app/).                                                                         |
 | `presets[].name`            | string  | An enabled preset: `<registry>/<name>`, or a plain name for a local file.                                                                                                                                     |
 | `presets[].ref`             | string  | For a registry preset, the commit it was installed from.                                                                                                                                                      |
 | `presets[].sha256`          | string  | For a registry preset, the hash of its file.                                                                                                                                                                  |
 
 Use `nearhost preset` and `nearhost preset registry` rather than editing `registries` and `presets` by hand. See [Presets and registries](/docs/concepts/presets-and-registries/).
+
+## The network section
+
+`network:` turns on [networked mode](/docs/other-devices/turn-it-on/), which serves Nearhost's page and your projects to paired devices on a private network. It is on when the section has a `domain`, and applies when you save the file.
+
+```yaml
+network:
+  domain: lab.example.com
+  certificates: acme # acme | ca
+  acme:
+    dns: cloudflare
+  allow:
+    - 192.168.1.0/24
+  open_locally: false
+```
+
+| Key                    | Type    | Meaning                                                                                                                                                                                           |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `network.enabled`      | boolean | On when the section has a `domain`. `false` turns it off and keeps the rest.                                                                                                                      |
+| `network.domain`       | string  | Required. A domain you control, such as `lab.example.com`. It cannot be `localhost`, `test` or a name under them.                                                                                 |
+| `network.certificates` | string  | `acme` or `ca`. The default is `ca`. See [Certificates](/docs/other-devices/certificates/).                                                                                                       |
+| `network.acme.dns`     | string  | Required with `certificates: acme`: the `acme:` block with `dns: cloudflare`, the only provider. The token is saved with [`nearhost network token`](/docs/reference/cli/#nearhost-network-token). |
+| `network.allow`        | list    | Client address ranges, as CIDRs. The default is `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10` and `fc00::/7`. A range is at most `/8` for IPv4 and `/7` for IPv6.              |
+| `network.open_locally` | boolean | Whether a networked core also opens links in a browser on its own machine. The default is `false`: links show in the app.                                                                         |
+
+While `network.domain` is set, a project whose main name or route host is `nearhost.<domain>` is refused with `project "<name>": nearhost.<domain> is Nearhost's own page on the network; choose another name`. That name is Nearhost's own page. The other messages:
+
+- `network needs a domain, such as lab.example.com`
+- `network domain "<domain>" must be a real domain you control, not a name that only resolves on this machine`
+- `certificates: acme needs an acme: block with dns: cloudflare`
+- `acme dns "<name>" is not supported, only cloudflare is`
+- `allow entry "<range>" is too wide: a range must be /<n> or narrower, so a core is never open to the whole internet`
+
+[Errors](/docs/reference/errors/#networked-mode-and-paired-devices) lists the codes networked mode reports.
 
 ## Main name
 
