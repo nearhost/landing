@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Every core serves Nearhost's web app, networked or not. On the machine that runs the core it is at `https://nearhost.localhost:6327`, or on the port `--web-port` gives. With [networked mode](/docs/other-devices/turn-it-on/) on, paired devices open it at `https://nearhost.<domain>`, followed by the web port unless that is 443.
+Every core serves Nearhost's web app, networked or not. On the machine that runs the core it is at `https://nearhost.localhost:6327`, or on the port `--web-port` gives. With [networked mode](/docs/other-devices/turn-it-on/) on, paired devices open it on the web port, such as `https://nearhost.lab.example.com:6327`.
 
 On the machine itself, open the page address that `nearhost status` prints, or click it in `nearhost`. That sets the page's cookie. A browser without it sees "Open Nearhost's page from this machine first". On another device, [pair it](/docs/other-devices/pairing/) first. Until then every screen says "Pair this device", with a Type the code button.
 
