@@ -103,10 +103,10 @@ Each new site gets this once per device.
 
 ## When it fails
 
-A WebSocket or API call to a site before the device's first visit gets a 401. The message is "This site is open to paired devices only", with "Open the site in the browser first, so Nearhost can sign this device in." Open the site's address in a browser on the device. After that, the calls work. The code is [`pair.needed`](/docs/reference/errors/#pair.needed).
+A WebSocket to a site before the device's first visit gets a 401. The message is "This site is open to paired devices only", with "Open the site in the browser first, so Nearhost can sign this device in." Other background requests, such as a fetch, are sent to sign in, and a background request usually can't follow that. Open the site's address in a browser on the device. After that, the calls work. The code is [`pair.needed`](/docs/reference/errors/#pair.needed).
 
 A sign-in link that is used again, or older than 60 seconds, gives a 403: "That sign-in link has been used or has expired". Open the site again to get a new link. The code is [`pair.link-used`](/docs/reference/errors/#pair.link-used).
 
-Ten wrong tries in 10 minutes from one device gives a 429: "Too many wrong tries from this device". Wait ten minutes, then try again. The code is [`pair.too-many-tries`](/docs/reference/errors/#pair.too-many-tries).
+Ten wrong tries in 10 minutes from one device, counting wrong pairing codes and failed sign-in links, gives a 429: "Too many wrong tries from this device". Wait ten minutes, then try again. The code is [`pair.too-many-tries`](/docs/reference/errors/#pair.too-many-tries).
 
 If Nearhost's page isn't being served, devices can't pair, and sites say so with [`pair.unavailable`](/docs/reference/errors/#pair.unavailable). A sign-in to an address outside the domain is refused with [`pair.bad-target`](/docs/reference/errors/#pair.bad-target).
