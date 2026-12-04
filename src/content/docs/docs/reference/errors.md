@@ -1319,6 +1319,12 @@ The server's SSH daemon refused to forward the socket coding agents use.
 
 Coding agents on a server cannot reach Nearhost.
 
+<h3 id="agents.windows-server"><code>agents.windows-server</code></h3>
+
+**Error** · status 400
+
+A server runs Windows, which Nearhost does not support as a server, so agents there cannot reach Nearhost.
+
 ## Documents
 
 See [Documents](/docs/coding-agents/documents/).
