@@ -76,11 +76,11 @@ Add project opens a form with:
 
 Nearhost looks at the folder and fills in the routes, as [Add a project](/docs/getting-started/add-a-project/) describes. Edit routes changes them. The button reads `Add <name>`.
 
-The app never asks for a `sudo` password. On a networked core, names under your domain stay out of the hosts file, as [names](/docs/other-devices/names/#names-that-stay-out-of-the-hosts-file) explains, so they need no `sudo`. A project's `.test` alias still goes in the core machine's hosts file, and a core in the background never asks for `sudo`. If the file needs updating, the project stays stopped and says so with [`hosts.needs-update`](/docs/reference/errors/#hosts.needs-update). Run `nearhost hosts update` in a terminal on that machine.
+The app never asks for a `sudo` password. On a networked core, names under your domain stay out of the hosts file, as [names](/docs/other-devices/names/#names-that-stay-out-of-the-hosts-file) explains, so they need no `sudo`. A project's `.test` alias still goes in the core machine's hosts file, and a core in the background never asks for `sudo`. If the file needs updating, the project still starts and serves its network name, with a warning, [`hosts.needs-update`](/docs/reference/errors/#hosts.needs-update). Run `nearhost hosts update` in a terminal on that machine. That clears the warning without restarting the project, and the `.test` alias then works on that machine.
 
 ## Add a server
 
-Add a server opens a form with Name, Host, User and Port. Hosts in the SSH config on the core's machine are listed too, and tapping one fills the fields. Nothing is installed on your device. The core's machine connects to the server over SSH.
+Add a server opens a form with Name, Host, User and Port. Hosts in the SSH config on the core's machine are listed too, and tapping one fills the fields. Nothing is installed on your device. The core's machine connects to the server over SSH. The server must run macOS or Linux. A Windows server shows [`agents.windows-server`](/docs/reference/errors/#agents.windows-server).
 
 Under "Sign in with", choose a key on the core's machine or Password. The panel beside the form, "Connecting from" the machine, checks each step before the server is saved:
 
