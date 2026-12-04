@@ -140,13 +140,13 @@ The parentheses say where the certificate comes from: `Let's Encrypt` or `local 
 
 `nearhost doctor` checks what networked mode needs and shows a fix beside each problem:
 
-| Row                   | What it checks                                                                                                                                                                                        |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Network DNS token`   | With `certificates: acme`, that a token exists. The fix is to run `nearhost network token` and paste a Cloudflare token with Zone → DNS → Edit.                                                       |
-| `Network name`        | That `nearhost.<domain>` resolves to an address of this machine. The fix is to point `*.<domain>` at this machine's LAN address in your DNS: public DNS, Pi-hole, Tailscale split DNS or your router. |
-| `Network page`        | That the core serves its page. Networked mode needs it, so don't start the core with `--web-port 0`.                                                                                                  |
-| `Network certificate` | Where the page's certificate comes from. For the local CA it prints `local CA (install the profile on each device from <url>/profile.mobileconfig)`. For Let's Encrypt it prints the expiry date.     |
-| `Network firewall`    | On Windows, that the rule is in place. The fix is to run `nearhost network firewall`.                                                                                                                 |
+| Row                   | What it checks                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Network DNS token`   | With `certificates: acme`, that a token exists. The fix is to run `nearhost network token` and paste a Cloudflare token with Zone → DNS → Edit.                                                              |
+| `Network name`        | That `nearhost.<domain>` resolves to an address of this machine. The fix is to point `*.<domain>` at this machine's LAN address in your DNS: public DNS, Pi-hole, Tailscale split DNS or your router.        |
+| `Network page`        | That the core serves its page. Networked mode needs it, so don't start the core with `--web-port 0`.                                                                                                         |
+| `Network certificate` | Where the page's certificate comes from. For the local CA it prints `local CA (install the profile on each device from http://<address>/profile.mobileconfig)`. For Let's Encrypt it prints the expiry date. |
+| `Network firewall`    | On Windows, that the rule is in place. The fix is to run `nearhost network firewall`.                                                                                                                        |
 
 Each failure has a code you can look up in [Errors](/docs/reference/errors/): [`network.no-token`](/docs/reference/errors/#network.no-token), [`network.dns`](/docs/reference/errors/#network.dns), [`network.no-page`](/docs/reference/errors/#network.no-page), [`network.cert`](/docs/reference/errors/#network.cert) and [`network.firewall`](/docs/reference/errors/#network.firewall).
 

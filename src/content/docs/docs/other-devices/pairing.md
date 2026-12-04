@@ -7,7 +7,7 @@ sidebar:
 
 A device must be paired before it can open Nearhost's page or your projects. Pairing gives the device a cookie that proves it is yours. You pair each device once, from the machine that runs the core.
 
-Networked mode must be on first. See [turning it on](/docs/other-devices/turn-it-on/). If your certificates use `ca`, install the profile on the device before you pair it, as [certificates](/docs/other-devices/certificates/) shows, so the pages open without a warning.
+Networked mode must be on first. See [turning it on](/docs/other-devices/turn-it-on/). If your certificates use `ca`, `nearhost pair` shows the profile address first. Install the profile on the device before you pair it, as [certificates](/docs/other-devices/certificates/) shows, so the pages open without a warning.
 
 ## Pair a device
 
@@ -18,6 +18,16 @@ nearhost pair
 ```
 
 ```text
+Install the certificate profile first, so the device trusts Nearhost:
+  http://192.168.1.20/profile.mobileconfig
+Or, on another network:
+  http://10.0.0.20/profile.mobileconfig
+
+<QR code for the first URL>
+
+Check that the fingerprint iOS shows under More Details is:
+  3A 9F 07 C2 5B E1 84 6D 10 F7 2C A9 D3 48 BE 65 91 0A 7E C4 22 F8 5D B0 6A 17 E9 83 CC 3F 54 D2
+
 Open this on the device:
   https://nearhost.lab.example.com:6327/pair/K7M2QX9P
 
@@ -26,7 +36,7 @@ Or go to the page and type the code: K7M2QX9P
 Waiting for the device. The code works once and expires in 10 minutes.
 ```
 
-On a terminal it also prints a QR code for the address. Pass `--qr` to print the QR code when the output isn't a terminal.
+The first lines, down to the fingerprint, appear only with `certificates: ca`. They give the address of the certificate profile, which the device installs before it pairs. The device doesn't trust Nearhost's certificate yet, so that address is plain HTTP, and the fingerprint is how you check the profile is the right one. A QR code for the first address follows it. A second QR code for the pairing address follows the code. On a terminal both print. Pass `--qr` to print them when the output isn't a terminal.
 
 The code is 8 characters, from letters and digits that are hard to mix up. It works once. If nobody uses it within 10 minutes, `nearhost pair` exits with an error and you run it again:
 
