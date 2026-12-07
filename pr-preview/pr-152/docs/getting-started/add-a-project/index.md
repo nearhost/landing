@@ -4,7 +4,7 @@
 
 Register a directory on this machine or a server and serve it at an alias.
 
-A project is a directory, on this machine or on a server, that runs an HTTP service. Nearhost reads the project's files to work out its ports, then serves it at an alias, `<name>.test` unless you choose another. The service can be anything that listens on a port.
+A project is a directory, on this machine or on a server, that runs an HTTP service. Nearhost reads the project's files to work out its ports, then serves it at an alias, `<name>.test` unless you choose another. The service can be anything that listens on a port. The [serve-sim](https://nearhost.dev/pr-preview/pr-152/docs/guides/ios-simulator-from-another-mac.md) and [Preflash](https://nearhost.dev/pr-preview/pr-152/docs/guides/esp32-boards-in-the-browser.md) guides show two tools that serve a page on a port.
 
 ## From the interface
 

@@ -1,9 +1,11 @@
 # Nearhost
 
-> Nearhost is a terminal app for macOS, Linux and Windows 11 that opens a dev server running on another machine at a trusted https://name.test address on your laptop, over the SSH config you already have. It installs nothing on the server.
+> Nearhost is a terminal app for macOS, Linux and Windows 11 that opens a dev server running on another machine at a trusted https://name.test address on your laptop, or from the web app on a tablet or phone, over the SSH config you already have. It installs nothing on the server.
 
-- Nearhost is free and open source under MIT. Install it with `curl -fsSL https://nearhost.dev/install.sh | sh`, `brew install nearhost/tap/nearhost` or `npx @nearhost/cli`.
-- It works with any HTTP dev server. It reads ports from `.env`, and presets add Docker Compose, Vite and Laravel Sail.
+- Nearhost is free and open source under MIT. Install it with `curl -fsSL https://nearhost.dev/install.sh | sh`, `brew install nearhost/tap/nearhost` or `npx @nearhost/cli`, and on Windows with `irm https://nearhost.dev/install.ps1 | iex`.
+- It works with any HTTP dev server. It reads ports from `.env`, and presets add Docker Compose, Vite and Laravel Sail. Tools that serve a page on a port work too, such as serve-sim for the iOS Simulator and Preflash for ESP32 boards.
+- Coding agents on a server, such as Claude Code, Codex, Cursor and Gemini CLI, can ask Nearhost to add the project they work in, open a browser preview of a port they started, or show a plan they wrote, each after you allow it. Install the skill with `npx skills add nearhost/nearhost -g`. See [Coding agents](https://nearhost.dev/pr-preview/pr-152/docs/coding-agents.md).
+- From 0.17.0, a web app on a machine that stays on lets you open projects and answer agents from a tablet or phone. See [Nearhost from other devices](https://nearhost.dev/pr-preview/pr-152/docs/other-devices.md).
 - It is for your own machines and your own browser, not for sharing a page publicly; use a tunnel service such as ngrok for that.
 
 Start with [Introduction](https://nearhost.dev/pr-preview/pr-152/docs/getting-started/introduction.md) and [Install](https://nearhost.dev/pr-preview/pr-152/docs/getting-started/install.md). The guides cover:
@@ -16,6 +18,11 @@ Start with [Introduction](https://nearhost.dev/pr-preview/pr-152/docs/getting-st
 - [WorkOS sign-in on a remote dev server](https://nearhost.dev/pr-preview/pr-152/docs/guides/workos-sign-in.md)
 - [Clerk sign-in on a remote dev server](https://nearhost.dev/pr-preview/pr-152/docs/guides/clerk-sign-in.md)
 - [Cognito sign-in on a remote dev server](https://nearhost.dev/pr-preview/pr-152/docs/guides/cognito-sign-in.md)
+- [The iOS Simulator from another Mac, with serve-sim](https://nearhost.dev/pr-preview/pr-152/docs/guides/ios-simulator-from-another-mac.md)
+- [ESP32 firmware in the browser, with Preflash](https://nearhost.dev/pr-preview/pr-152/docs/guides/esp32-boards-in-the-browser.md)
+- [Review Claude Code's plans in your browser](https://nearhost.dev/pr-preview/pr-152/docs/guides/review-claude-code-plans.md)
+- [Open a coding agent's localhost preview in your browser](https://nearhost.dev/pr-preview/pr-152/docs/guides/agent-browser-previews.md)
+- [Claude Code shows a localhost URL you can't open](https://nearhost.dev/pr-preview/pr-152/docs/guides/claude-code-localhost-url.md)
 
 ## Getting started
 
@@ -35,6 +42,15 @@ Start with [Introduction](https://nearhost.dev/pr-preview/pr-152/docs/getting-st
 - [Prompts and Always allow](https://nearhost.dev/pr-preview/pr-152/docs/coding-agents/prompts-and-always-allow.md): How Nearhost asks before an agent opens a preview or a document, what Always allow covers, and how to revoke it.
 - [How agents reach Nearhost](https://nearhost.dev/pr-preview/pr-152/docs/coding-agents/how-it-works.md): The socket a coding agent reaches Nearhost on, how Nearhost forwards it to each server, and the agent API.
 - [When agents cannot reach Nearhost](https://nearhost.dev/pr-preview/pr-152/docs/coding-agents/troubleshooting.md): Fix an sshd that refuses Nearhost's socket forward, or an agent sandbox that blocks the socket.
+
+## Other devices
+
+- [Nearhost from other devices](https://nearhost.dev/pr-preview/pr-152/docs/other-devices.md): Run one Nearhost core on an always-on machine and reach its web app and your projects from a tablet or a second computer on your network, once each device is paired.
+- [Turn on networked mode](https://nearhost.dev/pr-preview/pr-152/docs/other-devices/turn-it-on.md): Add a network section to the config of the machine that runs the core, choose a domain and a certificate source, and check it with nearhost status and nearhost doctor.
+- [Names for other devices](https://nearhost.dev/pr-preview/pr-152/docs/other-devices/names.md): Make nearhost.<domain> and your project names resolve on every device, with public DNS, Pi-hole or dnsmasq, Tailscale split DNS, MagicDNS subdomains or your router, and see the names Nearhost generates.
+- [Certificates for other devices](https://nearhost.dev/pr-preview/pr-152/docs/other-devices/certificates.md): Choose Let's Encrypt through Cloudflare DNS, or the local CA and its profile, so each device trusts nearhost.<domain> and your project names over HTTPS.
+- [Pairing devices and signing in to sites](https://nearhost.dev/pr-preview/pr-152/docs/other-devices/pairing.md): Pair a tablet or second computer with nearhost pair, list and revoke devices, and see how a paired device is signed in to your projects.
+- [The web app](https://nearhost.dev/pr-preview/pr-152/docs/other-devices/the-web-app.md): Use Nearhost's web app on the machine or on a paired tablet or phone to see your projects, preview them, answer agents' requests, add projects and servers, and read documents.
 
 ## Concepts
 
@@ -74,6 +90,15 @@ Start with [Introduction](https://nearhost.dev/pr-preview/pr-152/docs/getting-st
 - [Callbacks from Docker containers to a local HTTPS domain](https://nearhost.dev/pr-preview/pr-152/docs/guides/container-callbacks.md): Let a Docker Compose service, such as a queue worker or a LocalStack job, call your app at its Nearhost HTTPS name on this machine.
 - [Cognito sign-in on a remote dev server](https://nearhost.dev/pr-preview/pr-152/docs/guides/cognito-sign-in.md): Give an Amazon Cognito app client an HTTPS callback URL in local dev, such as https://local.myapp.com/auth/cognito/callback, when the dev server runs on another machine.
 - [Run Nearhost in the background](https://nearhost.dev/pr-preview/pr-152/docs/guides/run-in-the-background.md): Keep your projects served with no terminal open, with nearhost -d or a service that starts at login, and what the background Nearhost does when it needs you.
+- [The iOS Simulator from another Mac, with serve-sim](https://nearhost.dev/pr-preview/pr-152/docs/guides/ios-simulator-from-another-mac.md): Use the iOS Simulator on a Mac that has Xcode from your laptop or tablet, by streaming it with serve-sim and opening its page through Nearhost.
+- [ESP32 firmware in the browser, with Preflash](https://nearhost.dev/pr-preview/pr-152/docs/guides/esp32-boards-in-the-browser.md): Use Preflash's browser page for an ESP-IDF project from your laptop or tablet, by opening the page on the machine that runs it through Nearhost.
+- [Review Claude Code's plans in your browser](https://nearhost.dev/pr-preview/pr-152/docs/guides/review-claude-code-plans.md): Have Claude Code on a server show a plan or spec it wrote as a page in your laptop's browser, after you allow it in Nearhost.
+- [Open a coding agent's localhost preview in your browser](https://nearhost.dev/pr-preview/pr-152/docs/guides/agent-browser-previews.md): Open the dev server or page a coding agent on a server is running in your own browser while it works, after you allow it in Nearhost.
+- [Claude Code shows a localhost URL you can't open](https://nearhost.dev/pr-preview/pr-152/docs/guides/claude-code-localhost-url.md): Why the localhost address Claude Code prints shows nothing on your laptop when it runs on a server over SSH, and how to open that port with ssh -L or with Nearhost.
+
+## Changelog
+
+- [Changelog](https://nearhost.dev/pr-preview/pr-152/docs/changelog.md): what changed in each release
 
 ## Documentation Sets
 

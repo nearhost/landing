@@ -74,6 +74,8 @@ Nearhost in the background never asks for your password, so a project whose name
 
 Run `nearhost hosts update` in a terminal. It updates the block, then tells Nearhost, which starts the project. Opening `nearhost` does the same, asking for the password in its box. See [The hosts file](https://nearhost.dev/pr-preview/pr-152/docs/guides/run-in-the-background.md#the-hosts-file).
 
+On a [networked](https://nearhost.dev/pr-preview/pr-152/docs/other-devices/turn-it-on.md) core, the project is not stopped. It starts and serves its network name, with the same text as a warning, and `nearhost hosts update` clears the warning without a restart.
+
 ## nearhost up stops with nothing to serve
 
 `nearhost up` prints its summary, then `Nothing can be served, so nearhost up is stopping.`, and exits 1. Every project failed to start, and none is waiting on a server that is still connecting. The summary names each project's error. Fix those, then start `up` again. It stops the same way when every change to the hosts block is refused.
