@@ -11,6 +11,8 @@ A coding agent can ask Nearhost to add the project it is working in, can read wh
 - [Browser previews from a server](https://nearhost.dev/docs/coding-agents/browser-previews.md): the agent asks to forward its dev server's port, and the preview opens in your laptop's browser.
 - [Documents from coding agents](https://nearhost.dev/docs/coding-agents/documents.md): the agent asks to show a plan, spec or mockup it wrote, and Nearhost opens it in your browser.
 
+For step-by-step walk-throughs, see [Open a coding agent's localhost preview in your browser](https://nearhost.dev/docs/guides/agent-browser-previews.md) and [Review Claude Code's plans in your browser](https://nearhost.dev/docs/guides/review-claude-code-plans.md).
+
 An add waits for your yes in Nearhost. A browser preview or a document asks first too, unless you chose Always allow for it. You answer in the interface or, with none open, on Nearhost's page. See [Prompts and Always allow](https://nearhost.dev/docs/coding-agents/prompts-and-always-allow.md).
 
 ## Install the skill
