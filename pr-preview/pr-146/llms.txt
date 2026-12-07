@@ -75,6 +75,10 @@ Start with [Introduction](https://nearhost.dev/pr-preview/pr-146/docs/getting-st
 - [Cognito sign-in on a remote dev server](https://nearhost.dev/pr-preview/pr-146/docs/guides/cognito-sign-in.md): Give an Amazon Cognito app client an HTTPS callback URL in local dev, such as https://local.myapp.com/auth/cognito/callback, when the dev server runs on another machine.
 - [Run Nearhost in the background](https://nearhost.dev/pr-preview/pr-146/docs/guides/run-in-the-background.md): Keep your projects served with no terminal open, with nearhost -d or a service that starts at login, and what the background Nearhost does when it needs you.
 
+## Changelog
+
+- [Changelog](https://nearhost.dev/pr-preview/pr-146/docs/changelog.md): what changed in each release
+
 ## Documentation Sets
 
 - [Abridged documentation](https://nearhost.dev/pr-preview/pr-146/llms-small.txt): a compact version of the documentation for Nearhost, with non-essential content removed
