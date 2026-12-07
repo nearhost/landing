@@ -138,6 +138,8 @@ docdemo  stopped  https://docdemo.test  project "docdemo"'s hosts are not resolv
 
 `nearhost status` also warns `Warning: docdemo waits for the hosts file to be updated.`, and the core's log has the same refusal with `Fix: nearhost hosts update` under it. Run `nearhost hosts update` in a terminal. It asks for your password through `sudo` (on Windows, for your approval in a User Account Control prompt), brings the block up to date for every enabled project, and tells the core, which starts the projects that were waiting. `nearhost add` does the same at its end, and so does the interface, with its password box.
 
+On a [networked](/docs/other-devices/turn-it-on/) core, the project starts anyway and serves its network name. It carries the same text as a warning, whose first step is `nearhost hosts update` in a terminal. Running it clears the warning without restarting the project.
+
 Most starts need no change: the hosts file is only changed when a project's names are new, so a service that starts at login finds the block right after the first time.
 
 The core does not trust the local certificate authority for you either. If browsers warn about the certificate, run `nearhost trust` once in a terminal. The core's log says so when the CA is not trusted.
