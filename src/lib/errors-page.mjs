@@ -86,6 +86,7 @@ export const sections = [
     see: "[Nearhost's page](/docs/guides/run-in-the-background/#nearhosts-page)",
   },
   { label: 'Networked mode and paired devices', areas: ['network', 'pair', 'devices'] },
+  { label: 'Setting up servers and projects', areas: ['setup'] },
   { label: 'The control API', areas: ['control'] },
 ];
 
