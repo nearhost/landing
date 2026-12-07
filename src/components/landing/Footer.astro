@@ -1,8 +1,12 @@
 ---
 import { url } from '../../lib/url';
+import { hasChangelog } from '../../lib/changelog.mjs';
 import Mark from '../Mark.astro';
 import { latestVersion } from '../../lib/version';
 const version = await latestVersion();
+// The changelog page exists only once there are release notes. The build runs from the repo
+// root, as src/lib/lastmod.mjs assumes too.
+const changelog = hasChangelog('src/content/changelog');
 ---
 
 <footer class="footer">
@@ -15,6 +19,7 @@ const version = await latestVersion();
     </div>
     <div class="links">
       <a href={url('/docs/getting-started/introduction/')}>Docs</a>
+      {changelog && <a href={url('/docs/changelog/')}>Changelog</a>}
       <a href="https://github.com/nearhost/nearhost">GitHub</a>
       <a href="https://github.com/nearhost/nearhost/releases">Releases</a>
     </div>
