@@ -75,6 +75,7 @@ export default defineConfig({
             `- [ESP32 firmware in the browser, with Preflash](${twin('docs/guides/esp32-boards-in-the-browser')})`,
             `- [Review Claude Code's plans in your browser](${twin('docs/guides/review-claude-code-plans')})`,
             `- [Open a coding agent's localhost preview in your browser](${twin('docs/guides/agent-browser-previews')})`,
+            `- [Claude Code shows a localhost URL you can't open](${twin('docs/guides/claude-code-localhost-url')})`,
             '',
             docsIndex(fileURLToPath(new URL('./src/content/docs/', import.meta.url)), site),
             // Last, as in the sidebar.
