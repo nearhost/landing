@@ -30,7 +30,7 @@ The pages in this section follow the order you do things in:
 4. Pair each device with `nearhost pair`.
 5. Install the web app on the device.
 
-Each step gets its own page: turning it on, names, certificates, pairing and the web app.
+Each step gets its own page: [turning it on](/docs/other-devices/turn-it-on/), names, certificates, pairing and the web app.
 
 ## One name everywhere
 
