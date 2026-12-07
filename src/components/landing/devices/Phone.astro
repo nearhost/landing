@@ -7,7 +7,7 @@
   class="phone"
   data-device="phone"
   role="img"
-  aria-label="A phone running the Nearhost web app. Over the overview, a sheet asks: Add billing to Nearhost? Claude Code asked on leto. Buttons: Add billing, Decline."
+  aria-label="A phone running the Nearhost web app. Over the overview, a sheet asks: Add billing to Nearhost? An agent, working in ~/Code/billing on leto, asked. Buttons: Review and add, Decline."
 >
   <div class="display">
     <div class="screen">
@@ -43,9 +43,12 @@
               <path d="M12 7v5l3 2"></path>
             </svg>
             <span class="waiting-text">
-              <b>Claude Code wants to add billing</b>
+              <b>An agent wants to add billing on leto</b>
               <br />
-              <span class="when">on leto · just now</span>
+              <span class="when">
+                From <span class="path">~/Code/billing</span>, serving port 8000. Waits 4 more
+                minutes.
+              </span>
             </span>
           </div>
           <span class="group">leto</span>
@@ -58,13 +61,16 @@
                 <span class="host">storefront.lab.example.dev</span>
               </span>
             </div>
-            <div class="item">
-              <span class="dot idle"></span>
-              <span>
-                <b>preflash web</b> <span class="note">Claude Code passthrough</span>
-                <br />
-                <span class="host">p7480-apollo.lab.example.dev</span>
+          </div>
+          <div class="opened">
+            <span class="opened-heading">Opened</span>
+            <div class="opened-row">
+              <span class="opened-what">
+                <b>preflash web</b>
+                <span class="host">Claude Code · apollo · 12m</span>
               </span>
+              <span class="open">Open in browser</span>
+              <span class="dismiss">Dismiss</span>
             </div>
           </div>
         </div>
@@ -76,22 +82,20 @@
         <div>
           <div class="ask">Add billing to Nearhost?</div>
           <p class="why">
-            Claude Code, working in <span class="path">~/Code/billing</span> on leto, asked just
-            now. Nothing runs until you say yes.
+            An agent, working in <span class="path">~/Code/billing</span> on leto, asked.
           </p>
         </div>
         <dl class="facts">
-          <dt>Address</dt>
-          <dd>billing.lab.example.dev</dd>
+          <dt>Folder</dt>
+          <dd>~/Code/billing</dd>
           <dt>Serves</dt>
-          <dd>localhost:8000</dd>
-          <dt>Starts with</dt>
-          <dd>php artisan serve --port 8000</dd>
+          <dd>port 8000</dd>
+          <dt>Runs on</dt>
+          <dd>leto</dd>
         </dl>
         <div class="choices">
-          <span class="yes">Add billing</span>
+          <span class="yes">Review and add</span>
           <span class="no">Decline</span>
-          <span class="always">Always allow Claude Code to add projects on leto</span>
         </div>
       </div>
       <div class="island"></div>
@@ -205,6 +209,53 @@
   .when {
     font-size: 13px;
     color: #cfc7a8;
+  }
+  .opened {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opened-heading {
+    font-family: var(--nh-font-display);
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .opened-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #19171c;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  }
+  .opened-what {
+    flex-basis: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .opened-what .host {
+    font-family: var(--nh-font-body);
+    font-size: 14px;
+  }
+  .open,
+  .dismiss {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .open {
+    background: #ff70c8;
+    color: #111013;
+  }
+  .dismiss {
+    color: #b9a8b4;
   }
   .group {
     margin: 4px 4px 0;
@@ -326,16 +377,6 @@
   }
   .no {
     border: 1px solid #2f2a33;
-  }
-  .always {
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: #b9a8b4;
   }
   .island {
     position: absolute;
