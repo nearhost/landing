@@ -48,15 +48,15 @@ With no app or interface open on any of them, the script exits with status 4 and
 ```text
 Nearhost answers here from 2 machines, and no app or interface is open on either. Ask the user which to use:
 1. dev (the laptop, over SSH): NEARHOST_SOCKET=/home/dev/.nearhost/k3f9q2.sock
-2. mini (this machine, networked, for a paired device such as an iPad): NEARHOST_SOCKET=/home/dev/.nearhost/m7x2p4.sock
+2. mini (this machine, networked, for a paired device such as a tablet): NEARHOST_SOCKET=/home/dev/.nearhost/m7x2p4.sock
 ```
 
-With three or more it says `any`. The last part of each line says what the machine is: `the laptop, over SSH`, `this machine, networked, for a paired device such as an iPad`, or `this machine`.
+With three or more it says `any`. The last part of each line says what the machine is: `the laptop, over SSH`, `this machine, networked, for a paired device such as a tablet`, or `this machine`.
 
 The agent asks you which to use. You can answer two ways:
 
 - Open Nearhost's app or page on the one you mean. The agent runs the command again.
-- Name the machine. The agent runs `use` with the path after `NEARHOST_SOCKET=`, which keeps that Nearhost for the rest of the session:
+- Name the machine. The agent runs `use` with the path after `NEARHOST_SOCKET=`, which keeps that Nearhost, as an absolute path, for the rest of the session:
 
   ```sh
   nearhost.sh use /home/dev/.nearhost/m7x2p4.sock
@@ -70,7 +70,9 @@ Without a session, `use` says to set `NEARHOST_SOCKET=<path>` on each run instea
 
 ### Follow-ups go to the same core
 
-A `wait`, or any other command that takes an id, goes to the Nearhost that knows the id. A request you approved on one stays with it, even after you open the app on another.
+A `wait`, or any other command that takes an id, goes to the Nearhost that knows the id. A request you approved on one stays with it, even after you open the app on another. After a `use` choice, a follow-up on an id the chosen Nearhost doesn't know also tries the other Nearhosts.
+
+The choice ends with the session. A session you resume runs `use` again.
 
 ## Windows laptops
 

@@ -42,6 +42,14 @@ Nearhost asks Let's Encrypt for a certificate for `*.<domain>` over the DNS chal
    Saved the DNS token.
    ```
 
+You can also pipe it in, which keeps it out of your shell history:
+
+```sh
+printenv CF_DNS_TOKEN | nearhost network token
+```
+
+With `acme`, `nearhost pair` has no profile step, and Nearhost serves no profile over HTTP. The device already trusts the certificate.
+
 Nearhost reads the token from the `dns-token` file in its data folder first, then from the `NEARHOST_DNS_TOKEN` environment variable. To remove the file, run `nearhost network token --clear`.
 
 Cloudflare is the only provider so far. If you use another DNS provider, [ask for yours](https://github.com/nearhost/nearhost/issues) and say which.
