@@ -83,6 +83,10 @@ Start with [Introduction](https://nearhost.dev/pr-preview/pr-141/docs/getting-st
 - [Review Claude Code's plans in your browser](https://nearhost.dev/pr-preview/pr-141/docs/guides/review-claude-code-plans.md): Have Claude Code on a server show a plan or spec it wrote as a page in your laptop's browser, after you allow it in Nearhost.
 - [Open a coding agent's localhost preview in your browser](https://nearhost.dev/pr-preview/pr-141/docs/guides/agent-browser-previews.md): Open the dev server or page a coding agent on a server is running in your own browser while it works, after you allow it in Nearhost.
 
+## Changelog
+
+- [Changelog](https://nearhost.dev/pr-preview/pr-141/docs/changelog.md): what changed in each release
+
 ## Documentation Sets
 
 - [Abridged documentation](https://nearhost.dev/pr-preview/pr-141/llms-small.txt): a compact version of the documentation for Nearhost, with non-essential content removed
