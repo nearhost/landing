@@ -54,7 +54,7 @@ If you add Nearhost to the Home Screen before you pair, the installed app starts
 
 ### On Android and computers
 
-Pair in the browser, and install the web app from there if you want it. No other steps.
+Pair in the browser, and install the [web app](/docs/other-devices/the-web-app/) from there if you want it. No other steps.
 
 ## The device name
 
