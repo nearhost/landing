@@ -17,9 +17,9 @@ network:
   certificates: ca
 ```
 
-The section is on as soon as it has a `domain`. `certificates: ca` makes Nearhost run its own certificate authority, so you need no account anywhere. The other choice is `acme`, below. Nearhost then serves its own page at `https://nearhost.lab.example.com`, followed by the web port unless that is 443 (`https://nearhost.lab.example.com:6327`), and your projects under the same domain.
+The section is on as soon as it has a `domain`. `certificates: ca` makes Nearhost run its own certificate authority, so you need no account anywhere. The other choice is `acme`, below. [Certificates](/docs/other-devices/certificates/) compares the two. Nearhost then serves its own page at `https://nearhost.lab.example.com`, followed by the web port unless that is 443 (`https://nearhost.lab.example.com:6327`), and your projects under the same domain.
 
-Nothing resolves `lab.example.com` for you yet. Each device needs DNS to point `*.lab.example.com` at this machine, which the names page covers.
+Nothing resolves `lab.example.com` for you yet. Each device needs DNS to point `*.lab.example.com` at this machine, which the [names page](/docs/other-devices/names/) covers.
 
 ## The keys
 
@@ -173,4 +173,4 @@ The core checks the section when it reads the file. A problem is reported with t
 - `allow entry "0.0.0.0/0" is too wide: a range must be /8 or narrower, so a core is never open to the whole internet`: narrow the range. For an IPv6 range the limit is `/7`.
 - `project "shop": nearhost.lab.example.com is Nearhost's own page on the network; choose another name`: the project's alias or one of its route hosts is `nearhost.<domain>`. Change it.
 
-A device that isn't paired gets nothing, so the next steps are names, certificates and pairing.
+A device that isn't paired gets nothing, so the next steps are [names](/docs/other-devices/names/), [certificates](/docs/other-devices/certificates/) and pairing.
