@@ -61,7 +61,7 @@ test('uses the site URL', () => {
 test('lists the real docs', () => {
   const contentDir = fileURLToPath(new URL('../content/docs/', import.meta.url));
   const index = docsIndex(contentDir, siteUrl('/'));
-  assert.equal(links(index).length, 40);
+  assert.equal(links(index).length, 51);
   const headings = index.split('\n').filter((line) => line.startsWith('## '));
   assert.deepEqual(
     headings,
@@ -69,4 +69,16 @@ test('lists the real docs', () => {
   );
   assert.equal(headings.at(-1), '## Guides');
   assert.ok(!index.includes('use-a-coding-agent'));
+});
+
+test('has an Other devices group right after Coding agents', () => {
+  const labels = sidebarGroups.map((group) => group.label);
+  assert.equal(labels[labels.indexOf('Coding agents') + 1], 'Other devices');
+  const dir = contentWith({ 'docs/other-devices/index.md': 'title: Nearhost from other devices' });
+  const index = docsIndex(dir, 'https://x.test/');
+  assert.ok(
+    index.includes(
+      '## Other devices\n\n- [Nearhost from other devices](https://x.test/docs/other-devices.md)',
+    ),
+  );
 });

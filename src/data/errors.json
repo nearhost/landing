@@ -169,6 +169,12 @@
       "summary": "The socket coding agents use would have a path longer than the server allows."
     },
     {
+      "code": "agents.windows-server",
+      "level": "error",
+      "status": 400,
+      "summary": "A server runs Windows, which Nearhost does not support as a server, so agents there cannot reach Nearhost."
+    },
+    {
       "code": "config.invalid",
       "level": "error",
       "status": 400,
@@ -610,6 +616,12 @@
       "summary": "A document could not be opened in the browser; its address still works."
     },
     {
+      "code": "documents.open-in-app",
+      "level": "error",
+      "status": 409,
+      "summary": "The core is networked, so it opens nothing in a browser on its own machine."
+    },
+    {
       "code": "agents.unavailable",
       "level": "warning",
       "summary": "Coding agents on a server cannot reach Nearhost."
@@ -709,48 +721,6 @@
       "summary": "Nearhost's page could not be drawn."
     },
     {
-      "code": "page.request-ended",
-      "level": "warning",
-      "status": 409,
-      "summary": "The request on the page has been answered or has ended."
-    },
-    {
-      "code": "page.proposal-decline-only",
-      "level": "error",
-      "status": 400,
-      "summary": "A proposal can only be declined on the page; reviewing it needs Nearhost on this machine."
-    },
-    {
-      "code": "page.answer-not-offered",
-      "level": "error",
-      "status": 400,
-      "summary": "The answer sent is not one the request offers."
-    },
-    {
-      "code": "page.change-answer-invalid",
-      "level": "error",
-      "status": 400,
-      "summary": "The answer sent for a .nearhostrc change is not approve or decline for the change shown."
-    },
-    {
-      "code": "page.not-opened",
-      "level": "error",
-      "status": 502,
-      "summary": "The answer ended the request, as what it asked for could not be opened."
-    },
-    {
-      "code": "page.answer-failed",
-      "level": "error",
-      "status": 502,
-      "summary": "The core could not take the answer given on the page."
-    },
-    {
-      "code": "page.change-changed",
-      "level": "error",
-      "status": 409,
-      "summary": "The .nearhostrc change changed again, so the answer was not for the change now waiting."
-    },
-    {
       "code": "proxy.app-not-answering",
       "level": "error",
       "status": 502,
@@ -785,6 +755,18 @@
       "level": "error",
       "status": 403,
       "summary": "A request to Nearhost's page was refused."
+    },
+    {
+      "code": "proxy.api-sign-in",
+      "level": "error",
+      "status": 401,
+      "summary": "Nearhost's API was asked for by a browser with neither the page's cookie nor a paired device's."
+    },
+    {
+      "code": "proxy.api-write-refused",
+      "level": "error",
+      "status": 403,
+      "summary": "A change through Nearhost's API lacked the page's origin, its token or a JSON body, so it was refused."
     },
     {
       "code": "pair.code-invalid",
@@ -1013,7 +995,7 @@
       "code": "agent.local-passthrough",
       "level": "error",
       "status": 400,
-      "summary": "A passthrough was asked for on the laptop's own socket, and passthroughs forward a server's port."
+      "summary": "A passthrough of this machine's own port was asked for on a core that is not networked."
     },
     {
       "code": "agent.grants-failed",
@@ -1080,6 +1062,119 @@
       "level": "error",
       "status": 409,
       "summary": "Nearhost's page is not served, so it cannot show an agent's document."
+    },
+    {
+      "code": "ssh.host-key-unknown",
+      "level": "error",
+      "status": 409,
+      "summary": "A server's host key is not in known_hosts yet, so ssh does not log in to it until the key is trusted."
+    },
+    {
+      "code": "ssh.host-key-changed",
+      "level": "error",
+      "status": 409,
+      "summary": "A server shows a different host key from the one known_hosts holds for it, and Nearhost never replaces a known key."
+    },
+    {
+      "code": "ssh.password-refused",
+      "level": "error",
+      "status": 401,
+      "summary": "A server refused the password given to sign in once and install the SSH key."
+    },
+    {
+      "code": "ssh.password-attempts",
+      "level": "error",
+      "status": 429,
+      "summary": "Too many passwords were refused for an account on a server, so another cannot be tried for a few minutes."
+    },
+    {
+      "code": "ssh.key-install-failed",
+      "level": "error",
+      "status": 502,
+      "summary": "The SSH key could not be added to the account's authorized_keys on a server."
+    },
+    {
+      "code": "setup.fingerprint-moved",
+      "level": "error",
+      "status": 409,
+      "summary": "A server's host key changed after the user saw it, so it was not trusted and no password was sent."
+    },
+    {
+      "code": "setup.needs-direct",
+      "level": "error",
+      "status": 409,
+      "summary": "A server is reached through a jump host or a proxy command, so Nearhost cannot check its host key or sign in to it with a password."
+    },
+    {
+      "code": "setup.key-exists",
+      "level": "error",
+      "status": 409,
+      "summary": "An SSH key was to be made where a key file already is."
+    },
+    {
+      "code": "setup.key-has-passphrase",
+      "level": "error",
+      "status": 409,
+      "summary": "Every SSH key Nearhost could install on a server has a passphrase, and no ssh agent holds one, so Nearhost in the background could not log in with it."
+    },
+    {
+      "code": "setup.local-server",
+      "level": "error",
+      "status": 409,
+      "summary": "The machine Nearhost runs on, local, cannot be removed as a server."
+    },
+    {
+      "code": "setup.name-taken",
+      "level": "error",
+      "status": 409,
+      "summary": "A server or project was to be saved with a name another already has."
+    },
+    {
+      "code": "setup.host-clash",
+      "level": "error",
+      "status": 409,
+      "summary": "A project was to be saved serving a host another enabled project serves."
+    },
+    {
+      "code": "setup.port-clash",
+      "level": "error",
+      "status": 409,
+      "summary": "A project was to be saved forwarding a loopback port another enabled project forwards."
+    },
+    {
+      "code": "setup.needs-approval",
+      "level": "error",
+      "status": 409,
+      "summary": "A project's .nearhostrc asks for something the user has not approved, so the project was not saved."
+    },
+    {
+      "code": "setup.invalid",
+      "level": "error",
+      "status": 422,
+      "summary": "A server or project to save has a value the config does not take."
+    },
+    {
+      "code": "setup.folder-outside-home",
+      "level": "error",
+      "status": 403,
+      "summary": "A folder outside the home folder was asked for on the machine Nearhost runs on."
+    },
+    {
+      "code": "setup.folder-unreadable",
+      "level": "error",
+      "status": 422,
+      "summary": "A folder to list or to work out a project from cannot be read, for instance because its permissions do not let Nearhost in."
+    },
+    {
+      "code": "setup.rate-limited",
+      "level": "error",
+      "status": 429,
+      "summary": "A device made too many requests to Nearhost's API in a short time, so it must wait."
+    },
+    {
+      "code": "setup.proposal-ended",
+      "level": "warning",
+      "summary": "A project was saved for an agent's proposal that was no longer waiting, so the agent was not told."
     },
     {
       "code": "doctor.not-checked",
