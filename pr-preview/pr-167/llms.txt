@@ -96,6 +96,10 @@ Start with [Introduction](https://nearhost.dev/pr-preview/pr-167/docs/getting-st
 - [Open a coding agent's localhost preview in your browser](https://nearhost.dev/pr-preview/pr-167/docs/guides/agent-browser-previews.md): Open the dev server or page a coding agent on a server is running in your own browser while it works, after you allow it in Nearhost.
 - [Claude Code shows a localhost URL you can't open](https://nearhost.dev/pr-preview/pr-167/docs/guides/claude-code-localhost-url.md): Why the localhost address Claude Code prints shows nothing on your laptop when it runs on a server over SSH, and how to open that port with ssh -L or with Nearhost.
 
+## Changelog
+
+- [Changelog](https://nearhost.dev/pr-preview/pr-167/docs/changelog.md): what changed in each release
+
 ## Documentation Sets
 
 - [Abridged documentation](https://nearhost.dev/pr-preview/pr-167/llms-small.txt): a compact version of the documentation for Nearhost, with non-essential content removed
