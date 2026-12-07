@@ -1,0 +1,85 @@
+---
+// The changelog, at /docs/changelog/. The route exists only once there are notes, so the page,
+// its twin, sidebar link, card and sitemap entry all appear with the first release's notes.
+import { getCollection, render } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import {
+  changelogDescription,
+  checkVersionIds,
+  newestFirst,
+  releaseAnchor,
+  releaseUrl,
+} from '../../lib/changelog.mjs';
+import { lastModified, sourcesFor } from '../../lib/lastmod.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('changelog');
+  if (entries.length === 0) return [];
+  checkVersionIds(entries);
+  return [{ params: { changelog: 'changelog' } }];
+}
+
+const releases = await Promise.all(
+  newestFirst(await getCollection('changelog')).map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const modified = lastModified(sourcesFor('docs/changelog/'));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Changelog',
+    description: changelogDescription,
+    head: [{ tag: 'title', content: "Changelog: what's new in each Nearhost release" }],
+    lastUpdated: modified ? new Date(modified) : undefined,
+  }}
+  headings={releases.map(({ entry }) => ({
+    depth: 2,
+    slug: releaseAnchor(entry.data.version),
+    text: entry.data.version,
+  }))}
+>
+  {releases.map(({ entry, Content }) => (
+    <section id={releaseAnchor(entry.data.version)} class="release">
+      <header>
+        <h2>{entry.data.version}</h2>
+        <time datetime={entry.data.date.toISOString().slice(0, 10)}>
+          {dateFormat.format(entry.data.date)}
+        </time>
+      </header>
+      <Content />
+      <p>
+        <a href={releaseUrl(entry.data.version)}>Full changelog on GitHub</a>
+      </p>
+    </section>
+  ))}
+</StarlightPage>
+
+<style>
+  .release + .release {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--nh-line);
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+  /* Starlight spaces each heading from the content above it; the header does that here. */
+  header h2 {
+    margin-top: 0;
+  }
+  /* New, Improved and Fixed sit under the version, not beside it. */
+  .release :global(h3) {
+    font-size: var(--sl-text-xl);
+  }
+  time {
+    color: var(--nh-muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>
