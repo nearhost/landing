@@ -58,22 +58,27 @@ Names more than one label deep under the domain, such as `a.b.lab.example.com`, 
 
 ## `ca`: the local CA and its profile
 
-With `certificates: ca`, the core signs names with its own certificate authority. Each device must trust that authority once. Nearhost serves a configuration profile for it. It is served without pairing, so a device can install it before it pairs.
+With `certificates: ca`, the core signs names with its own certificate authority. Each device must trust that authority once. Nearhost serves a configuration profile for it over plain HTTP, at the machine's network addresses. It is served without pairing, so a device can install it before it pairs. It is served only to devices on the networks in `allow`. Others get no answer.
 
 `nearhost doctor` prints where to get it:
 
 ```text
-local CA (install the profile on each device from https://nearhost.lab.example.com:6327/profile.mobileconfig)
+local CA (install the profile on each device from http://192.168.1.20/profile.mobileconfig)
 ```
 
 ### On an iPhone or iPad
 
-1. On the device, open `https://nearhost.lab.example.com:6327/profile.mobileconfig`. Your browser will warn about the certificate, since the device doesn't trust it yet. Continue to download the profile.
+1. Run `nearhost pair` on the core's machine. It prints the profile address on the machine's main network address first, with a QR code. On the device, scan the QR code in the Camera app, or open `http://192.168.1.20/profile.mobileconfig` in Safari.
 2. Allow the download when it asks. The profile is called "Nearhost: Nearhost Local CA".
-3. Open Settings. Tap "Profile Downloaded", or find it under General → VPN & Device Management, and install it. Enter your passcode if asked.
-4. Turn on trust for it. Go to Settings → General → About → Certificate Trust Settings and switch on "Nearhost Local CA".
+3. Open Settings. Tap "Profile Downloaded", or find it under General → VPN & Device Management. Tap More Details and check that the SHA-256 fingerprint matches the one `nearhost pair` printed. If it doesn't, don't install the profile.
+4. Install the profile. Enter your passcode if asked.
+5. Turn on trust for it. Go to Settings → General → About → Certificate Trust Settings and switch on "Nearhost Local CA".
 
-Installing the profile alone isn't enough. Without the trust switch in step 4, the device still rejects the certificate.
+Installing the profile alone isn't enough. Without the trust switch in step 5, the device still rejects the certificate.
+
+The profile address uses plain HTTP, not HTTPS. The device doesn't trust Nearhost's certificate yet, so an HTTPS address would only give it a warning. Plain HTTP is safe here because the fingerprint is the check: if anything changed the profile on the way, the fingerprint wouldn't match. The profile holds only the public certificate, no secrets.
+
+The address is the machine's own network address, such as `192.168.1.20`. A port follows it only when the core's HTTP port isn't 80. When the machine has more than one address, `nearhost pair` lists the others under "Or, on another network:". Use the one the device can reach.
 
 Do this before you pair the device, so the page opens without a warning.
 
