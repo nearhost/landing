@@ -77,6 +77,10 @@ Start with [Introduction](https://nearhost.dev/pr-preview/pr-134/docs/getting-st
 - [Run Nearhost in the background](https://nearhost.dev/pr-preview/pr-134/docs/guides/run-in-the-background.md): Keep your projects served with no terminal open, with nearhost -d or a service that starts at login, and what the background Nearhost does when it needs you.
 - [The iOS Simulator from another Mac](https://nearhost.dev/pr-preview/pr-134/docs/guides/ios-simulator-from-another-mac.md): Use the iOS Simulator on a Mac that has Xcode from your laptop or tablet, by streaming it with serve-sim and opening its page through Nearhost.
 
+## Changelog
+
+- [Changelog](https://nearhost.dev/pr-preview/pr-134/docs/changelog.md): what changed in each release
+
 ## Documentation Sets
 
 - [Abridged documentation](https://nearhost.dev/pr-preview/pr-134/llms-small.txt): a compact version of the documentation for Nearhost, with non-essential content removed
