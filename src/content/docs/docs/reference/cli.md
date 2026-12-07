@@ -13,6 +13,11 @@ nearhost status                what the background Nearhost serves (--json for J
 nearhost service install       start Nearhost at login, as a service
 nearhost service uninstall     remove the service
 nearhost daemon                the background Nearhost, run in the foreground; what a service runs
+nearhost pair                  Pair a device, such as an iPad, with this Nearhost
+nearhost devices               List the devices paired with this Nearhost
+nearhost devices revoke <name> Unpair a device
+nearhost network token         Save the DNS provider's API token for the network's certificate
+nearhost network firewall      Let other devices reach Nearhost through Windows Firewall
 nearhost up [project...]       start projects without the interface, until Ctrl-C
 nearhost add [path]            add a project, discovering its ports
 nearhost export [project]      write a project's setup to its .nearhostrc
@@ -219,7 +224,7 @@ When another program holds the port, it says so instead: quit that program, or p
 
 Runs the background Nearhost in the foreground, with no interface: it serves every enabled project, applies changes to the config as they are saved, and logs to `core.log` in the config folder, which is where its standard output and error go too. It takes `--https-port`, `--http-port`, `--web-port`, `--no-hosts` and `--no-capture`, as `nearhost` does. It is what `nearhost -d` and a service start, so you rarely run it yourself.
 
-It never asks for sudo or a User Account Control approval. When the hosts block needs a change, the projects that need it stay stopped. The log says `the hosts file needs updating, and Nearhost in the background never asks for sudo.`, and `nearhost status` warns `Warning: <project> waits for the hosts file to be updated.`; both give `nearhost hosts update` to run in a terminal. See [nearhost hosts](#nearhost-hosts).
+It never asks for sudo or a User Account Control approval. When the hosts block needs a change, the projects that need it stay stopped. The log says `the hosts file needs updating, and Nearhost in the background never asks for sudo.`, and `nearhost status` warns `Warning: <project> waits for the hosts file to be updated.`; both give `nearhost hosts update` to run in a terminal. See [nearhost hosts](#nearhost-hosts). On a [networked](/docs/other-devices/turn-it-on/) core, the project starts anyway and serves its network name, with the refusal as a warning. `nearhost hosts update` clears it without restarting the project.
 
 `--started-by <how>`, left out of `nearhost daemon --help`, records what started it: `foreground`, the default, `detached`, `tui` or `service`. `nearhost -d`, the interface and a service pass it. It is what `nearhost status`, `nearhost doctor` and Nearhost's page report, and it changes how the core is treated. A `service` core exits 0 when another Nearhost runs, and `nearhost update` restarts it through the service manager. A `tui` core is the one the interface may stop when you quit. Pass it by hand only to reproduce how one of those starts behaves.
 
@@ -255,6 +260,8 @@ Page: https://nearhost.localhost:6327
 ```
 
 The `Waiting for your answer` list is left out when nothing waits. With no project served, a note says `No projects are being served.`, with `nearhost add <path>` as the step to add one.
+
+With networked mode on, a `Network:` line follows the page: `Network: <url> (Let's Encrypt)` or `Network: <url> (local CA)`, with ` (warning: <problem>)` added when something is wrong, or `Network: off (<problem>)` when the core does not serve the network. The project table gets a `NETWORK` column with each project's name on the network. See [Turn on networked mode](/docs/other-devices/turn-it-on/#check-that-it-works).
 
 Notes go to stderr, so they stay out of a pipe. When a newer release is out, one says `Note: Nearhost <version> is available.`, with the command to update, or, when this copy is already that release, `Note: This copy is <version>; restart Nearhost to run it.`, with the commands to stop and start it. A Nearhost started by `nearhost up` with project names gets `Note: Nearhost serves the projects it was started with and does not reload the config.` At a terminal, the page's address carries the key that lets your browser see the project list and the approvals, so do not paste it where others can read it. Piped, it is plain.
 
@@ -295,7 +302,7 @@ Or open its interface:
 
 ## nearhost service
 
-`nearhost service install` and `nearhost service uninstall` manage a service that starts the background Nearhost when you log in: a launchd agent on macOS, a systemd user service on Linux and a logon task in Task Scheduler on Windows 11. See [Run Nearhost in the background](/docs/guides/run-in-the-background/#start-it-at-login) for what each writes and what environment it carries. Where there is no service manager to use, they exit 1 with `Nearhost cannot be a service on this system.`, as services are supported on macOS, on Linux with systemd, and on Windows 11. On Linux when `systemctl --user` does not answer, as in a container, they exit 1 with `This system has no systemd user manager, so Nearhost cannot be a service here.`, and say to run `nearhost -d` from your shell's startup instead.
+`nearhost service install` and `nearhost service uninstall` manage a service that starts the background Nearhost when you log in: a launchd agent on macOS, a systemd user service on Linux and a logon task in Task Scheduler on Windows 11. See [Run Nearhost in the background](/docs/guides/run-in-the-background/#start-it-at-login) for what each writes and what environment it carries. On a headless Linux machine with no login session, a systemd user service starts at boot only when lingering is on (`loginctl enable-linger`). Nearhost does not turn it on. See [Keep it running](/docs/other-devices/turn-it-on/#keep-it-running). Where there is no service manager to use, they exit 1 with `Nearhost cannot be a service on this system.`, as services are supported on macOS, on Linux with systemd, and on Windows 11. On Linux when `systemctl --user` does not answer, as in a container, they exit 1 with `This system has no systemd user manager, so Nearhost cannot be a service here.`, and say to run `nearhost -d` from your shell's startup instead.
 
 ### nearhost service install
 
@@ -324,6 +331,76 @@ Stops the Nearhost that the service started, and removes the service. A Nearhost
 | `Removed the Nearhost service. Stopped Nearhost, which it ran.`                                          | The service's core ran, and was stopped first.                 |
 | `No Nearhost service is installed.`                                                                      | There was none. It exits 0.                                    |
 | `Warning: The Nearhost service cannot be read, so it is removed as it is.`, on stderr, with why under it | The definition was edited by hand. It is removed all the same. |
+
+## nearhost pair
+
+Pairs a device, such as a tablet, with the running Nearhost, which must have [networked mode](/docs/other-devices/turn-it-on/) on. With `certificates: ca`, it first prints the address of the certificate profile (plain HTTP, because the device doesn't trust the certificate yet), a QR code for it and the fingerprint to check. It then prints the address to open on the device and a code to type on the page, then waits until a device uses one of them. See [Pair a device](/docs/other-devices/pairing/).
+
+| Flag   | Effect                                                  |
+| ------ | ------------------------------------------------------- |
+| `--qr` | Print a QR code even when the output is not a terminal. |
+
+```text
+Open this on the device:
+  https://nearhost.lab.example.com:6327/pair/K7M2QX9P
+
+Or go to the page and type the code: K7M2QX9P
+
+Waiting for the device. The code works once and expires in 10 minutes.
+Paired "Ada's iPad".
+```
+
+At a terminal, or with `--qr`, a QR code of the profile address comes before the fingerprint, and one of the pairing address comes after the code. Further addresses of the machine are listed under "Or, on another network:". A code is 8 characters and works once. After 10 minutes `pair` exits 1 with `The pairing code expired before a device used it.` ([`pair.code-invalid`](/docs/reference/errors/#pair.code-invalid)). Ctrl-C stops it with `Interrupted, so the code was not used.`
+
+With networked mode off, it exits 1 with `Networked mode is off, so no device can pair.` ([`network.off`](/docs/reference/errors/#network.off)). With no Nearhost running, it exits 1 with `Nearhost is not running.`
+
+## nearhost devices
+
+Lists the devices paired with the running Nearhost.
+
+```text
+NAME        PAIRED      LAST SEEN   FROM
+Ada's iPad  2026-12-01  just now    192.168.1.40
+```
+
+`PAIRED` and `LAST SEEN` read `just now`, `N min ago`, `N h ago` or a date, and `LAST SEEN` reads `never` for a device that has not been seen. With none, it prints `No devices are paired. Pair one with `nearhost pair`.`
+
+### nearhost devices revoke
+
+`nearhost devices revoke <name>` unpairs the device with that name. Its next request is refused and sent back to the page to pair again. It prints `Revoked "<name>".`
+
+With no Nearhost running, it edits the list of devices directly. An unknown name exits 1 with `No paired device is called "<name>".` ([`devices.unknown`](/docs/reference/errors/#devices.unknown)). See [List and revoke devices](/docs/other-devices/pairing/#list-and-revoke-devices).
+
+## nearhost network
+
+`nearhost network` groups the commands that set up networked mode. With no subcommand, it prints its help and exits 0. The `network:` section itself is in [config.yaml](/docs/reference/config/#the-network-section).
+
+### nearhost network token
+
+Saves the DNS provider's API token, which `certificates: acme` needs to get a certificate. It reads the token from the terminal without showing it, or from a pipe, and saves it where only you can read it. A running Nearhost reloads at once, and `Nearhost reloaded.` follows `Saved the DNS token.` or `Removed the DNS token.` when one is running.
+
+```text
+DNS provider token:
+Saved the DNS token.
+```
+
+| Flag      | Effect                                                     |
+| --------- | ---------------------------------------------------------- |
+| `--clear` | Remove the saved token. It prints `Removed the DNS token.` |
+
+An empty token saves nothing and exits 1 with `No token was given, so nothing was saved.` Nearhost reads the token from the `dns-token` file in its data folder first, then from `$NEARHOST_DNS_TOKEN`. See [The DNS token](/docs/other-devices/turn-it-on/#the-dns-token).
+
+### nearhost network firewall
+
+Adds a Windows Firewall rule called `Nearhost` that lets other devices on private and domain networks reach Nearhost. Windows asks once for an administrator's consent. Only Windows needs it: on macOS and Linux it prints `Nothing to do on <system>.`
+
+| It prints                                                                                                           | When                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `Added the firewall rule. Once networked mode is on, other devices on private networks can reach Nearhost.`         | The rule was added.                                                                        |
+| `The firewall rule is already in place.`                                                                            | Nothing to do.                                                                             |
+| `The Windows prompt was declined, so the firewall rule wasn't added.`, with the step `Run it again and choose Yes:` | You chose No. It exits 1 ([`network.firewall`](/docs/reference/errors/#network.firewall)). |
+
+Until the rule exists, a networked core waits, shows `waiting for the firewall rule` in `nearhost status`, and looks again every 30 seconds. See [On Windows: the firewall](/docs/other-devices/turn-it-on/#on-windows-the-firewall).
 
 ## nearhost add
 
@@ -493,7 +570,7 @@ Each line prints as soon as its check finishes, so a slow server does not hold b
 | Check                              | What it looks at                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `core`                             | Whether the background Nearhost runs, its version and what started it: `<version>, started by <how> (pid N)`. Not running is a note. A core of another release than this `nearhost`, or one that speaks another version of its API, warns, and the fix is `nearhost stop`, then `nearhost -d`.                                                                                                                                                                                                                                                                                                                                                           |
-| `core: browser`                    | Whether the core can open links, which it does for an always-allowed document and a Yes on the page. It warns when the core runs outside your desktop session (on macOS, outside the Aqua session; on Windows, outside your sign-in session), or, on Linux, has no `DISPLAY` or `WAYLAND_DISPLAY`, or no `xdg-open`. On a server with no desktop it warns, which is right.                                                                                                                                                                                                                                                                               |
+| `core: browser`                    | Whether the core can open links, which it does for an always-allowed document and a Yes on the page. It warns when the core runs outside your desktop session (on macOS, outside the Aqua session; on Windows, outside your sign-in session), or, on Linux, has no `DISPLAY` or `WAYLAND_DISPLAY`, or no `xdg-open`. On a server with no desktop it warns, which is right. On a networked core it passes with `opens nothing here: links show in the app`, unless `network.open_locally` is on.                                                                                                                                                          |
 | `core: ssh agent`                  | Whether the core's `SSH_AUTH_SOCK` answers. It warns when the socket cannot be reached, and notes when none is set, since `IdentityAgent` in `~/.ssh/config` may supply one. Not shown on Windows, where `ssh agent` below is checked.                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `core: docker`                     | Whether `docker` is on the core's `PATH` and answers `docker version`. A note when it is not on `PATH`, since only Docker projects need it; a warning when it does not answer, or takes over 5 seconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `core: ssh`                        | The `ssh` the core finds. A core with none fails.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -515,6 +592,11 @@ Each line prints as soon as its check finishes, so a slow server does not hold b
 | `hosts block`                      | Whether `/etc/hosts` has every name it needs: main names and web hosts, less exact names outside `.test` whose DNS answers are all loopback addresses. A block from Nearhost 0.7 or earlier, with no `::1` lines, warns. `nearhost hosts update` fixes it.                                                                                                                                                                                                                                                                                                                                                                                               |
 | `server <name>`                    | Whether `ssh <host>` connects without a prompt, for each server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `agents on <name>`                 | Whether the server takes the socket coding agents reach Nearhost on. A refusal warns.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `Network DNS token`                | Only with `network.certificates: acme`: whether a DNS token exists. The fix is to run `nearhost network token` and paste a Cloudflare token with Zone → DNS → Edit. ([`network.no-token`](/docs/reference/errors/#network.no-token))                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `Network name`                     | Only with networked mode on: whether `nearhost.<domain>` resolves to an address of this machine. It warns, and the fix is to point `*.<domain>` at this machine's LAN address in your DNS: public DNS, Pi-hole, Tailscale split DNS or your router. ([`network.dns`](/docs/reference/errors/#network.dns))                                                                                                                                                                                                                                                                                                                                               |
+| `Network page`                     | Whether the core serves its page, which devices pair on. It fails when the core runs with `--web-port 0`. ([`network.no-page`](/docs/reference/errors/#network.no-page))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `Network certificate`              | Where the page's certificate comes from: `Let's Encrypt, expires YYYY-MM-DD`, or `local CA (install the profile on each device from http://<address>/profile.mobileconfig)`. It fails when the core cannot read or load the certificate. ([`network.cert`](/docs/reference/errors/#network.cert))                                                                                                                                                                                                                                                                                                                                                        |
+| `Network firewall`                 | On Windows, whether the firewall rule is in place. The fix is to run `nearhost network firewall` in a terminal. ([`network.firewall`](/docs/reference/errors/#network.firewall))                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ### Project checks
 

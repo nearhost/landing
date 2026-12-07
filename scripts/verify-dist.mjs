@@ -4,6 +4,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { agentNote } from '../src/lib/markdown-twin.mjs';
 import { moves } from '../src/lib/coding-agents-redirect.mjs';
+import { compareVersions, hasChangelog, releaseUrl } from '../src/lib/changelog.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const failures = [];
@@ -118,6 +119,18 @@ if (existsSync(index)) {
     /data-version[^>]*>(v\d+\.\d+\.\d+[^<]*|latest)</.test(html),
     'footer version is neither a tag nor "latest"',
   );
+  // The prompt mark: a chevron and a dot, never the old arch.
+  const chevron = 'M13 17l15 15-15 15';
+  const favicon = join(dist, 'favicon.svg');
+  const faviconSvg = existsSync(favicon) ? readFileSync(favicon, 'utf8') : '';
+  check(faviconSvg.includes(chevron), 'dist/favicon.svg must draw the prompt chevron');
+  check(
+    !faviconSvg.includes('a18 18') && !faviconSvg.includes('a14 14'),
+    'dist/favicon.svg still draws the arch',
+  );
+  check(html.includes(chevron), 'the landing page mark must draw the prompt chevron');
+  check(!html.includes('a18 18'), 'the landing page still draws the arch mark');
+  check(existsSync(join(dist, 'logo.png')), 'dist/logo.png is missing');
   const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   const nodes = graphNodes(ld);
   const types = nodes.map((node) => node['@type']);
@@ -155,6 +168,14 @@ if (existsSync(index)) {
   for (const question of faq?.mainEntity ?? []) {
     check(headings.includes(question.name), `FAQ "${question.name}" is not on the page`);
   }
+  check(
+    headings.includes('Can I use Nearhost from a tablet or phone?'),
+    'the FAQ must answer whether Nearhost works from a tablet or phone',
+  );
+  check(
+    /<meta name="description" content="[^"]*tablet or phone/.test(html),
+    'the home page description must mention a tablet or phone',
+  );
   // Both demos hold sample data that must not be quoted as real.
   check(
     /<div class="(?:[^"]*\s)?frame(?:\s[^"]*)?"[^>]*\sdata-nosnippet[\s=>]/.test(html) &&
@@ -174,17 +195,46 @@ if (existsSync(index)) {
   );
   const at = (re) => html.search(re);
   // Each anchor must be found, so a missing one fails rather than passing as -1.
-  const order = [/Your browser is on this one\./, /id="agents"/, /id="how"/].map(at);
+  // Problem, then how to set it up, the demo to try it, what agents add and the tools it works with.
+  const order = [
+    /Your browser is on this one\./,
+    /id="how"/,
+    /id="demo"/,
+    /id="agents"/,
+    /id="tools"/,
+  ].map(at);
   check(
-    order[0] >= 0 && order[0] < order[1] && order[1] < order[2],
-    'the agents section must sit between the problem and the steps',
+    order.every((pos, i) => pos >= 0 && (i === 0 || order[i - 1] < pos)),
+    'sections must run problem, steps, demo, agents, works with',
+  );
+  check(
+    /id="demo"[\s\S]*?<h2[^>]*>Try the terminal app\.<\/h2>/.test(html),
+    'the demo needs its heading',
   );
   check(/<nav[\s\S]*?href="#agents"[\s\S]*?<\/nav>/.test(html), 'the nav must link to #agents');
+  // The hero shows the terminal app and the web app on three devices; the mock text is not
+  // quotable.
+  const devices = [...html.matchAll(/<[^>]+data-device="(laptop|tablet|phone)"[^>]*>/g)];
   check(
-    decode(html).includes(
-      'A coding agent on that machine can use it too: it asks to add the project, open a preview or show you a plan, and you say yes.',
-    ),
-    'the hero must mention coding agents',
+    devices.length >= 3 &&
+      ['laptop', 'tablet', 'phone'].every((d) => devices.some((m) => m[1] === d)),
+    'hero must show the laptop, tablet and phone',
+  );
+  check(
+    devices.every((m) => /role="img"/.test(m[0]) && /aria-label="[^"]{20,}"/.test(m[0])),
+    'each hero device needs role="img" and an aria-label',
+  );
+  // The caption stays quotable, so data-nosnippet sits on the two device groups, not the figure.
+  check(
+    /<figure[^>]*\sdata-hero-devices[\s=>]/.test(html) &&
+      !/<figure[^>]*data-hero-devices[^>]*data-nosnippet/.test(html) &&
+      /<div class="(?:[^"]*\s)?desk(?:\s[^"]*)?"[^>]*\sdata-nosnippet[\s=>]/.test(html) &&
+      /<div class="(?:[^"]*\s)?desk-small(?:\s[^"]*)?"[^>]*\sdata-nosnippet[\s=>]/.test(html),
+    'both hero device groups must be data-nosnippet, with the caption left quotable',
+  );
+  check(
+    /from the web app on your tablet and phone/.test(html),
+    'hero paragraph must name the web app',
   );
   const agents = html.match(/<section id="agents"[\s\S]*?<\/section>/)?.[0] ?? '';
   const tabs = [...agents.matchAll(/role="tab"[^>]*aria-controls="agents-(\w+)"/g)].map(
@@ -211,6 +261,21 @@ if (existsSync(index)) {
   );
   check(tabs.includes('codex'), 'the Codex scene is missing');
   check(tabs.includes('qwen'), 'the Qwen Code scene is missing');
+  // 0.17 adds a fourth scene: an agent on one server opens an app running on another.
+  const tabCount = [...agents.matchAll(/role="tab"/g)].length;
+  check(tabCount === 4, `the agent gallery must have exactly 4 scene tabs, found ${tabCount}`);
+  check(
+    ['Preview another machine', 'New in 0.16', '--on apollo'].every((text) =>
+      decode(agents).includes(text),
+    ),
+    'the previews-from-another-machine scene is missing',
+  );
+  check(
+    decode(agents.match(/<div class="intro[\s"][\s\S]*?<\/div>/)?.[0] ?? '')
+      .replace(/\s+/g, ' ')
+      .includes('on your laptop or tablet'),
+    'the gallery intro must say "on your laptop or tablet"',
+  );
   check(
     decode(agents).includes(
       'An agent on mini wants to show docs/plans/2026-10-28-checkout.md (plan)',
@@ -267,6 +332,30 @@ if (existsSync(index)) {
       'An agent on mini wants to open port 5173 on this laptop (browser preview).',
     ),
     'the passthrough prompt text changed',
+  );
+  // 0.17 names real tools: a section after the gallery, before the interface demo, linking the
+  // four new guides. Its two tool pictures are decoration and must not be quoted.
+  const tools = html.match(/<section[^>]*id="tools"[\s\S]*?<\/section>/)?.[0] ?? '';
+  check(tools !== '', 'the works-with section (id="tools") is missing');
+  check(
+    decode(tools).includes('Works with the tools you already run.'),
+    'the works-with heading is missing or changed',
+  );
+  for (const slug of [
+    'ios-simulator-from-another-mac',
+    'esp32-boards-in-the-browser',
+    'review-claude-code-plans',
+    'agent-browser-previews',
+  ]) {
+    check(
+      tools.includes(`href="${base}docs/guides/${slug}/"`),
+      `the works-with section must link the ${slug} guide`,
+    );
+  }
+  const shots = [...tools.matchAll(/<[^>]+data-tool-shot[^>]*>/g)].map((m) => m[0]);
+  check(
+    shots.length === 2 && shots.every((tag) => /data-nosnippet/.test(tag)),
+    `the two tool illustrations must be data-nosnippet, found ${shots.length} marked`,
   );
 }
 
@@ -594,6 +683,104 @@ if (existsSync(notFound)) {
   const html = readFileSync(notFound, 'utf8');
   check(!html.includes('data-agent-note'), '404.html must not carry the agent note');
   check(!html.includes('data-markdown-menu'), '404.html must not carry the Markdown menu');
+}
+
+// The old lime-on-green palette is gone from everything the site ships.
+const oldPalette =
+  '#d6f26b #0f1210 #161a17 #1d221e #2a312b #ecefe8 #c5ccc6 #a4ada5 #818a82 #f4f5f1 #e6e9e0 #dde0d9 #1b1f1c #3e463f #5c645d #626b63 #4a6200'.split(
+    ' ',
+  );
+for (const file of filesMatching(dist, ['.html', '.css', '.js', '.svg'])) {
+  const text = readFileSync(file, 'utf8').toLowerCase();
+  for (const hex of oldPalette) {
+    check(!text.includes(hex), `${relative(dist, file)} still uses the old palette colour ${hex}`);
+  }
+}
+
+// 13. The changelog exists exactly when there are release notes, newest release first.
+const changelogPage = join(dist, 'docs', 'changelog', 'index.html');
+const hasNotes = hasChangelog(fileURLToPath(new URL('../src/content/changelog/', import.meta.url)));
+check(
+  existsSync(changelogPage) === hasNotes,
+  hasNotes
+    ? 'src/content/changelog has notes, but dist/docs/changelog/index.html is missing'
+    : 'src/content/changelog has no notes, but dist/docs/changelog/index.html exists',
+);
+for (const file of ['docs/changelog.md', 'og/docs/changelog.png']) {
+  check(
+    existsSync(join(dist, file)) === hasNotes,
+    `dist/${file} ${hasNotes ? 'is missing' : 'exists without release notes'}`,
+  );
+}
+if (existsSync(changelogPage)) {
+  const html = readFileSync(changelogPage, 'utf8');
+  check(
+    (html.match(/<h1[\s>]/g) ?? []).length === 1,
+    'the changelog page must have exactly one h1',
+  );
+  const titles = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => decodeEntities(m[1]));
+  check(
+    titles.length === 1 && titles[0] === "Changelog: what's new in each Nearhost release",
+    `the changelog page needs one <title>, "Changelog: what's new in each Nearhost release"; found ${JSON.stringify(titles)}`,
+  );
+  const description = decodeEntities(
+    html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
+  );
+  check(
+    description.length > 0 && description.length <= 160,
+    `the changelog description must be 1 to 160 characters, is ${description.length}`,
+  );
+  const sections = [...html.matchAll(/<section\b[^>]*\bid="([^"]*)"[^>]*>([\s\S]*?)<\/section>/g)];
+  check(sections.length > 0, 'the changelog page has no release sections');
+  const versions = [];
+  for (const [, id, inner] of sections) {
+    const match = id.match(/^v(\d+)-(\d+)-(\d+)$/);
+    if (!match) {
+      failures.push(`the changelog section id "${id}" is not v<major>-<minor>-<patch>`);
+      continue;
+    }
+    const version = match.slice(1).join('.');
+    versions.push(version);
+    const links = inner.match(
+      /href="https:\/\/github\.com\/nearhost\/nearhost\/releases\/tag\/v[^"]*"/g,
+    );
+    check(
+      links?.length === 1 && links[0] === `href="${releaseUrl(version)}"`,
+      `the changelog section ${id} needs one link to ${releaseUrl(version)}`,
+    );
+  }
+  check(
+    versions.every((version, i) => i === 0 || compareVersions(versions[i - 1], version) > 0),
+    `the changelog sections are not newest first: ${versions.join(', ')}`,
+  );
+}
+
+// The title glyph is the prompt mark, not the old arch.
+if (existsSync(index)) {
+  check(
+    !readFileSync(index, 'utf8').includes('∩'),
+    'dist/index.html still has the old arch glyph ∩',
+  );
+}
+
+// 13. Each new guide exists, says which Nearhost it needs, and is listed in llms.txt.
+const newGuides = [
+  'ios-simulator-from-another-mac',
+  'esp32-boards-in-the-browser',
+  'review-claude-code-plans',
+  'agent-browser-previews',
+  'claude-code-localhost-url',
+];
+const llmsFile = join(dist, 'llms.txt');
+const llmsText = existsSync(llmsFile) ? readFileSync(llmsFile, 'utf8') : '';
+for (const slug of newGuides) {
+  const file = join(dist, 'docs', 'guides', slug, 'index.html');
+  check(existsSync(file), `docs/guides/${slug}/index.html is missing`);
+  if (existsSync(file)) {
+    const text = readFileSync(file, 'utf8').replace(/<[^>]*>/g, '');
+    check(text.includes('Needs Nearhost'), `docs/guides/${slug} must say "Needs Nearhost"`);
+  }
+  check(llmsText.includes(`docs/guides/${slug}`), `llms.txt must link docs/guides/${slug}`);
 }
 
 if (failures.length) {
