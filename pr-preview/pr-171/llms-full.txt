@@ -6645,7 +6645,7 @@ Names more than one label deep under the domain, such as `a.b.lab.example.com`, 
 
 ## `ca`: the local CA and its profile
 
-With `certificates: ca`, the core signs names with its own certificate authority. Each device must trust that authority once. Nearhost serves a configuration profile for it over plain HTTP, at the machine’s network addresses. It is served without pairing, so a device can install it before it pairs.
+With `certificates: ca`, the core signs names with its own certificate authority. Each device must trust that authority once. Nearhost serves a configuration profile for it over plain HTTP, at the machine’s network addresses. It is served without pairing, so a device can install it before it pairs. It is served only to devices on the networks in `allow`. Others get no answer.
 
 `nearhost doctor` prints where to get it:
 
@@ -6655,7 +6655,7 @@ local CA (install the profile on each device from http://192.168.1.20/profile.mo
 
 ### On an iPhone or iPad
 
-1. Run `nearhost pair` on the core’s machine. It prints the profile address first, with a QR code. On the device, scan the QR code in the Camera app, or open `http://192.168.1.20/profile.mobileconfig` in Safari.
+1. Run `nearhost pair` on the core’s machine. It prints the profile address on the machine’s main network address first, with a QR code. On the device, scan the QR code in the Camera app, or open `http://192.168.1.20/profile.mobileconfig` in Safari.
 2. Allow the download when it asks. The profile is called “Nearhost: Nearhost Local CA”.
 3. Open Settings. Tap “Profile Downloaded”, or find it under General → VPN & Device Management. Tap More Details and check that the SHA-256 fingerprint matches the one `nearhost pair` printed. If it doesn’t, don’t install the profile.
 4. Install the profile. Enter your passcode if asked.
