@@ -24,6 +24,20 @@ Two settings also work, but open far more than Nearhost:
 
 Every socket includes ones like Docker's `/var/run/docker.sock`, and a command that reaches Docker's socket can take over the machine. Use these settings only if that is acceptable where the agent runs; otherwise approve the command when the agent asks.
 
+## Nearhost answers from more than one machine
+
+The script exits with status 4 and lists the machines, as in [Which Nearhost an agent uses](https://nearhost.dev/pr-preview/pr-160/docs/coding-agents/how-it-works.md#which-nearhost-an-agent-uses):
+
+```text
+Nearhost answers here from 2 machines, and no app or interface is open on either. Ask the user which to use:
+```
+
+Open Nearhost's app or page on the machine to use, then ask again. Or name it, and the agent runs `use <socket>` with the path after `NEARHOST_SOCKET=`.
+
+## Nothing answers on a path
+
+If you set `NEARHOST_SOCKET` and the script says `Nothing answers on NEARHOST_SOCKET (<path>). Unset it to look in ~/.nearhost.`, that socket is gone. Unset it and run the command again. After `use`, `Nothing answers on <path>: run the command again to see the choices.` means the chosen Nearhost stopped. Run the command again, and pick again.
+
 ## Nearhost has no page or window to ask you in
 
 The agent reports that the request was refused, with:
