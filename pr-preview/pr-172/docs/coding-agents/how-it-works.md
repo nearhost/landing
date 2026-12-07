@@ -23,6 +23,54 @@ A socket path can be at most 103 bytes on macOS and 107 on Linux. With a home di
 
 To use one socket explicitly, set `NEARHOST_SOCKET` to its path where the agent runs.
 
+## Which Nearhost an agent uses
+
+An agent can reach more than one Nearhost. A laptop's, forwarded over SSH, and a server's own, such as a [networked core](https://nearhost.dev/pr-preview/pr-172/docs/other-devices.md) on an always-on machine, both answer on the machine the agent runs on. The skill's script picks one:
+
+- If one has its app or page open, the script uses that one.
+- If both are open, it uses the laptop's.
+- If none is open, it asks you.
+
+The script prints which it chose, and the agent tells you once:
+
+```text
+Using Nearhost on mini: its app is open. NEARHOST_SOCKET=/Users/dev/.nearhost/k3f9q2.sock
+Using Nearhost on dev, the laptop: apps are open on both. NEARHOST_SOCKET=/Users/dev/.nearhost/k3f9q2.sock
+```
+
+It picks again on each run, so it follows the app you have open.
+
+### When none is open
+
+With no app or interface open on any of them, the script exits with status 4 and lists them:
+
+```text
+Nearhost answers here from 2 machines, and no app or interface is open on either. Ask the user which to use:
+1. dev (the laptop, over SSH): NEARHOST_SOCKET=/home/dev/.nearhost/k3f9q2.sock
+2. mini (this machine, networked, for a paired device such as an iPad): NEARHOST_SOCKET=/home/dev/.nearhost/m7x2p4.sock
+```
+
+With three or more it says `any`. The last part of each line says what the machine is: `the laptop, over SSH`, `this machine, networked, for a paired device such as an iPad`, or `this machine`.
+
+The agent asks you which to use. You can answer two ways:
+
+- Open Nearhost's app or page on the one you mean. The agent runs the command again.
+- Name the machine. The agent runs `use` with the path after `NEARHOST_SOCKET=`, which keeps that Nearhost for the rest of the session:
+
+  ```sh
+  nearhost.sh use /home/dev/.nearhost/m7x2p4.sock
+  ```
+
+  ```text
+  Using Nearhost on mini for the rest of this session.
+  ```
+
+Without a session, `use` says to set `NEARHOST_SOCKET=<path>` on each run instead. With `--on <host>`, the script lists the machines on that host without paths, and you open the app or page on the one to use.
+
+### Follow-ups go to the same core
+
+A `wait`, or any other command that takes an id, goes to the Nearhost that knows the id. A request you approved on one stays with it, even after you open the app on another.
+
 ## Windows laptops
 
 On a Windows laptop, Nearhost listens on `~\.nearhost\<id>.sock` as on macOS and Linux. Windows' `ssh.exe` cannot forward a server's socket to a Unix socket on the laptop, so the socket on each server leads to a port on the laptop's `127.0.0.1` instead:

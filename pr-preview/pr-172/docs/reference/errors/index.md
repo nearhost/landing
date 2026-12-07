@@ -585,6 +585,24 @@ SSH refused to log in to a server.
 
 The user's SSH configuration for a server sets options Nearhost cannot keep out of its own connections.
 
+<h3 id="ssh.host-key-changed"><code>ssh.host-key-changed</code></h3>
+
+**Error** · status 409
+
+A server shows a different host key from the one known_hosts holds for it, and Nearhost never replaces a known key.
+
+<h3 id="ssh.host-key-unknown"><code>ssh.host-key-unknown</code></h3>
+
+**Error** · status 409
+
+A server's host key is not in known_hosts yet, so ssh does not log in to it until the key is trusted.
+
+<h3 id="ssh.key-install-failed"><code>ssh.key-install-failed</code></h3>
+
+**Error** · status 502
+
+The SSH key could not be added to the account's authorized_keys on a server.
+
 <h3 id="ssh.not-found"><code>ssh.not-found</code></h3>
 
 **Error** · status 503
@@ -596,6 +614,18 @@ ssh cannot be run, from this shell's PATH or that of Nearhost in the background,
 **Warning**
 
 The ssh Nearhost runs on Windows is not Microsoft's OpenSSH.
+
+<h3 id="ssh.password-attempts"><code>ssh.password-attempts</code></h3>
+
+**Error** · status 429
+
+Too many passwords were refused for an account on a server, so another cannot be tried for a few minutes.
+
+<h3 id="ssh.password-refused"><code>ssh.password-refused</code></h3>
+
+**Error** · status 401
+
+A server refused the password given to sign in once and install the SSH key.
 
 <h3 id="ssh.socket-path-too-long"><code>ssh.socket-path-too-long</code></h3>
 
@@ -1121,7 +1151,7 @@ Nearhost could not read the grants that let an agent's requests open without ask
 
 **Error** · status 400
 
-A passthrough was asked for on the laptop's own socket, and passthroughs forward a server's port.
+A passthrough of this machine's own port was asked for on a core that is not networked.
 
 <h3 id="agent.nearhostrc-unread"><code>agent.nearhostrc-unread</code></h3>
 
@@ -1273,6 +1303,12 @@ The server's SSH daemon refused to forward the socket coding agents use.
 
 Coding agents on a server cannot reach Nearhost.
 
+<h3 id="agents.windows-server"><code>agents.windows-server</code></h3>
+
+**Error** · status 400
+
+A server runs Windows, which Nearhost does not support as a server, so agents there cannot reach Nearhost.
+
 ## Documents
 
 See [Documents](https://nearhost.dev/pr-preview/pr-172/docs/coding-agents/documents.md).
@@ -1313,6 +1349,12 @@ The document server has nothing at the path asked for.
 
 A document could not be opened in the browser; its address still works.
 
+<h3 id="documents.open-in-app"><code>documents.open-in-app</code></h3>
+
+**Error** · status 409
+
+The core is networked, so it opens nothing in a browser on its own machine.
+
 <h3 id="documents.unreadable"><code>documents.unreadable</code></h3>
 
 **Error** · status 502
@@ -1323,53 +1365,23 @@ The document could not be read.
 
 See [Nearhost's page](https://nearhost.dev/pr-preview/pr-172/docs/guides/run-in-the-background.md#nearhosts-page).
 
-<h3 id="page.answer-failed"><code>page.answer-failed</code></h3>
-
-**Error** · status 502
-
-The core could not take the answer given on the page.
-
-<h3 id="page.answer-not-offered"><code>page.answer-not-offered</code></h3>
-
-**Error** · status 400
-
-The answer sent is not one the request offers.
-
-<h3 id="page.change-answer-invalid"><code>page.change-answer-invalid</code></h3>
-
-**Error** · status 400
-
-The answer sent for a .nearhostrc change is not approve or decline for the change shown.
-
-<h3 id="page.change-changed"><code>page.change-changed</code></h3>
-
-**Error** · status 409
-
-The .nearhostrc change changed again, so the answer was not for the change now waiting.
-
-<h3 id="page.not-opened"><code>page.not-opened</code></h3>
-
-**Error** · status 502
-
-The answer ended the request, as what it asked for could not be opened.
-
-<h3 id="page.proposal-decline-only"><code>page.proposal-decline-only</code></h3>
-
-**Error** · status 400
-
-A proposal can only be declined on the page; reviewing it needs Nearhost on this machine.
-
 <h3 id="page.render-failed"><code>page.render-failed</code></h3>
 
 **Error** · status 500
 
 Nearhost's page could not be drawn.
 
-<h3 id="page.request-ended"><code>page.request-ended</code></h3>
+<h3 id="proxy.api-sign-in"><code>proxy.api-sign-in</code></h3>
 
-**Warning** · status 409
+**Error** · status 401
 
-The request on the page has been answered or has ended.
+Nearhost's API was asked for by a browser with neither the page's cookie nor a paired device's.
+
+<h3 id="proxy.api-write-refused"><code>proxy.api-write-refused</code></h3>
+
+**Error** · status 403
+
+A change through Nearhost's API lacked the page's origin, its token or a JSON body, so it was refused.
 
 <h3 id="proxy.app-not-answering"><code>proxy.app-not-answering</code></h3>
 
@@ -1516,6 +1528,92 @@ A device made too many wrong attempts to pair or sign in, so it must wait.
 **Error** · status 503
 
 A site on the network domain needs a paired device, and Nearhost's page, where devices pair, is not served.
+
+## Setting up servers and projects
+
+<h3 id="setup.fingerprint-moved"><code>setup.fingerprint-moved</code></h3>
+
+**Error** · status 409
+
+A server's host key changed after the user saw it, so it was not trusted and no password was sent.
+
+<h3 id="setup.folder-outside-home"><code>setup.folder-outside-home</code></h3>
+
+**Error** · status 403
+
+A folder outside the home folder was asked for on the machine Nearhost runs on.
+
+<h3 id="setup.folder-unreadable"><code>setup.folder-unreadable</code></h3>
+
+**Error** · status 422
+
+A folder to list or to work out a project from cannot be read, for instance because its permissions do not let Nearhost in.
+
+<h3 id="setup.host-clash"><code>setup.host-clash</code></h3>
+
+**Error** · status 409
+
+A project was to be saved serving a host another enabled project serves.
+
+<h3 id="setup.invalid"><code>setup.invalid</code></h3>
+
+**Error** · status 422
+
+A server or project to save has a value the config does not take.
+
+<h3 id="setup.key-exists"><code>setup.key-exists</code></h3>
+
+**Error** · status 409
+
+An SSH key was to be made where a key file already is.
+
+<h3 id="setup.key-has-passphrase"><code>setup.key-has-passphrase</code></h3>
+
+**Error** · status 409
+
+Every SSH key Nearhost could install on a server has a passphrase, and no ssh agent holds one, so Nearhost in the background could not log in with it.
+
+<h3 id="setup.local-server"><code>setup.local-server</code></h3>
+
+**Error** · status 409
+
+The machine Nearhost runs on, local, cannot be removed as a server.
+
+<h3 id="setup.name-taken"><code>setup.name-taken</code></h3>
+
+**Error** · status 409
+
+A server or project was to be saved with a name another already has.
+
+<h3 id="setup.needs-approval"><code>setup.needs-approval</code></h3>
+
+**Error** · status 409
+
+A project's .nearhostrc asks for something the user has not approved, so the project was not saved.
+
+<h3 id="setup.needs-direct"><code>setup.needs-direct</code></h3>
+
+**Error** · status 409
+
+A server is reached through a jump host or a proxy command, so Nearhost cannot check its host key or sign in to it with a password.
+
+<h3 id="setup.port-clash"><code>setup.port-clash</code></h3>
+
+**Error** · status 409
+
+A project was to be saved forwarding a loopback port another enabled project forwards.
+
+<h3 id="setup.proposal-ended"><code>setup.proposal-ended</code></h3>
+
+**Warning**
+
+A project was saved for an agent's proposal that was no longer waiting, so the agent was not told.
+
+<h3 id="setup.rate-limited"><code>setup.rate-limited</code></h3>
+
+**Error** · status 429
+
+A device made too many requests to Nearhost's API in a short time, so it must wait.
 
 ## The control API
 
