@@ -4,6 +4,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { agentNote } from '../src/lib/markdown-twin.mjs';
 import { moves } from '../src/lib/coding-agents-redirect.mjs';
+import { compareVersions, hasChangelog, releaseUrl } from '../src/lib/changelog.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const failures = [];
@@ -647,6 +648,64 @@ for (const file of filesMatching(dist, ['.html', '.css', '.js', '.svg'])) {
   for (const hex of oldPalette) {
     check(!text.includes(hex), `${relative(dist, file)} still uses the old palette colour ${hex}`);
   }
+}
+
+// 13. The changelog exists exactly when there are release notes, newest release first.
+const changelogPage = join(dist, 'docs', 'changelog', 'index.html');
+const hasNotes = hasChangelog(fileURLToPath(new URL('../src/content/changelog/', import.meta.url)));
+check(
+  existsSync(changelogPage) === hasNotes,
+  hasNotes
+    ? 'src/content/changelog has notes, but dist/docs/changelog/index.html is missing'
+    : 'src/content/changelog has no notes, but dist/docs/changelog/index.html exists',
+);
+for (const file of ['docs/changelog.md', 'og/docs/changelog.png']) {
+  check(
+    existsSync(join(dist, file)) === hasNotes,
+    `dist/${file} ${hasNotes ? 'is missing' : 'exists without release notes'}`,
+  );
+}
+if (existsSync(changelogPage)) {
+  const html = readFileSync(changelogPage, 'utf8');
+  check(
+    (html.match(/<h1[\s>]/g) ?? []).length === 1,
+    'the changelog page must have exactly one h1',
+  );
+  const titles = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => decodeEntities(m[1]));
+  check(
+    titles.length === 1 && titles[0] === "Changelog: what's new in each Nearhost release",
+    `the changelog page needs one <title>, "Changelog: what's new in each Nearhost release"; found ${JSON.stringify(titles)}`,
+  );
+  const description = decodeEntities(
+    html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
+  );
+  check(
+    description.length > 0 && description.length <= 160,
+    `the changelog description must be 1 to 160 characters, is ${description.length}`,
+  );
+  const sections = [...html.matchAll(/<section\b[^>]*\bid="([^"]*)"[^>]*>([\s\S]*?)<\/section>/g)];
+  check(sections.length > 0, 'the changelog page has no release sections');
+  const versions = [];
+  for (const [, id, inner] of sections) {
+    const match = id.match(/^v(\d+)-(\d+)-(\d+)$/);
+    if (!match) {
+      failures.push(`the changelog section id "${id}" is not v<major>-<minor>-<patch>`);
+      continue;
+    }
+    const version = match.slice(1).join('.');
+    versions.push(version);
+    const links = inner.match(
+      /href="https:\/\/github\.com\/nearhost\/nearhost\/releases\/tag\/v[^"]*"/g,
+    );
+    check(
+      links?.length === 1 && links[0] === `href="${releaseUrl(version)}"`,
+      `the changelog section ${id} needs one link to ${releaseUrl(version)}`,
+    );
+  }
+  check(
+    versions.every((version, i) => i === 0 || compareVersions(versions[i - 1], version) > 0),
+    `the changelog sections are not newest first: ${versions.join(', ')}`,
+  );
 }
 
 // The title glyph is the prompt mark, not the old arch.
