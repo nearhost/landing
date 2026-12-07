@@ -4,6 +4,8 @@
 
 Let a coding agent show a plan, spec or mockup it wrote in your laptop's browser, after you allow it in Nearhost.
 
+For a step-by-step walk-through, see [Review Claude Code's plans in your browser](https://nearhost.dev/pr-preview/pr-151/docs/guides/review-claude-code-plans.md).
+
 With the [`nearhost` skill installed](https://nearhost.dev/pr-preview/pr-151/docs/coding-agents.md#install-the-skill), when an agent writes a plan, spec, report or HTML mockup for you to read, it can ask Nearhost to show it. Nearhost serves the document at an address on your laptop and opens it in your browser. This works for an agent on the laptop and for one on a server Nearhost is connected to, so you no longer need a second terminal to read a path on a server. Markdown is shown as a page; HTML is served as written. Agents offer this only for documents they wrote for you, never for code or config files. You can also ask directly with `/nearhost open <path>` in Claude Code, or `$nearhost open <path>` in Codex. Needs Nearhost 0.11.0 or later; an older one answers without them, and the agent tells you to update it.
 
 1. The agent asks, and Nearhost opens a prompt over the interface, or, with no interface open, waits for your answer on its page, at a link the agent prints: `Claude Code on mini wants to show plans/2026-10-28-x.md`, with a line saying which folder Nearhost will serve.
@@ -13,6 +15,10 @@ With the [`nearhost` skill installed](https://nearhost.dev/pr-preview/pr-151/doc
 If the background Nearhost cannot open a browser, as when it runs outside your desktop session, the agent still gives you the address; open it yourself. `nearhost doctor` shows `core: browser` when the core cannot open links.
 
 With Always allow, the document opens in your browser at once, and Nearhost shows `Claude Code on mini opened plans/2026-10-28-x.md` in the status line. That holds for folders you have approved; a document in another folder prompts first. A server may open 5 documents a minute without a prompt, and past that you are asked. The same document opened again by the same agent within 5 seconds opens no second tab.
+
+## On a networked core
+
+A [networked core](https://nearhost.dev/pr-preview/pr-151/docs/other-devices.md) opens nothing in a browser on its own machine. What it would open shows in the web app's Opened list on a paired device, and in the app's Documents. Asking Nearhost to open one on that machine is refused with `documents.open-in-app`: `Nearhost on <machine> doesn't open a browser.` It says the core is networked, so what it would open is in the app instead, and gives the page's address to open on a paired device. The document's address works on a paired device. See [Documents in the web app](https://nearhost.dev/pr-preview/pr-151/docs/other-devices/the-web-app.md#documents), and [Links on the core's machine](https://nearhost.dev/pr-preview/pr-151/docs/other-devices/turn-it-on.md#links-on-the-cores-machine) to open links on the machine too.
 
 ## What is served
 

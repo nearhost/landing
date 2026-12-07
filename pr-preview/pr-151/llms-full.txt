@@ -321,7 +321,7 @@ c  connect a server, so its agents reach Nearhost
 
 Press `c` to connect the server without adding a project first, so a coding agent working there can ask Nearhost to add one. With several servers, Nearhost asks which. See [Coding agents](/pr-preview/pr-151/docs/coding-agents/).
 
-Below them are the folder you started in, whether the certificate authority is trusted, the proxy’s ports, and, from Nearhost 0.8.0, a link to Nearhost’s page at `https://nearhost.localhost:6327`, or on the port `--web-port` gives, unless that port was taken or `--web-port 0` turned it off. See [TLS and the proxy](/pr-preview/pr-151/docs/concepts/tls-and-the-proxy/). Press `n` to serve a project from this machine, or from a server you have added. Press `s` first if the project is on a machine you reach over SSH. See [Add a server](/pr-preview/pr-151/docs/getting-started/add-a-server/) and [Add a project](/pr-preview/pr-151/docs/getting-started/add-a-project/).
+Below them are the folder you started in, whether the certificate authority is trusted, the proxy’s ports, and, from Nearhost 0.8.0, a link to [Nearhost’s page](/pr-preview/pr-151/docs/other-devices/the-web-app/) at `https://nearhost.localhost:6327`, or on the port `--web-port` gives, unless that port was taken or `--web-port 0` turned it off. See [TLS and the proxy](/pr-preview/pr-151/docs/concepts/tls-and-the-proxy/). Press `n` to serve a project from this machine, or from a server you have added. Press `s` first if the project is on a machine you reach over SSH. See [Add a server](/pr-preview/pr-151/docs/getting-started/add-a-server/) and [Add a project](/pr-preview/pr-151/docs/getting-started/add-a-project/).
 
 ## Welcome to Nearhost
 
@@ -397,7 +397,7 @@ With it on, Nearhost may still ask for your password the first time, then use To
 Once a project exists, the screen has a sidebar on the left, with Home at the top and each server’s projects below, and the selected row’s details on the right. Home shows:
 
 * `proxy`: whether it is serving, and on which ports
-* `page`: a link to Nearhost’s page at `https://nearhost.localhost:6327`, or the port `--web-port` gives, once the proxy is serving. It is left out when that port was taken, or when `--web-port 0` turned the page off. Needs Nearhost 0.8.0 or later.
+* `page`: a link to [Nearhost’s page](/pr-preview/pr-151/docs/other-devices/the-web-app/) at `https://nearhost.localhost:6327`, or the port `--web-port` gives, once the proxy is serving. It is left out when that port was taken, or when `--web-port 0` turned the page off. Needs Nearhost 0.8.0 or later.
 * `local CA`: whether it is trusted, and when it expires
 * `hosts`: whether the hosts file has every project’s name
 * `config`: the path of the config file
@@ -435,6 +435,8 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 <host> true
 ```
 
 If it exits 0, Nearhost can connect. If it asks about a host key or a passphrase, answer it in a normal `ssh <host>` session first.
+
+A server must run macOS or Linux. A Windows server connects, but shows [`agents.windows-server`](/pr-preview/pr-151/docs/reference/errors/#agents.windows-server), and agents there cannot reach Nearhost.
 
 ## From the interface
 
@@ -484,7 +486,7 @@ Nothing is installed on the remote machine. Nearhost makes a private `~/.nearhos
 
 > Register a directory on this machine or a server and serve it at an alias.
 
-A project is a directory, on this machine or on a server, that runs an HTTP service. Nearhost reads the project’s files to work out its ports, then serves it at an alias, `<name>.test` unless you choose another. The service can be anything that listens on a port.
+A project is a directory, on this machine or on a server, that runs an HTTP service. Nearhost reads the project’s files to work out its ports, then serves it at an alias, `<name>.test` unless you choose another. The service can be anything that listens on a port. The [serve-sim](/pr-preview/pr-151/docs/guides/ios-simulator-from-another-mac/) and [Preflash](/pr-preview/pr-151/docs/guides/esp32-boards-in-the-browser/) guides show two tools that serve a page on a port.
 
 ## From the interface
 
@@ -604,6 +606,8 @@ A coding agent can ask Nearhost to add the project it is working in, can read wh
 * [Browser previews from a server](/pr-preview/pr-151/docs/coding-agents/browser-previews/): the agent asks to forward its dev server’s port, and the preview opens in your laptop’s browser.
 * [Documents from coding agents](/pr-preview/pr-151/docs/coding-agents/documents/): the agent asks to show a plan, spec or mockup it wrote, and Nearhost opens it in your browser.
 
+For step-by-step walk-throughs, see [Open a coding agent’s localhost preview in your browser](/pr-preview/pr-151/docs/guides/agent-browser-previews/) and [Review Claude Code’s plans in your browser](/pr-preview/pr-151/docs/guides/review-claude-code-plans/).
+
 An add waits for your yes in Nearhost. A browser preview or a document asks first too, unless you chose Always allow for it. You answer in the interface or, with none open, on Nearhost’s page. See [Prompts and Always allow](/pr-preview/pr-151/docs/coding-agents/prompts-and-always-allow/).
 
 ## Install the skill
@@ -647,6 +651,8 @@ A proposal waits for you whenever Nearhost can ask: with the interface open, or 
 # Browser previews from a server
 
 > Let a coding agent on a server open its dev server's preview in your laptop's browser, after you allow it in Nearhost.
+
+For a step-by-step walk-through, see [Open a coding agent’s localhost preview in your browser](/pr-preview/pr-151/docs/guides/agent-browser-previews/). If Claude Code gave you a `localhost` address that does not open, see [Claude Code shows a localhost URL you can’t open](/pr-preview/pr-151/docs/guides/claude-code-localhost-url/).
 
 With the [`nearhost` skill installed](/pr-preview/pr-151/docs/coding-agents/#install-the-skill), an agent on a server can start a dev server, but you cannot see it in your browser until its port is forwarded to your laptop. With a passthrough, the agent asks Nearhost to forward that one port for the rest of the session, and you approve it first. The preview then opens on your laptop. It works for any HTTP dev server, whatever it is built with, as long as the page loads everything from that one port. Needs Nearhost 0.10.0 or later; an older Nearhost answers without passthrough, and the agent tells you to update it.
 
@@ -696,6 +702,28 @@ If no Nearhost reaches that machine, the skill falls back to forwarding the port
 
 A session can open passthroughs on several machines. When the session ends, Claude Code’s `SessionEnd` hook closes all of them, within about 2.5 seconds. One it cannot close in time, because that host is unreachable, stays open until Nearhost drops that server’s connection or you close it with `x` in the `passthroughs` panel. The same option works from `nearhost.ps1` on Windows; the host it runs on must be a Linux or macOS server.
 
+## On a networked core
+
+A [networked core](/pr-preview/pr-151/docs/other-devices/) allows passthroughs of its own ports as well. An agent on the core’s machine asks for a port it runs a dev server on, and you approve it as usual. A paired device, such as a tablet, can then open the preview, because the passthrough gets an HTTPS name. Here the core’s machine is called `core`:
+
+```text
+https://p5173-core.lab.example.com
+```
+
+The name is `p<port>-<origin>.<domain>`. The origin is the server’s name, or the machine’s hostname for a passthrough of the core’s own port. See [Passthrough names](/pr-preview/pr-151/docs/other-devices/names/#passthrough-names). The agent gives you this link as well as the laptop URL. A paired device opens it from the web app’s Opened list with Open in browser. See [On a networked core](/pr-preview/pr-151/docs/other-devices/the-web-app/#on-a-networked-core).
+
+Two kinds of request are answered at once, with no prompt. If a running project covers the port, the answer is `via: project`, whichever machine the request is for. If the request is for the core’s own port and an open passthrough from a server already forwards it there, the answer is `via: passthrough`. Neither answer has an `id`, so there is nothing to wait for or close. The skill tells the agent that a `via: passthrough` link lasts only as long as that other passthrough, so the agent asks again before giving it again.
+
+## On a laptop that isn’t networked
+
+A laptop whose Nearhost isn’t networked gives no passthrough for its own ports. The agent’s request is refused with `agent.local-passthrough`:
+
+```text
+Nearhost on dev is not networked, so it gives no passthrough for its own ports; use http://localhost:5173/ as it is.
+```
+
+The agent then gives you the `localhost` URL as it is. It already works on that machine. To reach a dev server there from a tablet, [turn on networked mode](/pr-preview/pr-151/docs/other-devices/turn-it-on/).
+
 ## When a passthrough ends
 
 A passthrough ends when any of these happens:
@@ -720,6 +748,8 @@ ssh -N -o ExitOnForwardFailure=yes -L <port>:localhost:<port> <server>
 
 > Let a coding agent show a plan, spec or mockup it wrote in your laptop's browser, after you allow it in Nearhost.
 
+For a step-by-step walk-through, see [Review Claude Code’s plans in your browser](/pr-preview/pr-151/docs/guides/review-claude-code-plans/).
+
 With the [`nearhost` skill installed](/pr-preview/pr-151/docs/coding-agents/#install-the-skill), when an agent writes a plan, spec, report or HTML mockup for you to read, it can ask Nearhost to show it. Nearhost serves the document at an address on your laptop and opens it in your browser. This works for an agent on the laptop and for one on a server Nearhost is connected to, so you no longer need a second terminal to read a path on a server. Markdown is shown as a page; HTML is served as written. Agents offer this only for documents they wrote for you, never for code or config files. You can also ask directly with `/nearhost open <path>` in Claude Code, or `$nearhost open <path>` in Codex. Needs Nearhost 0.11.0 or later; an older one answers without them, and the agent tells you to update it.
 
 1. The agent asks, and Nearhost opens a prompt over the interface, or, with no interface open, waits for your answer on its page, at a link the agent prints: `Claude Code on mini wants to show plans/2026-10-28-x.md`, with a line saying which folder Nearhost will serve.
@@ -729,6 +759,10 @@ With the [`nearhost` skill installed](/pr-preview/pr-151/docs/coding-agents/#ins
 If the background Nearhost cannot open a browser, as when it runs outside your desktop session, the agent still gives you the address; open it yourself. `nearhost doctor` shows `core: browser` when the core cannot open links.
 
 With Always allow, the document opens in your browser at once, and Nearhost shows `Claude Code on mini opened plans/2026-10-28-x.md` in the status line. That holds for folders you have approved; a document in another folder prompts first. A server may open 5 documents a minute without a prompt, and past that you are asked. The same document opened again by the same agent within 5 seconds opens no second tab.
+
+## On a networked core
+
+A [networked core](/pr-preview/pr-151/docs/other-devices/) opens nothing in a browser on its own machine. What it would open shows in the web app’s Opened list on a paired device, and in the app’s Documents. Asking Nearhost to open one on that machine is refused with `documents.open-in-app`: `Nearhost on <machine> doesn't open a browser.` It says the core is networked, so what it would open is in the app instead, and gives the page’s address to open on a paired device. The document’s address works on a paired device. See [Documents in the web app](/pr-preview/pr-151/docs/other-devices/the-web-app/#documents), and [Links on the core’s machine](/pr-preview/pr-151/docs/other-devices/turn-it-on/#links-on-the-cores-machine) to open links on the machine too.
 
 ## What is served
 
@@ -796,6 +830,55 @@ A socket path can be at most 103 bytes on macOS and 107 on Linux. With a home di
 * **A server that is this machine.** A server whose home is the laptop’s own, such as `ssh_host: localhost` on your account, gets no forward: agents there already reach Nearhost on the laptop’s socket. Nearhost tells this from another machine whose home has the same path, such as a second Mac with the same user name, by checking whether the server sees a file it has just made on the laptop. That machine gets its forward like any other.
 
 To use one socket explicitly, set `NEARHOST_SOCKET` to its path where the agent runs.
+
+## Which Nearhost an agent uses
+
+An agent can reach more than one Nearhost. A laptop’s, forwarded over SSH, and a server’s own, such as a [networked core](/pr-preview/pr-151/docs/other-devices/) on an always-on machine, both answer on the machine the agent runs on. The skill’s script picks one:
+
+* If one has its app or page open, the script uses that one.
+* If both are open, it uses the laptop’s.
+* If none is open, it asks you.
+
+The script prints which it chose, and the agent tells you once:
+
+```text
+Using Nearhost on mini: its app is open. NEARHOST_SOCKET=/Users/dev/.nearhost/k3f9q2.sock
+Using Nearhost on dev, the laptop: apps are open on both. NEARHOST_SOCKET=/Users/dev/.nearhost/k3f9q2.sock
+```
+
+It picks again on each run, so it follows the app you have open.
+
+### When none is open
+
+With no app or interface open on any of them, the script exits with status 4 and lists them:
+
+```text
+Nearhost answers here from 2 machines, and no app or interface is open on either. Ask the user which to use:
+1. dev (the laptop, over SSH): NEARHOST_SOCKET=/home/dev/.nearhost/k3f9q2.sock
+2. mini (this machine, networked, for a paired device such as an iPad): NEARHOST_SOCKET=/home/dev/.nearhost/m7x2p4.sock
+```
+
+With three or more it says `any`. The last part of each line says what the machine is: `the laptop, over SSH`, `this machine, networked, for a paired device such as an iPad`, or `this machine`.
+
+The agent asks you which to use. You can answer two ways:
+
+* Open Nearhost’s app or page on the one you mean. The agent runs the command again.
+
+* Name the machine. The agent runs `use` with the path after `NEARHOST_SOCKET=`, which keeps that Nearhost for the rest of the session:
+
+  ```sh
+  nearhost.sh use /home/dev/.nearhost/m7x2p4.sock
+  ```
+
+  ```text
+  Using Nearhost on mini for the rest of this session.
+  ```
+
+Without a session, `use` says to set `NEARHOST_SOCKET=<path>` on each run instead. With `--on <host>`, the script lists the machines on that host without paths, and you open the app or page on the one to use.
+
+### Follow-ups go to the same core
+
+A `wait`, or any other command that takes an id, goes to the Nearhost that knows the id. A request you approved on one stays with it, even after you open the app on another.
 
 ## Windows laptops
 
@@ -874,6 +957,8 @@ For a proposal, it says to run `nearhost` on the laptop to review it, and gives 
 
 With no interface attached and the page off, because you gave `--web-port 0` or its port was taken, there is nowhere to ask, and the agent is told so. See [Nearhost has no page or window to ask you in](/pr-preview/pr-151/docs/coding-agents/troubleshooting/#nearhost-has-no-page-or-window-to-ask-you-in).
 
+On a [networked core](/pr-preview/pr-151/docs/other-devices/), the approve link works on a paired device: open it in the web app or the browser there and answer. The web app also shows the request in its approvals. See [Approvals](/pr-preview/pr-151/docs/other-devices/the-web-app/#approvals).
+
 ## Always allow
 
 Always allow covers one tool on one server: Claude Code on `mini`, say, but not Claude Code on another server, and not another tool on `mini`. Only Claude Code is offered it. Codex documents no variable that identifies it, so Codex and every other agent are shown as `An agent`, are always prompted and are never offered Always allow.
@@ -926,6 +1011,20 @@ Two settings also work, but open far more than Nearhost:
 * **Codex’s** `network_access = true` under `[sandbox_workspace_write]` gives its sandbox the network and every socket.
 
 Every socket includes ones like Docker’s `/var/run/docker.sock`, and a command that reaches Docker’s socket can take over the machine. Use these settings only if that is acceptable where the agent runs; otherwise approve the command when the agent asks.
+
+## Nearhost answers from more than one machine
+
+The script exits with status 4 and lists the machines, as in [Which Nearhost an agent uses](/pr-preview/pr-151/docs/coding-agents/how-it-works/#which-nearhost-an-agent-uses):
+
+```text
+Nearhost answers here from 2 machines, and no app or interface is open on either. Ask the user which to use:
+```
+
+Open Nearhost’s app or page on the machine to use, then ask again. Or name it, and the agent runs `use <socket>` with the path after `NEARHOST_SOCKET=`.
+
+## Nothing answers on a path
+
+If you set `NEARHOST_SOCKET` and the script says `Nothing answers on NEARHOST_SOCKET (<path>). Unset it to look in ~/.nearhost.`, that socket is gone. Unset it and run the command again. After `use`, `Nothing answers on <path>: run the command again to see the choices.` means the chosen Nearhost stopped. Run the command again, and pick again.
 
 ## Nearhost has no page or window to ask you in
 
@@ -1409,7 +1508,7 @@ sudo nearhost hosts apply --file /etc/hosts
 
 with the aliases on its standard input, one per line. The command is an internal step, so it does not appear in `nearhost --help`. Only one project’s start asks at a time.
 
-In the interface, the password is asked for in a box, and `sudo` remembers it for a few minutes. Where `sudo` asks every time, Nearhost hands over to the terminal for it. See [First run](/pr-preview/pr-151/docs/getting-started/first-run/#the-password-box). `nearhost up` asks in the terminal. The background Nearhost never asks: it leaves the project stopped, and `nearhost hosts update` in a terminal brings the block up to date and tells it to start the project.
+In the interface, the password is asked for in a box, and `sudo` remembers it for a few minutes. Where `sudo` asks every time, Nearhost hands over to the terminal for it. See [First run](/pr-preview/pr-151/docs/getting-started/first-run/#the-password-box). `nearhost up` asks in the terminal. The background Nearhost never asks: it leaves the project stopped, and `nearhost hosts update` in a terminal brings the block up to date and tells it to start the project. On a [networked](/pr-preview/pr-151/docs/other-devices/turn-it-on/) core it starts the project anyway, with a warning that `nearhost hosts update` clears.
 
 On Windows, Nearhost runs itself as administrator through User Account Control instead, which shows Windows’ own prompt. The aliases go to it in a temporary file rather than on its standard input, and it checks them as strictly as the `sudo` step does. Windows does not remember the approval, so every change asks. If you choose No, the file stays as it was. After each change Nearhost clears Windows’ DNS cache, so the new names resolve at once. See [First run](/pr-preview/pr-151/docs/getting-started/first-run/#on-windows).
 
@@ -1479,7 +1578,7 @@ Caddy runs inside the Nearhost process, with its storage in Nearhost’s data fo
 
 It answers only this machine, and, for a project whose `.nearhostrc` sets `docker_clients`, containers on this machine’s Docker networks. A request from another computer, or for a name Nearhost does not serve, has its connection closed with no answer.
 
-While Nearhost runs, even with no projects, `https://nearhost.localhost:6327` shows Nearhost’s own page. It also shows what Nearhost is serving and any request from a coding agent waiting for your answer, so you can answer without the interface. See [Nearhost’s page](/pr-preview/pr-151/docs/guides/run-in-the-background/#nearhosts-page). No project uses that port, and no project may use the name `nearhost.localhost`, so the page is there whatever the projects serve. `https://localhost:6327` shows the page too, without the document list. `localhost` on the HTTPS port belongs to projects: when no project serves it, `https://localhost` gets its connection closed, like any name Nearhost does not serve. `--web-port` moves the port, and `--web-port 0` turns the page off. If the page’s port is taken, Nearhost starts without the page and says so, and `nearhost doctor` warns. Pass `--web-port` to choose another port. A taken HTTPS or HTTP port is different: Nearhost does not start the proxy. The page needs Nearhost 0.8.0 or later.
+While Nearhost runs, even with no projects, `https://nearhost.localhost:6327` shows Nearhost’s own page, the [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/). It also shows what Nearhost is serving and any request from a coding agent waiting for your answer, so you can answer without the interface. See [Nearhost’s page](/pr-preview/pr-151/docs/guides/run-in-the-background/#nearhosts-page). No project uses that port, and no project may use the name `nearhost.localhost`, so the page is there whatever the projects serve. `https://localhost:6327` shows the page too, without the document list. `localhost` on the HTTPS port belongs to projects: when no project serves it, `https://localhost` gets its connection closed, like any name Nearhost does not serve. `--web-port` moves the port, and `--web-port 0` turns the page off. If the page’s port is taken, Nearhost starts without the page and says so, and `nearhost doctor` warns. Pass `--web-port` to choose another port. A taken HTTPS or HTTP port is different: Nearhost does not start the proxy. The page needs Nearhost 0.8.0 or later.
 
 The page’s port listens on the loopback addresses, `127.0.0.1` and `::1`, on every system, so another machine’s connection to it is refused before anything is read. One exception: on macOS, a page port below 1024, given with `--web-port` while Nearhost is not root, listens on every address, because macOS lets such a program bind a low port only that way. The page still answers only this machine.
 
@@ -1709,6 +1808,11 @@ nearhost status                what the background Nearhost serves (--json for J
 nearhost service install       start Nearhost at login, as a service
 nearhost service uninstall     remove the service
 nearhost daemon                the background Nearhost, run in the foreground; what a service runs
+nearhost pair                  Pair a device, such as an iPad, with this Nearhost
+nearhost devices               List the devices paired with this Nearhost
+nearhost devices revoke <name> Unpair a device
+nearhost network token         Save the DNS provider's API token for the network's certificate
+nearhost network firewall      Let other devices reach Nearhost through Windows Firewall
 nearhost up [project...]       start projects without the interface, until Ctrl-C
 nearhost add [path]            add a project, discovering its ports
 nearhost export [project]      write a project's setup to its .nearhostrc
@@ -1935,7 +2039,7 @@ When another program holds the port, it says so instead: quit that program, or p
 
 Runs the background Nearhost in the foreground, with no interface: it serves every enabled project, applies changes to the config as they are saved, and logs to `core.log` in the config folder, which is where its standard output and error go too. It takes `--https-port`, `--http-port`, `--web-port`, `--no-hosts` and `--no-capture`, as `nearhost` does. It is what `nearhost -d` and a service start, so you rarely run it yourself.
 
-It never asks for sudo or a User Account Control approval. When the hosts block needs a change, the projects that need it stay stopped. The log says `the hosts file needs updating, and Nearhost in the background never asks for sudo.`, and `nearhost status` warns `Warning: <project> waits for the hosts file to be updated.`; both give `nearhost hosts update` to run in a terminal. See [nearhost hosts](#nearhost-hosts).
+It never asks for sudo or a User Account Control approval. When the hosts block needs a change, the projects that need it stay stopped. The log says `the hosts file needs updating, and Nearhost in the background never asks for sudo.`, and `nearhost status` warns `Warning: <project> waits for the hosts file to be updated.`; both give `nearhost hosts update` to run in a terminal. See [nearhost hosts](#nearhost-hosts). On a [networked](/pr-preview/pr-151/docs/other-devices/turn-it-on/) core, the project starts anyway and serves its network name, with the refusal as a warning. `nearhost hosts update` clears it without restarting the project.
 
 `--started-by <how>`, left out of `nearhost daemon --help`, records what started it: `foreground`, the default, `detached`, `tui` or `service`. `nearhost -d`, the interface and a service pass it. It is what `nearhost status`, `nearhost doctor` and Nearhost’s page report, and it changes how the core is treated. A `service` core exits 0 when another Nearhost runs, and `nearhost update` restarts it through the service manager. A `tui` core is the one the interface may stop when you quit. Pass it by hand only to reproduce how one of those starts behaves.
 
@@ -1975,6 +2079,8 @@ Page: https://nearhost.localhost:6327
 ```
 
 The `Waiting for your answer` list is left out when nothing waits. With no project served, a note says `No projects are being served.`, with `nearhost add <path>` as the step to add one.
+
+With networked mode on, a `Network:` line follows the page: `Network: <url> (Let's Encrypt)` or `Network: <url> (local CA)`, with `(warning: <problem>)` added when something is wrong, or `Network: off (<problem>)` when the core does not serve the network. The project table gets a `NETWORK` column with each project’s name on the network. See [Turn on networked mode](/pr-preview/pr-151/docs/other-devices/turn-it-on/#check-that-it-works).
 
 Notes go to stderr, so they stay out of a pipe. When a newer release is out, one says `Note: Nearhost <version> is available.`, with the command to update, or, when this copy is already that release, `Note: This copy is <version>; restart Nearhost to run it.`, with the commands to stop and start it. A Nearhost started by `nearhost up` with project names gets `Note: Nearhost serves the projects it was started with and does not reload the config.` At a terminal, the page’s address carries the key that lets your browser see the project list and the approvals, so do not paste it where others can read it. Piped, it is plain.
 
@@ -2019,7 +2125,7 @@ Or open its interface:
 
 ## nearhost service
 
-`nearhost service install` and `nearhost service uninstall` manage a service that starts the background Nearhost when you log in: a launchd agent on macOS, a systemd user service on Linux and a logon task in Task Scheduler on Windows 11. See [Run Nearhost in the background](/pr-preview/pr-151/docs/guides/run-in-the-background/#start-it-at-login) for what each writes and what environment it carries. Where there is no service manager to use, they exit 1 with `Nearhost cannot be a service on this system.`, as services are supported on macOS, on Linux with systemd, and on Windows 11. On Linux when `systemctl --user` does not answer, as in a container, they exit 1 with `This system has no systemd user manager, so Nearhost cannot be a service here.`, and say to run `nearhost -d` from your shell’s startup instead.
+`nearhost service install` and `nearhost service uninstall` manage a service that starts the background Nearhost when you log in: a launchd agent on macOS, a systemd user service on Linux and a logon task in Task Scheduler on Windows 11. See [Run Nearhost in the background](/pr-preview/pr-151/docs/guides/run-in-the-background/#start-it-at-login) for what each writes and what environment it carries. On a headless Linux machine with no login session, a systemd user service starts at boot only when lingering is on (`loginctl enable-linger`). Nearhost does not turn it on. See [Keep it running](/pr-preview/pr-151/docs/other-devices/turn-it-on/#keep-it-running). Where there is no service manager to use, they exit 1 with `Nearhost cannot be a service on this system.`, as services are supported on macOS, on Linux with systemd, and on Windows 11. On Linux when `systemctl --user` does not answer, as in a container, they exit 1 with `This system has no systemd user manager, so Nearhost cannot be a service here.`, and say to run `nearhost -d` from your shell’s startup instead.
 
 ### nearhost service install
 
@@ -2048,6 +2154,78 @@ Stops the Nearhost that the service started, and removes the service. A Nearhost
 | `Removed the Nearhost service. Stopped Nearhost, which it ran.`                                          | The service’s core ran, and was stopped first.                 |
 | `No Nearhost service is installed.`                                                                      | There was none. It exits 0.                                    |
 | `Warning: The Nearhost service cannot be read, so it is removed as it is.`, on stderr, with why under it | The definition was edited by hand. It is removed all the same. |
+
+## nearhost pair
+
+Pairs a device, such as a tablet, with the running Nearhost, which must have [networked mode](/pr-preview/pr-151/docs/other-devices/turn-it-on/) on. With `certificates: ca`, it first prints the address of the certificate profile (plain HTTP, because the device doesn’t trust the certificate yet), a QR code for it and the fingerprint to check. It then prints the address to open on the device and a code to type on the page, then waits until a device uses one of them. See [Pair a device](/pr-preview/pr-151/docs/other-devices/pairing/).
+
+| Flag   | Effect                                                  |
+| ------ | ------------------------------------------------------- |
+| `--qr` | Print a QR code even when the output is not a terminal. |
+
+```text
+Open this on the device:
+  https://nearhost.lab.example.com:6327/pair/K7M2QX9P
+
+
+Or go to the page and type the code: K7M2QX9P
+
+
+Waiting for the device. The code works once and expires in 10 minutes.
+Paired "Ada's iPad".
+```
+
+At a terminal, or with `--qr`, a QR code of the profile address comes before the fingerprint, and one of the pairing address comes after the code. Further addresses of the machine are listed under “Or, on another network:”. A code is 8 characters and works once. After 10 minutes `pair` exits 1 with `The pairing code expired before a device used it.` ([`pair.code-invalid`](/pr-preview/pr-151/docs/reference/errors/#pair.code-invalid)). Ctrl-C stops it with `Interrupted, so the code was not used.`
+
+With networked mode off, it exits 1 with `Networked mode is off, so no device can pair.` ([`network.off`](/pr-preview/pr-151/docs/reference/errors/#network.off)). With no Nearhost running, it exits 1 with `Nearhost is not running.`
+
+## nearhost devices
+
+Lists the devices paired with the running Nearhost.
+
+```text
+NAME        PAIRED      LAST SEEN   FROM
+Ada's iPad  2026-12-01  just now    192.168.1.40
+```
+
+`PAIRED` and `LAST SEEN` read `just now`, `N min ago`, `N h ago` or a date, and `LAST SEEN` reads `never` for a device that has not been seen. With none, it prints `No devices are paired. Pair one with `nearhost pair`.`
+
+### nearhost devices revoke
+
+`nearhost devices revoke <name>` unpairs the device with that name. Its next request is refused and sent back to the page to pair again. It prints `Revoked "<name>".`
+
+With no Nearhost running, it edits the list of devices directly. An unknown name exits 1 with `No paired device is called "<name>".` ([`devices.unknown`](/pr-preview/pr-151/docs/reference/errors/#devices.unknown)). See [List and revoke devices](/pr-preview/pr-151/docs/other-devices/pairing/#list-and-revoke-devices).
+
+## nearhost network
+
+`nearhost network` groups the commands that set up networked mode. With no subcommand, it prints its help and exits 0. The `network:` section itself is in [config.yaml](/pr-preview/pr-151/docs/reference/config/#the-network-section).
+
+### nearhost network token
+
+Saves the DNS provider’s API token, which `certificates: acme` needs to get a certificate. It reads the token from the terminal without showing it, or from a pipe, and saves it where only you can read it. A running Nearhost reloads at once, and `Nearhost reloaded.` follows `Saved the DNS token.` or `Removed the DNS token.` when one is running.
+
+```text
+DNS provider token:
+Saved the DNS token.
+```
+
+| Flag      | Effect                                                     |
+| --------- | ---------------------------------------------------------- |
+| `--clear` | Remove the saved token. It prints `Removed the DNS token.` |
+
+An empty token saves nothing and exits 1 with `No token was given, so nothing was saved.` Nearhost reads the token from the `dns-token` file in its data folder first, then from `$NEARHOST_DNS_TOKEN`. See [The DNS token](/pr-preview/pr-151/docs/other-devices/turn-it-on/#the-dns-token).
+
+### nearhost network firewall
+
+Adds a Windows Firewall rule called `Nearhost` that lets other devices on private and domain networks reach Nearhost. Windows asks once for an administrator’s consent. Only Windows needs it: on macOS and Linux it prints `Nothing to do on <system>.`
+
+| It prints                                                                                                           | When                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `Added the firewall rule. Once networked mode is on, other devices on private networks can reach Nearhost.`         | The rule was added.                                                                                          |
+| `The firewall rule is already in place.`                                                                            | Nothing to do.                                                                                               |
+| `The Windows prompt was declined, so the firewall rule wasn't added.`, with the step `Run it again and choose Yes:` | You chose No. It exits 1 ([`network.firewall`](/pr-preview/pr-151/docs/reference/errors/#network.firewall)). |
+
+Until the rule exists, a networked core waits, shows `waiting for the firewall rule` in `nearhost status`, and looks again every 30 seconds. See [On Windows: the firewall](/pr-preview/pr-151/docs/other-devices/turn-it-on/#on-windows-the-firewall).
 
 ## nearhost add
 
@@ -2221,7 +2399,7 @@ Each line prints as soon as its check finishes, so a slow server does not hold b
 | Check                              | What it looks at                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `core`                             | Whether the background Nearhost runs, its version and what started it: `<version>, started by <how> (pid N)`. Not running is a note. A core of another release than this `nearhost`, or one that speaks another version of its API, warns, and the fix is `nearhost stop`, then `nearhost -d`.                                                                                                                                                                                                                                                                                                                                                           |
-| `core: browser`                    | Whether the core can open links, which it does for an always-allowed document and a Yes on the page. It warns when the core runs outside your desktop session (on macOS, outside the Aqua session; on Windows, outside your sign-in session), or, on Linux, has no `DISPLAY` or `WAYLAND_DISPLAY`, or no `xdg-open`. On a server with no desktop it warns, which is right.                                                                                                                                                                                                                                                                               |
+| `core: browser`                    | Whether the core can open links, which it does for an always-allowed document and a Yes on the page. It warns when the core runs outside your desktop session (on macOS, outside the Aqua session; on Windows, outside your sign-in session), or, on Linux, has no `DISPLAY` or `WAYLAND_DISPLAY`, or no `xdg-open`. On a server with no desktop it warns, which is right. On a networked core it passes with `opens nothing here: links show in the app`, unless `network.open_locally` is on.                                                                                                                                                          |
 | `core: ssh agent`                  | Whether the core’s `SSH_AUTH_SOCK` answers. It warns when the socket cannot be reached, and notes when none is set, since `IdentityAgent` in `~/.ssh/config` may supply one. Not shown on Windows, where `ssh agent` below is checked.                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `core: docker`                     | Whether `docker` is on the core’s `PATH` and answers `docker version`. A note when it is not on `PATH`, since only Docker projects need it; a warning when it does not answer, or takes over 5 seconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `core: ssh`                        | The `ssh` the core finds. A core with none fails.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -2243,6 +2421,11 @@ Each line prints as soon as its check finishes, so a slow server does not hold b
 | `hosts block`                      | Whether `/etc/hosts` has every name it needs: main names and web hosts, less exact names outside `.test` whose DNS answers are all loopback addresses. A block from Nearhost 0.7 or earlier, with no `::1` lines, warns. `nearhost hosts update` fixes it.                                                                                                                                                                                                                                                                                                                                                                                               |
 | `server <name>`                    | Whether `ssh <host>` connects without a prompt, for each server.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `agents on <name>`                 | Whether the server takes the socket coding agents reach Nearhost on. A refusal warns.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `Network DNS token`                | Only with `network.certificates: acme`: whether a DNS token exists. The fix is to run `nearhost network token` and paste a Cloudflare token with Zone → DNS → Edit. ([`network.no-token`](/pr-preview/pr-151/docs/reference/errors/#network.no-token))                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `Network name`                     | Only with networked mode on: whether `nearhost.<domain>` resolves to an address of this machine. It warns, and the fix is to point `*.<domain>` at this machine’s LAN address in your DNS: public DNS, Pi-hole, Tailscale split DNS or your router. ([`network.dns`](/pr-preview/pr-151/docs/reference/errors/#network.dns))                                                                                                                                                                                                                                                                                                                             |
+| `Network page`                     | Whether the core serves its page, which devices pair on. It fails when the core runs with `--web-port 0`. ([`network.no-page`](/pr-preview/pr-151/docs/reference/errors/#network.no-page))                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `Network certificate`              | Where the page’s certificate comes from: `Let's Encrypt, expires YYYY-MM-DD`, or `local CA (install the profile on each device from http://<address>/profile.mobileconfig)`. It fails when the core cannot read or load the certificate. ([`network.cert`](/pr-preview/pr-151/docs/reference/errors/#network.cert))                                                                                                                                                                                                                                                                                                                                      |
+| `Network firewall`                 | On Windows, whether the firewall rule is in place. The fix is to run `nearhost network firewall` in a terminal. ([`network.firewall`](/pr-preview/pr-151/docs/reference/errors/#network.firewall))                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 ### Project checks
 
@@ -2521,11 +2704,47 @@ presets:
 | `registry_prompt`           | boolean | `false` stops Nearhost offering to trust the official registry. Absent means ask.                                                                                                                             |
 | `notifications`             | boolean | `false` stops the terminal notification when an agent asks for a project, preview or document. Absent means on.                                                                                               |
 | `keep_running`              | boolean | What quitting does to a Nearhost that the interface started, while no other interface is open on it: `true` leaves it running in the background, `false` stops it. Absent means `q` asks and Ctrl-C stops it. |
+| `network`                   | map     | Optional. Turns on networked mode. See [The network section](#the-network-section).                                                                                                                           |
+| `web_app`                   | boolean | An older key, at the top level. It is still accepted, and ignored: every core serves the [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/).                                                       |
 | `presets[].name`            | string  | An enabled preset: `<registry>/<name>`, or a plain name for a local file.                                                                                                                                     |
 | `presets[].ref`             | string  | For a registry preset, the commit it was installed from.                                                                                                                                                      |
 | `presets[].sha256`          | string  | For a registry preset, the hash of its file.                                                                                                                                                                  |
 
 Use `nearhost preset` and `nearhost preset registry` rather than editing `registries` and `presets` by hand. See [Presets and registries](/pr-preview/pr-151/docs/concepts/presets-and-registries/).
+
+## The network section
+
+`network:` turns on [networked mode](/pr-preview/pr-151/docs/other-devices/turn-it-on/), which serves Nearhost’s page and your projects to paired devices on a private network. It is on when the section has a `domain`, and applies when you save the file.
+
+```yaml
+network:
+  domain: lab.example.com
+  certificates: acme # acme | ca
+  acme:
+    dns: cloudflare
+  allow:
+    - 192.168.1.0/24
+  open_locally: false
+```
+
+| Key                    | Type    | Meaning                                                                                                                                                                                                             |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `network.enabled`      | boolean | On when the section has a `domain`. `false` turns it off and keeps the rest.                                                                                                                                        |
+| `network.domain`       | string  | Required. A domain you control, such as `lab.example.com`. It cannot be `localhost`, `test` or a name under them.                                                                                                   |
+| `network.certificates` | string  | `acme` or `ca`. The default is `ca`. See [Certificates](/pr-preview/pr-151/docs/other-devices/certificates/).                                                                                                       |
+| `network.acme.dns`     | string  | Required with `certificates: acme`: the `acme:` block with `dns: cloudflare`, the only provider. The token is saved with [`nearhost network token`](/pr-preview/pr-151/docs/reference/cli/#nearhost-network-token). |
+| `network.allow`        | list    | Client address ranges, as CIDRs. The default is `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10` and `fc00::/7`. A range must be `/8` or narrower for IPv4, and `/7` or narrower for IPv6.          |
+| `network.open_locally` | boolean | Whether a networked core also opens links in a browser on its own machine. The default is `false`: links show in the app.                                                                                           |
+
+While `network.domain` is set, a project whose main name or route host is `nearhost.<domain>` is refused with `project "<name>": nearhost.<domain> is Nearhost's own page on the network; choose another name`. That name is Nearhost’s own page. The other messages:
+
+* `network needs a domain, such as lab.example.com`
+* `network domain "<domain>" must be a real domain you control, not a name that only resolves on this machine`
+* `certificates: acme needs an acme: block with dns: cloudflare`
+* `acme dns "<name>" is not supported, only cloudflare is`
+* `allow entry "<range>" is too wide: a range must be /<n> or narrower, so a core is never open to the whole internet`
+
+[Errors](/pr-preview/pr-151/docs/reference/errors/#networked-mode-and-paired-devices) lists the codes networked mode reports.
 
 ## Main name
 
@@ -3163,6 +3382,24 @@ SSH refused to log in to a server.
 
 The user’s SSH configuration for a server sets options Nearhost cannot keep out of its own connections.
 
+### `ssh.host-key-changed`
+
+**Error** · status 409
+
+A server shows a different host key from the one known_hosts holds for it, and Nearhost never replaces a known key.
+
+### `ssh.host-key-unknown`
+
+**Error** · status 409
+
+A server’s host key is not in known_hosts yet, so ssh does not log in to it until the key is trusted.
+
+### `ssh.key-install-failed`
+
+**Error** · status 502
+
+The SSH key could not be added to the account’s authorized_keys on a server.
+
 ### `ssh.not-found`
 
 **Error** · status 503
@@ -3174,6 +3411,18 @@ ssh cannot be run, from this shell’s PATH or that of Nearhost in the backgroun
 **Warning**
 
 The ssh Nearhost runs on Windows is not Microsoft’s OpenSSH.
+
+### `ssh.password-attempts`
+
+**Error** · status 429
+
+Too many passwords were refused for an account on a server, so another cannot be tried for a few minutes.
+
+### `ssh.password-refused`
+
+**Error** · status 401
+
+A server refused the password given to sign in once and install the SSH key.
 
 ### `ssh.socket-path-too-long`
 
@@ -3699,7 +3948,7 @@ Nearhost could not read the grants that let an agent’s requests open without a
 
 **Error** · status 400
 
-A passthrough was asked for on the laptop’s own socket, and passthroughs forward a server’s port.
+A passthrough of this machine’s own port was asked for on a core that is not networked.
 
 ### `agent.nearhostrc-unread`
 
@@ -3851,6 +4100,12 @@ The server’s SSH daemon refused to forward the socket coding agents use.
 
 Coding agents on a server cannot reach Nearhost.
 
+### `agents.windows-server`
+
+**Error** · status 400
+
+A server runs Windows, which Nearhost does not support as a server, so agents there cannot reach Nearhost.
+
 ## Documents
 
 See [Documents](/pr-preview/pr-151/docs/coding-agents/documents/).
@@ -3891,6 +4146,12 @@ The document server has nothing at the path asked for.
 
 A document could not be opened in the browser; its address still works.
 
+### `documents.open-in-app`
+
+**Error** · status 409
+
+The core is networked, so it opens nothing in a browser on its own machine.
+
 ### `documents.unreadable`
 
 **Error** · status 502
@@ -3901,53 +4162,23 @@ The document could not be read.
 
 See [Nearhost’s page](/pr-preview/pr-151/docs/guides/run-in-the-background/#nearhosts-page).
 
-### `page.answer-failed`
-
-**Error** · status 502
-
-The core could not take the answer given on the page.
-
-### `page.answer-not-offered`
-
-**Error** · status 400
-
-The answer sent is not one the request offers.
-
-### `page.change-answer-invalid`
-
-**Error** · status 400
-
-The answer sent for a .nearhostrc change is not approve or decline for the change shown.
-
-### `page.change-changed`
-
-**Error** · status 409
-
-The .nearhostrc change changed again, so the answer was not for the change now waiting.
-
-### `page.not-opened`
-
-**Error** · status 502
-
-The answer ended the request, as what it asked for could not be opened.
-
-### `page.proposal-decline-only`
-
-**Error** · status 400
-
-A proposal can only be declined on the page; reviewing it needs Nearhost on this machine.
-
 ### `page.render-failed`
 
 **Error** · status 500
 
 Nearhost’s page could not be drawn.
 
-### `page.request-ended`
+### `proxy.api-sign-in`
 
-**Warning** · status 409
+**Error** · status 401
 
-The request on the page has been answered or has ended.
+Nearhost’s API was asked for by a browser with neither the page’s cookie nor a paired device’s.
+
+### `proxy.api-write-refused`
+
+**Error** · status 403
+
+A change through Nearhost’s API lacked the page’s origin, its token or a JSON body, so it was refused.
 
 ### `proxy.app-not-answering`
 
@@ -4094,6 +4325,92 @@ A device made too many wrong attempts to pair or sign in, so it must wait.
 **Error** · status 503
 
 A site on the network domain needs a paired device, and Nearhost’s page, where devices pair, is not served.
+
+## Setting up servers and projects
+
+### `setup.fingerprint-moved`
+
+**Error** · status 409
+
+A server’s host key changed after the user saw it, so it was not trusted and no password was sent.
+
+### `setup.folder-outside-home`
+
+**Error** · status 403
+
+A folder outside the home folder was asked for on the machine Nearhost runs on.
+
+### `setup.folder-unreadable`
+
+**Error** · status 422
+
+A folder to list or to work out a project from cannot be read, for instance because its permissions do not let Nearhost in.
+
+### `setup.host-clash`
+
+**Error** · status 409
+
+A project was to be saved serving a host another enabled project serves.
+
+### `setup.invalid`
+
+**Error** · status 422
+
+A server or project to save has a value the config does not take.
+
+### `setup.key-exists`
+
+**Error** · status 409
+
+An SSH key was to be made where a key file already is.
+
+### `setup.key-has-passphrase`
+
+**Error** · status 409
+
+Every SSH key Nearhost could install on a server has a passphrase, and no ssh agent holds one, so Nearhost in the background could not log in with it.
+
+### `setup.local-server`
+
+**Error** · status 409
+
+The machine Nearhost runs on, local, cannot be removed as a server.
+
+### `setup.name-taken`
+
+**Error** · status 409
+
+A server or project was to be saved with a name another already has.
+
+### `setup.needs-approval`
+
+**Error** · status 409
+
+A project’s .nearhostrc asks for something the user has not approved, so the project was not saved.
+
+### `setup.needs-direct`
+
+**Error** · status 409
+
+A server is reached through a jump host or a proxy command, so Nearhost cannot check its host key or sign in to it with a password.
+
+### `setup.port-clash`
+
+**Error** · status 409
+
+A project was to be saved forwarding a loopback port another enabled project forwards.
+
+### `setup.proposal-ended`
+
+**Warning**
+
+A project was saved for an agent’s proposal that was no longer waiting, so the agent was not told.
+
+### `setup.rate-limited`
+
+**Error** · status 429
+
+A device made too many requests to Nearhost’s API in a short time, so it must wait.
 
 ## The control API
 
@@ -4527,6 +4844,8 @@ Nearhost in the background never asks for your password, so a project whose name
 
 Run `nearhost hosts update` in a terminal. It updates the block, then tells Nearhost, which starts the project. Opening `nearhost` does the same, asking for the password in its box. See [The hosts file](/pr-preview/pr-151/docs/guides/run-in-the-background/#the-hosts-file).
 
+On a [networked](/pr-preview/pr-151/docs/other-devices/turn-it-on/) core, the project is not stopped. It starts and serves its network name, with the same text as a warning, and `nearhost hosts update` clears the warning without a restart.
+
 ## nearhost up stops with nothing to serve
 
 `nearhost up` prints its summary, then `Nothing can be served, so nearhost up is stopping.`, and exits 1. Every project failed to start, and none is waiting on a server that is still connecting. The summary names each project’s error. Fix those, then start `up` again. It stops the same way when every change to the hosts block is refused.
@@ -4726,6 +5045,115 @@ A signed copy from a zip downloaded in a browser can still meet SmartScreen on i
 ## The nearhost command is not found on Windows
 
 The PowerShell installer adds its folder to your user `PATH`, and a terminal that was already open keeps its old `PATH`. Open a new terminal. If it is still not found, check that `%LOCALAPPDATA%\Programs\nearhost`, or the folder you installed into, is in your user `PATH`.
+
+# Open a coding agent's localhost preview in your browser
+
+> Open the dev server or page a coding agent on a server is running in your own browser while it works, after you allow it in Nearhost.
+
+Note
+
+Needs Nearhost 0.10.0 or later; `--on` needs 0.16.0. Run `nearhost update` to get it. See [CLI](/pr-preview/pr-151/docs/reference/cli/#nearhost-update).
+
+A coding agent on a server starts a dev server, or a page of sketches, and tells you it is at `localhost` and a port. That is the server’s localhost, not yours. With Nearhost, the agent asks to forward that one port, and once you allow it the page opens in your own browser while the agent works.
+
+For the plain-SSH version of the problem, see [Claude Code shows a localhost URL you can’t open](/pr-preview/pr-151/docs/guides/claude-code-localhost-url/).
+
+New to Nearhost? [Install it](/pr-preview/pr-151/docs/getting-started/install/) and [add a server](/pr-preview/pr-151/docs/getting-started/add-a-server/) first.
+
+## 1. Give your agent the skill
+
+This works in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other agents that read skills. Install it where the agent runs. On a server, install it there.
+
+```sh
+npx skills add nearhost/nearhost -g
+```
+
+See [Install the skill](/pr-preview/pr-151/docs/coding-agents/#install-the-skill) for choosing agents and for the Claude Code plugin.
+
+## 2. Ask to see it
+
+Ask the agent to show you what it is making, for example “start the dev server and open it for me”. When it starts something on a port, it asks Nearhost for a passthrough instead of handing you a `localhost` address you cannot open. A passthrough forwards that one port for the rest of the session. It works for any HTTP dev server, as long as the page loads everything from that one port.
+
+## 3. Press `y`
+
+Nearhost shows who is asking and which port:
+
+```text
+Claude Code on mini wants to open port <port> on this laptop (browser preview).
+```
+
+Press `y`, and the preview opens on your laptop. Once you allow it, the agent gets the laptop address, so the link it gives you works. If that port is in use on the laptop, the prompt says so and the preview opens on another port, and the agent reports the address it got. With no interface open, answer on Nearhost’s page, at the link the agent prints.
+
+For Claude Code, choose Always allow to skip the question next time. See [Prompts and Always allow](/pr-preview/pr-151/docs/coding-agents/prompts-and-always-allow/).
+
+## When the app runs on another machine
+
+The agent may work on one server while the app runs on another that it reaches over SSH, such as a Mac with a simulator. The skill then asks for the passthrough on that machine with `--on <host>`. Nothing needs installing there. Nearhost lists the passthrough under the machine the app runs on, so you can see where it is. See [When the app runs on another machine](/pr-preview/pr-151/docs/coding-agents/browser-previews/#when-the-app-runs-on-another-machine).
+
+## When it closes
+
+A passthrough ends when the session ends (with the Claude Code plugin, within about 2.5 seconds), when you close it, or when Nearhost drops the server’s connection. To close one, select the `passthroughs` row (0.16 or later) at the bottom of the sidebar, press `tab` to move into the rows, and press `x` on it. See [When a passthrough ends](/pr-preview/pr-151/docs/coding-agents/browser-previews/#when-a-passthrough-ends) for the full list.
+
+To keep an app past the session, [add it as a project](/pr-preview/pr-151/docs/getting-started/add-a-project/) instead, and it gets a name such as `https://myapp.test`.
+
+## If it doesn’t work
+
+* **The agent only gives you a `localhost` address.** Nearhost is not connected to the server. Select the server in Nearhost and press `c`, then ask again. See [Without Nearhost connected](/pr-preview/pr-151/docs/coding-agents/browser-previews/#without-nearhost-connected).
+* **The agent says it was refused.** After a refusal, Nearhost holds back that server’s requests of the same kind for 30 seconds.
+* **You allowed it and it still failed.** The prompt shows why, and the agent passes the reason on.
+
+# Claude Code shows a localhost URL you can't open
+
+> Why the localhost address Claude Code prints shows nothing on your laptop when it runs on a server over SSH, and how to open that port with ssh -L or with Nearhost.
+
+Note
+
+Needs Nearhost 0.10.0 or later. Run `nearhost update` to get it. See [CLI](/pr-preview/pr-151/docs/reference/cli/#nearhost-update).
+
+This is for Claude Code on a machine you reach with `ssh`. A session hosted in someone else’s cloud, which you cannot SSH into, needs that service’s own preview feature.
+
+Claude Code runs on a server, a VM or a second machine you reach over SSH. It starts a dev server and says the app is at `http://localhost:5173`, or another port. On your laptop that address shows nothing, or someone else’s app, because it is the server’s localhost, not yours.
+
+## Why it happens
+
+The dev server listens on the server’s loopback address, `127.0.0.1`, which only programs on the server can reach. When you type `localhost` in your browser, that means your own machine. Nothing connects the two, so the browser asks your laptop for a port where nothing listens, or where an unrelated app does.
+
+Listening on `0.0.0.0` instead would expose the dev server to the network. That is why most frameworks default to localhost, and why changing it is rarely the right fix.
+
+## Fixing it with plain SSH
+
+Forward the port from your laptop to the server’s loopback:
+
+```sh
+ssh -L 5173:localhost:5173 myserver
+```
+
+Then open `http://localhost:5173` on your laptop. Use the port Claude Code printed in place of 5173.
+
+* **Ports you use often** can be listed as `LocalForward` lines under the server’s `Host` entry in `~/.ssh/config`, so one `ssh myserver` sets them all up.
+* **The forward ends when `ssh` exits.** Each new port needs a new forward.
+
+See [Forward several ports over SSH without retyping -L](/pr-preview/pr-151/docs/guides/forward-ports-over-ssh/) for more. If a framework then refuses the name, or hot reload breaks, see [Vite hot reload fails over SSH port forwarding](/pr-preview/pr-151/docs/guides/vite-hot-reload-over-ssh/).
+
+## How Nearhost handles it
+
+New to Nearhost? [Install it](/pr-preview/pr-151/docs/getting-started/install/) and [add a server](/pr-preview/pr-151/docs/getting-started/add-a-server/) first.
+
+With the `nearhost` skill installed on the server, Claude Code asks Nearhost to forward that one port instead of handing you a `localhost` address you cannot open:
+
+```sh
+npx skills add nearhost/nearhost -g
+```
+
+See [Install the skill](/pr-preview/pr-151/docs/coding-agents/#install-the-skill) for choosing agents. Nearhost then asks you:
+
+```text
+Claude Code on mini wants to open port <port> on this laptop (browser preview).
+```
+
+Press `y`, and the page opens in your browser at a localhost address on your laptop. The forward closes when the session ends. Choose Always allow to skip the question next time; see [Prompts and Always allow](/pr-preview/pr-151/docs/coding-agents/prompts-and-always-allow/).
+
+The same works for Codex and other agents that read skills. For the step-by-step version, see [Open a coding agent’s localhost preview in your browser](/pr-preview/pr-151/docs/guides/agent-browser-previews/). For the reference, see [Browser previews from a server](/pr-preview/pr-151/docs/coding-agents/browser-previews/).
 
 # Clerk sign-in on a remote dev server
 
@@ -5240,6 +5668,64 @@ The doctor only reads the files. To see the call work, run the worker and watch 
 
 This is for services you run yourself, on this machine. A webhook from a real provider, such as a payment or source control service, comes from its servers, which cannot reach your laptop. Use a public tunnel, such as ngrok, for that. See [ngrok loads the page, but assets point at localhost](/pr-preview/pr-151/docs/guides/ngrok-assets-on-localhost/).
 
+# ESP32 firmware in the browser, with Preflash
+
+> Use Preflash's browser page for an ESP-IDF project from your laptop or tablet, by opening the page on the machine that runs it through Nearhost.
+
+Note
+
+Needs Nearhost 0.16.0 or later to open it from an agent with `--on`; the web app needs 0.17.0. Run `nearhost update` to get it. See [CLI](/pr-preview/pr-151/docs/reference/cli/#nearhost-update).
+
+[Preflash](https://github.com/edcs/preflash) builds your unmodified ESP-IDF project for your computer and runs it in a window the shape of the board’s screen. `preflash web` serves its terminal app and that panel on one page, so you can use it from a machine with no window of its own, such as a headless Linux box, or from a tablet. The page listens on `127.0.0.1` only, so Nearhost brings it to you over the SSH connection you already use.
+
+New to Nearhost? [Install it](/pr-preview/pr-151/docs/getting-started/install/) and [add a server](/pr-preview/pr-151/docs/getting-started/add-a-server/) first.
+
+## Before you start
+
+* [Preflash installed](https://github.com/edcs/preflash#install) on the machine that builds the firmware. It runs on Apple Silicon Macs and x86_64 Linux.
+* That machine added to Nearhost as a server, unless it is your laptop.
+* For a tablet or phone, the Nearhost [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/).
+
+## 1. Start `preflash web`
+
+In your project’s folder, on the machine with Preflash:
+
+```sh
+preflash web
+```
+
+It prints a URL, `http://localhost:7480` unless you pass `--port`. The page shows the panel on one side and the terminal app on the other, and the app runs headless, so there is no separate window. `--board`, `--sanitize` and `--project` work as they do for `preflash tui`.
+
+## 2. Open it through Nearhost
+
+Pick one. A project keeps a name you can come back to. A passthrough opens the port for one agent session.
+
+### As a project
+
+In Nearhost, [add a project](/pr-preview/pr-151/docs/getting-started/add-a-project/) on that server, with port 7480 as its web port. Name it after the firmware, such as `clock-face`, so each project gets its own address. It opens at `https://clock-face.test` while `preflash web` is running. Preflash refuses a page whose address is not `localhost`, `127.0.0.1` or `[::1]`, so start it with `--allow-host clock-face.test` for a name like this.
+
+### From a coding agent
+
+Ask the agent to run `preflash web` and show it to you. With the [skill installed](/pr-preview/pr-151/docs/coding-agents/#install-the-skill), it asks Nearhost for a passthrough of port 7480, and you approve it. An agent on another machine adds `--on <host>`, with the Preflash machine’s server name as the host. See [Browser previews](/pr-preview/pr-151/docs/coding-agents/browser-previews/).
+
+## 3. Use the board
+
+* Tap or drag on the panel, with a mouse or a finger on a tablet.
+* Hold a button in the strip below the panel to hold that board button.
+* The key row under the terminal sends the keys a touch screen lacks: Esc, Tab, `^C`, `^R`, the arrows and `/`.
+
+`^C` typed in the page ends only the terminal app, and the page offers to start it again. `^C` to `preflash web` itself stops the terminal app and the firmware.
+
+The speaker button in the device pane’s header is off in every tab. One tap turns sound on in that tab. Sound needs a secure page, so under a name of your own, such as a project address, it plays only over https. On plain http the speaker button stays off and says so.
+
+Preflash is for quick development and debugging. Test on real hardware before you ship.
+
+## If it doesn’t work
+
+* **Nearhost can’t reach the page.** Check that `preflash web` is running on that machine, and which port it printed. If it printed another port, change the project’s web port to match.
+* **The page is refused and names a host.** Preflash only answers addresses it knows. Start it with `--allow-host <name>`, once for each name. The refused page names the host and the flag.
+* **No sound.** Tap the speaker button in the device pane’s header. On plain http under a name of your own it stays off, as above. Safari wants that tap again after a reload.
+
 # Forward several ports over SSH without retyping -L
 
 > Ways to reach a remote app, its asset server and its other ports from your laptop over SSH, from stacked -L flags to forwards added to a running connection, and what each leaves for you to do.
@@ -5393,6 +5879,59 @@ A Nearhost name only works on your laptop. Its proxy answers no other machine. U
 * **Someone outside needs the link,** such as a colleague or a client.
 * **A service sends webhooks,** from servers that cannot reach your laptop.
 
+# The iOS Simulator from another Mac, with serve-sim
+
+> Use the iOS Simulator on a Mac that has Xcode from your laptop or tablet, by streaming it with serve-sim and opening its page through Nearhost.
+
+Note
+
+Needs Nearhost 0.16.0 or later to open it from an agent with `--on`; the web app needs 0.17.0. Run `nearhost update` to get it. See [CLI](/pr-preview/pr-151/docs/reference/cli/#nearhost-update).
+
+Your app builds on the Mac that has Xcode, but you want to use it from your tablet or from a laptop in another room. [serve-sim](https://github.com/EvanBacon/serve-sim) streams a booted Simulator to a page on port 3200 and sends your input back. By default it serves at `localhost:3200` on that Mac, so Nearhost brings the page to you over the SSH connection you already use.
+
+New to Nearhost? [Install it](/pr-preview/pr-151/docs/getting-started/install/) and [add a server](/pr-preview/pr-151/docs/getting-started/add-a-server/) first.
+
+## Before you start
+
+* A Mac with Apple Silicon, Xcode’s command line tools and Node 20 or later. These are serve-sim’s own requirements; it does not run on Intel Macs.
+* That Mac added to Nearhost as a server.
+* For a tablet or phone, the Nearhost [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/).
+
+## 1. Start serve-sim on the Mac
+
+Boot a Simulator, from Xcode or with `xcrun simctl boot`. Then run serve-sim in a terminal on the Mac:
+
+```sh
+npx serve-sim
+# → Preview at http://localhost:3200
+```
+
+It attaches to a booted Simulator. To use another port, pass `-p <port>`.
+
+## 2. Open it through Nearhost
+
+Pick one. A project keeps a name you can come back to. A passthrough opens the port for one agent session.
+
+### As a project
+
+In Nearhost, [add a project](/pr-preview/pr-151/docs/getting-started/add-a-project/) on the Mac’s server, with port 3200 as its web port and the name `sim`. It opens at `https://sim.test` while serve-sim is running.
+
+### From a coding agent
+
+Ask the agent to start serve-sim and show it to you. With the [skill installed](/pr-preview/pr-151/docs/coding-agents/#install-the-skill), it asks Nearhost for a passthrough of port 3200, and you approve it. An agent on another machine adds `--on <host>`, with the Mac’s server name as the host. See [Browser previews](/pr-preview/pr-151/docs/coding-agents/browser-previews/).
+
+## 3. Use it from a tablet
+
+Open the project from the [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/) on your tablet to get the Simulator’s screen.
+
+serve-sim forwards keyboard commands to the Simulator, including `⌘⇧H` to go home, and you can swipe up from the bottom of the screen to go home too. Hold the option key to pinch.
+
+## If it doesn’t work
+
+* **The screen stays black or empty.** serve-sim attaches to a booted Simulator. Boot one, then restart serve-sim.
+* **Nearhost can’t reach the page.** Check that serve-sim is running on the Mac, and which port it printed. If it printed another port, change the project’s web port to match.
+* **If typing or touch stops working on Xcode 27.** serve-sim needs Device Hub running with the Simulator window visible and frontmost. macOS may also need the app that started serve-sim, such as Terminal, enabled under System Settings, Privacy & Security, Accessibility. See [serve-sim’s README](https://github.com/EvanBacon/serve-sim) for more, including `serve-sim repair-input`.
+
 # ngrok loads the page, but assets point at localhost
 
 > Why a dev site behind ngrok still loads its scripts, redirects or hot reload from localhost or http://, how to patch each one, and how to skip the tunnel when the dev server runs on another machine.
@@ -5465,6 +6004,62 @@ Nearhost only answers your own laptop. Keep a tunnel for:
 * **Sharing a link.** A colleague, a client, or your phone cannot open a Nearhost name.
 
 You can run both: Nearhost for your own browser, and a tunnel for the one endpoint that the outside world has to reach.
+
+# Review Claude Code's plans in your browser
+
+> Have Claude Code on a server show a plan or spec it wrote as a page in your laptop's browser, after you allow it in Nearhost.
+
+Note
+
+Needs Nearhost 0.11.0 or later; the web app needs 0.17.0. Run `nearhost update` to get it. See [CLI](/pr-preview/pr-151/docs/reference/cli/#nearhost-update).
+
+Claude Code on a server writes a plan or a spec as a Markdown file. Reading it in the terminal means scrolling, and reading it anywhere else means copying it off the server. With Nearhost, Claude Code asks to show it, and the plan opens in your browser as a page. Open it on your laptop, or from the [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/) on a tablet.
+
+New to Nearhost? [Install it](/pr-preview/pr-151/docs/getting-started/install/) and [add a server](/pr-preview/pr-151/docs/getting-started/add-a-server/) first.
+
+## 1. Give Claude Code the skill
+
+Install the `nearhost` skill where Claude Code runs. On a server, install it there.
+
+```sh
+npx skills add nearhost/nearhost -g
+```
+
+See [Install the skill](/pr-preview/pr-151/docs/coding-agents/#install-the-skill) for the other agents and the plugin.
+
+## 2. Ask for the plan
+
+Ask Claude Code to write a plan and open it for you, or open one it already wrote:
+
+```text
+/nearhost open plans/checkout-refactor.md
+```
+
+Claude Code offers this only for documents it wrote for you to read, never for code or config files.
+
+## 3. Say yes
+
+Nearhost shows who is asking, which file, and which folder it will serve:
+
+```text
+Claude Code on mini wants to show plans/checkout-refactor.md
+```
+
+Press `y`, and your browser opens the plan. With no interface open, answer on Nearhost’s page, at the link the agent prints. To skip the question next time, choose Always allow for that folder. See [Prompts and Always allow](/pr-preview/pr-151/docs/coding-agents/prompts-and-always-allow/).
+
+## 4. Read it
+
+The address looks like `https://nearhost.localhost:6327/d/<random>/plans/checkout-refactor.md`. Nearhost keeps no copy. Each reload reads the file again, so reload the page after the agent changes the plan.
+
+Nearhost serves the plan’s git repository, so images and linked documents work too. A plan in a hidden folder such as `~/.claude` opens as well, but there Nearhost serves only Markdown, HTML and web assets. See [What is served](/pr-preview/pr-151/docs/coding-agents/documents/#what-is-served).
+
+To open a plan again later, select the `documents` row (0.16 or later) at the bottom of the sidebar, move into the rows with `tab`, and press `enter` on one. Press `x` to stop serving it and confirm. See [When a served folder goes away](/pr-preview/pr-151/docs/coding-agents/documents/#when-a-served-folder-goes-away).
+
+## If it doesn’t work
+
+* **Claude Code only gives you the path.** You refused the request, or the folder is one Nearhost won’t serve, such as your home folder. See [What is served](/pr-preview/pr-151/docs/coding-agents/documents/#what-is-served).
+* **The browser didn’t open.** If the background Nearhost can’t open a browser, the agent still gives you the address. Open it yourself.
+* **The page says the server is not connected.** Select the server in Nearhost and press `c`.
 
 # Run Nearhost in the background
 
@@ -5592,7 +6187,7 @@ A service does not get your shell’s environment, so `service install` writes w
 
 `nearhost doctor` checks the core’s view of this. See [What doctor says](#what-doctor-says).
 
-A service on Linux runs while you are logged in. Nearhost does not turn on lingering (`loginctl enable-linger`), so the core stops when your last session ends, and starts again at your next login. Run `loginctl enable-linger` yourself if you want it to run without a session.
+A service on Linux runs while you are logged in. Nearhost does not turn on lingering (`loginctl enable-linger`), so the core stops when your last session ends, and starts again at your next login. Run `loginctl enable-linger` yourself if you want it to run without a session. A core that serves other devices should run this way. See [Turn on networked mode](/pr-preview/pr-151/docs/other-devices/turn-it-on/).
 
 On macOS, run `nearhost service install` from Terminal on the Mac’s desktop, not over SSH. The service then runs in your desktop session, where it can open links.
 
@@ -5605,6 +6200,8 @@ docdemo  stopped  https://docdemo.test  project "docdemo"'s hosts are not resolv
 ```
 
 `nearhost status` also warns `Warning: docdemo waits for the hosts file to be updated.`, and the core’s log has the same refusal with `Fix: nearhost hosts update` under it. Run `nearhost hosts update` in a terminal. It asks for your password through `sudo` (on Windows, for your approval in a User Account Control prompt), brings the block up to date for every enabled project, and tells the core, which starts the projects that were waiting. `nearhost add` does the same at its end, and so does the interface, with its password box.
+
+On a [networked](/pr-preview/pr-151/docs/other-devices/turn-it-on/) core, the project starts anyway and serves its network name. It carries the same text as a warning, whose first step is `nearhost hosts update` in a terminal. Running it clears the warning without restarting the project.
 
 Most starts need no change: the hosts file is only changed when a project’s names are new, so a service that starts at login finds the block right after the first time.
 
@@ -5931,3 +6528,702 @@ These pages, on 2026-10-19:
 * [WorkOS: Data syncing with the events API or webhooks](https://workos.com/docs/events/data-syncing)
 
 If a step no longer matches, please [open an issue](https://github.com/nearhost/landing/issues).
+
+# Nearhost from other devices
+
+> Run one Nearhost core on an always-on machine and reach its web app and your projects from a tablet or a second computer on your network, once each device is paired.
+
+Nearhost normally serves your projects to the machine it runs on. Networked mode lets one core serve them to other devices too: a tablet, a second laptop, a phone. The core usually runs on an always-on machine, such as a desktop or a home server. Paired devices on your local network or your VPN open Nearhost’s [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/) and your projects at real HTTPS names.
+
+Networked mode is off by default. It is for private networks only: a home or office LAN, or a VPN such as Tailscale. Nearhost refuses a very wide `allow` range, so a core is never open to the whole internet. Don’t try to expose it there.
+
+If you leave it off, nothing changes. Projects keep their `.test` names, and the core serves only the machine it runs on.
+
+## What it needs
+
+Three things:
+
+* A domain you control, such as `lab.example.com`. It doesn’t have to be a public site. Nearhost serves names under it, like `nearhost.lab.example.com` for its own page. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca` and Pi-hole, dnsmasq or router DNS. Let’s Encrypt can’t issue for it.
+* A DNS answer that points `*.<domain>` at the machine running the core. Public DNS, a Pi-hole, Tailscale split DNS or your router can all do it.
+* A certificate for those names. Nearhost can get a Let’s Encrypt certificate through Cloudflare DNS, or run its own local certificate authority and give each device a profile to trust.
+
+## The path through
+
+The pages in this section follow the order you do things in:
+
+1. Turn on networked mode in the core’s config, and keep the core running.
+2. Choose how names resolve, so each device finds `*.<domain>`.
+3. Choose a certificate: Let’s Encrypt, or the local CA and its profile.
+4. Pair each device with `nearhost pair`.
+5. Install the web app on the device.
+
+Each step gets its own page: [turning it on](/pr-preview/pr-151/docs/other-devices/turn-it-on/), [names](/pr-preview/pr-151/docs/other-devices/names/), [certificates](/pr-preview/pr-151/docs/other-devices/certificates/), [pairing](/pr-preview/pr-151/docs/other-devices/pairing/) and [the web app](/pr-preview/pr-151/docs/other-devices/the-web-app/).
+
+## One name everywhere
+
+A project can have an alias under your domain, such as `shop.lab.example.com`. Use it on the core’s machine as well as on other devices, and on a laptop that runs its own Nearhost. Then `APP_URL`, OAuth callbacks and links in emails are the same wherever you open the project, and nothing needs changing when you switch device. For aliases and a project’s main name, see [Multi-host projects](/pr-preview/pr-151/docs/concepts/multi-host-projects/).
+
+You don’t have to write every name yourself. Nearhost generates them:
+
+* The main route of a project gets its `.test` alias without `.test`, followed by the domain. `shop.test` becomes `shop.lab.example.com`.
+* Other routes get their `.test` host with the dots turned into hyphens.
+* A passthrough gets `p<port>-<origin>.<domain>`. The origin is the server’s name, or the machine’s hostname for a local passthrough.
+
+Generated names are never written to your config. Names under the domain also stay out of your hosts file, since DNS answers for them.
+
+The project name `nearhost` is taken: `nearhost.<domain>` is Nearhost’s own page on the network.
+
+## Who skips pairing
+
+A device must be paired before it can open Nearhost’s page or your projects. Three kinds of request skip pairing:
+
+* Requests from the machine itself over loopback.
+* Requests from the machine’s own addresses.
+* Requests from a local project’s `docker_clients` ranges.
+
+Everything else on the network is asked to pair. Nothing is open to a device just because it is on your network.
+
+## More
+
+[Coding agents](/pr-preview/pr-151/docs/coding-agents/) work the same on a networked core. An agent that finds Nearhost on more than one machine asks you which to use.
+
+# Certificates for other devices
+
+> Choose Let's Encrypt through Cloudflare DNS, or the local CA and its profile, so each device trusts nearhost.<domain> and your project names over HTTPS.
+
+Devices need to trust the HTTPS certificate for `nearhost.<domain>` and your projects. Nearhost has two ways to give them one. Set it with `certificates:` in the `network:` section, as [turning it on](/pr-preview/pr-151/docs/other-devices/turn-it-on/) shows.
+
+Networked mode is for private networks only. Neither choice makes a core public.
+
+| Choice | What you need                                               | What each device does                      |
+| ------ | ----------------------------------------------------------- | ------------------------------------------ |
+| `acme` | A domain whose DNS is at Cloudflare, and a Cloudflare token | Nothing. Let’s Encrypt is already trusted. |
+| `ca`   | Nothing                                                     | Installs and trusts a profile once.        |
+
+Without a domain at Cloudflare, use `ca`. It needs no account, and it works with every [names](/pr-preview/pr-151/docs/other-devices/names/) setup.
+
+## `acme`: Let’s Encrypt
+
+Nearhost asks Let’s Encrypt for a certificate for `*.<domain>` over the DNS challenge. The challenge only writes a TXT record at Cloudflare, so the names themselves stay on your private network. Devices trust the result already, so there is nothing to install.
+
+1. In Cloudflare, create an API token with the permission Zone → DNS → Edit, for the zone of your domain.
+
+2. Set the config:
+
+   ```yaml
+   network:
+     domain: lab.example.com
+     certificates: acme
+     acme:
+       dns: cloudflare
+   ```
+
+3. Save the token on the core’s machine:
+
+   ```sh
+   nearhost network token
+   ```
+
+   ```text
+   DNS provider token:
+   Saved the DNS token.
+   ```
+
+Nearhost reads the token from the `dns-token` file in its data folder first, then from the `NEARHOST_DNS_TOKEN` environment variable. To remove the file, run `nearhost network token --clear`.
+
+Cloudflare is the only provider so far. If you use another DNS provider, [ask for yours](https://github.com/nearhost/nearhost/issues) and say which.
+
+### When it can’t get a certificate
+
+With no usable token, Nearhost falls back to the local CA. The page still works, but each device must trust the profile below. `nearhost doctor` shows `Network DNS token` with a fix, and [`network.no-token`](/pr-preview/pr-151/docs/reference/errors/#network.no-token) is the code. A token that doesn’t look right gives “DNS token looks wrong” and the same fallback.
+
+Names more than one label deep under the domain, such as `a.b.lab.example.com`, aren’t covered by a `*.lab.example.com` certificate, so they use the local CA. The generated names, like `mail-storefront.lab.example.com`, have one label and are covered.
+
+### Check the expiry
+
+`nearhost doctor` shows the certificate on its `Network certificate` row, for example `Let's Encrypt, expires 2027-03-01`. Renewal is automatic. `nearhost status` shows `(Let's Encrypt)` on the `Network:` line when it works. A problem has the code [`network.cert`](/pr-preview/pr-151/docs/reference/errors/#network.cert).
+
+## `ca`: the local CA and its profile
+
+With `certificates: ca`, the core signs names with its own certificate authority. Each device must trust that authority once. Nearhost serves a configuration profile for it over plain HTTP, at the machine’s network addresses. It is served without pairing, so a device can install it before it pairs. It is served only to devices on the networks in `allow`. Others get no answer.
+
+`nearhost doctor` prints where to get it:
+
+```text
+local CA (install the profile on each device from http://192.168.1.20/profile.mobileconfig)
+```
+
+### On an iPhone or iPad
+
+1. Run `nearhost pair` on the core’s machine. It prints the profile address on the machine’s main network address first, with a QR code. On the device, scan the QR code in the Camera app, or open `http://192.168.1.20/profile.mobileconfig` in Safari.
+2. Allow the download when it asks. The profile is called “Nearhost: Nearhost Local CA”.
+3. Open Settings. Tap “Profile Downloaded”, or find it under General → VPN & Device Management. Tap More Details and check that the SHA-256 fingerprint matches the one `nearhost pair` printed. If it doesn’t, don’t install the profile.
+4. Install the profile. Enter your passcode if asked.
+5. Turn on trust for it. Go to Settings → General → About → Certificate Trust Settings and switch on “Nearhost Local CA”.
+
+Installing the profile alone isn’t enough. Without the trust switch in step 5, the device still rejects the certificate.
+
+The profile address uses plain HTTP, not HTTPS. The device doesn’t trust Nearhost’s certificate yet, so an HTTPS address would only give it a warning. Plain HTTP is safe here because the fingerprint is the check: if anything changed the profile on the way, the fingerprint wouldn’t match. The profile holds only the public certificate, no secrets.
+
+The address is the machine’s own network address, such as `192.168.1.20`. A port follows it only when the core’s HTTP port isn’t 80. When the machine has more than one address, `nearhost pair` lists the others under “Or, on another network:”. Use the one the device can reach.
+
+Do this before you pair the device, so the page opens without a warning.
+
+### On other devices
+
+The profile is made for iPhone and iPad. On another device, trust the Nearhost local CA in that device’s own certificate store, then check that `https://nearhost.lab.example.com:6327` opens with no warning.
+
+### On the core’s machine
+
+On the machine that runs the core, nothing changes. The local CA is already trusted in that machine’s stores, and it covers every alias, including names under the base domain.
+
+# Names for other devices
+
+> Make nearhost.<domain> and your project names resolve on every device, with public DNS, Pi-hole or dnsmasq, Tailscale split DNS, MagicDNS subdomains or your router, and see the names Nearhost generates.
+
+Every device needs to resolve `nearhost.<domain>` and `*.<domain>` to an address of the machine that runs the core, one the device can reach. Nearhost doesn’t run a DNS server and doesn’t need a particular one. Pick the setup below that matches your network.
+
+Networked mode is for private networks only. Each setup here points a name at a private address, so keep the core on your LAN or your VPN.
+
+The examples use the domain `lab.example.com` and a core at `192.168.1.20`. Swap in your own. Turn the core on first, as [turning it on](/pr-preview/pr-151/docs/other-devices/turn-it-on/) shows.
+
+## What gets a name
+
+The core’s own page is at `nearhost.<domain>`, for example `https://nearhost.lab.example.com:6327`, on the web port. Your projects sit under the same domain, so one wildcard record covers all of them.
+
+### Generated names
+
+You don’t have to write each name. Nearhost generates them, and never writes them to your config:
+
+* The main route of a project gets its `.test` alias without `.test`, followed by the domain. `shop.test` becomes `shop.lab.example.com`.
+* Other routes get their `.test` host with the dots turned into hyphens. `mail.storefront.test` becomes `mail-storefront.lab.example.com`.
+* A route whose host is not a `.test` name, such as an alias you chose, gets no generated name. It keeps the name you gave it.
+
+If you want a particular name, give the project an alias under the domain, such as `shop.lab.example.com`. For aliases, see [Multi-host projects](/pr-preview/pr-151/docs/concepts/multi-host-projects/).
+
+### Passthrough names
+
+A passthrough gets `p<port>-<origin>.<domain>`. The port is the dev server’s port on its own machine. The origin is the server’s name, or the machine’s hostname for a local passthrough. A passthrough of port 5173 on a server called `box` is `p5173-box.lab.example.com`.
+
+### Names that stay out of the hosts file
+
+Names under the domain are never written to the hosts file. DNS answers for them, so every device, and the core’s own machine, asks DNS. That’s why the setups below matter.
+
+The name `nearhost` is taken by the page. A project can’t use `nearhost.<domain>`.
+
+## Public DNS
+
+Use this if you own the domain at a DNS host such as Cloudflare. It works on your LAN, and on any VPN that routes to the LAN, such as Tailscale with a subnet route.
+
+1. Open the DNS settings for your domain at your DNS host.
+2. Add an `A` record for `*.lab.example.com` that points at the core machine’s LAN address, `192.168.1.20`.
+3. Make sure the record is DNS only. Don’t proxy it, since a proxy can’t reach a private address.
+4. If a name doesn’t resolve on your network, check your router for rebind protection, below.
+
+The address is private, so the record is useless to anyone outside your network. Give the core machine a fixed LAN address, or a reservation in your router, so the record stays right.
+
+### Router rebind protection
+
+Some routers drop a public DNS answer that points at a private address. This is called DNS rebind protection. If `nearhost.lab.example.com` fails to resolve while the record is right, this is the likely cause.
+
+In your router’s settings, find the rebind protection or DNS rebind option and add `lab.example.com` as an exception, or turn the protection off for it. Where that lives differs by router, and some routers have no such setting. In that case use one of the other setups here, or point your devices at a resolver you run.
+
+## Pi-hole or dnsmasq
+
+Use this if you run Pi-hole or dnsmasq and want the names to stay on your network. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca`. Let’s Encrypt can’t issue for it. Use Pi-hole or dnsmasq for the name.
+
+In the dnsmasq config, add one line:
+
+```text
+address=/lab.example.com/192.168.1.20
+```
+
+That answers `lab.example.com` and every name under it. Restart dnsmasq to apply it.
+
+On Pi-hole, put the line in a file in `/etc/dnsmasq.d/`, such as `/etc/dnsmasq.d/02-nearhost.conf`, and restart the DNS service. Pi-hole v6 doesn’t read that folder unless `misc.etc_dnsmasq_d` is on. Turn it on with `sudo pihole-FTL --config misc.etc_dnsmasq_d true`, or in Settings → All settings (expert mode) → Miscellaneous. Or put the line in `misc.dnsmasq_lines` on that same screen. Pi-hole’s Local DNS Records screen has no wildcards, so it can’t do this on its own.
+
+Each device must use the Pi-hole or dnsmasq as its resolver. On your LAN, set it in your router’s DHCP. Over a VPN, a device only asks it if the VPN says so. On Tailscale, set it as a nameserver or use the next setup.
+
+## Tailscale split DNS
+
+Use this on Tailscale, with a resolver that answers your domain, such as the Pi-hole or dnsmasq above.
+
+1. Open the DNS page of the Tailscale admin console.
+2. Add a nameserver: the address of the resolver that answers `lab.example.com`.
+3. Restrict it to the domain `lab.example.com`. This is split DNS: only names under that domain go to that resolver.
+4. Turn on “Override DNS servers” only if you want all lookups to go there. You don’t need it for this.
+
+Tailscale devices then ask your resolver for `lab.example.com` names and use their usual DNS for everything else. The resolver’s answer is the core’s Tailscale or LAN address, whichever your devices can reach.
+
+## MagicDNS subdomains
+
+Use this on Tailscale if you have no domain of your own. The `domain` is the core machine’s tailnet name, and its subdomains resolve through Tailscale itself.
+
+1. Make sure Tailscale is v1.96 or newer on the core machine and on each device.
+2. Add the `dns-subdomain-resolve` node attribute for the core machine in the `nodeAttrs` section of your tailnet policy file. This may be gated per tailnet. If you can’t turn it on, use another setup.
+3. In the core’s config, set `domain` to the machine’s full tailnet name, such as `leto.tail1234.ts.net`, and set `certificates: ca`.
+
+```yaml
+network:
+  domain: leto.tail1234.ts.net
+  certificates: ca
+```
+
+`tailscale cert` can’t issue wildcard certificates, so this setup needs `certificates: ca`, not `acme`. Each device then trusts the [local CA through a profile](/pr-preview/pr-151/docs/other-devices/certificates/).
+
+## Router DNS
+
+Use this if your router lets you add DNS entries. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca`. Let’s Encrypt can’t issue for it. Use the router’s DNS for the name.
+
+1. Open your router’s DNS or local DNS settings.
+2. Add a wildcard entry for `lab.example.com` that points at `192.168.1.20`. Some routers call it a wildcard host, a domain override or a dnsmasq option.
+3. Make sure your devices get the router as their DNS server. This is usual on a LAN.
+
+This works on the LAN only, unless your VPN also uses the router as its DNS. Routers differ a lot, and some can’t do wildcards. If yours can’t, run Pi-hole or dnsmasq behind it.
+
+## Check the name
+
+`nearhost doctor` checks that `nearhost.<domain>` resolves to an address of the machine running the core. Its row is `Network name`. When it fails, the detail says the name does not resolve, or what it resolves to instead, and the fix reads:
+
+```text
+point `*.lab.example.com` at this machine's LAN address in your DNS (public DNS, Pi-hole, Tailscale split DNS or your router). See nearhost.dev/docs/other-devices/
+```
+
+The code is [`network.dns`](/pr-preview/pr-151/docs/reference/errors/#network.dns). The check runs on the core’s machine, so a device on another network can still fail to resolve the name when the doctor passes. Test from the device itself by opening `https://nearhost.lab.example.com:6327` there. Next is [certificates](/pr-preview/pr-151/docs/other-devices/certificates/).
+
+# Pairing devices and signing in to sites
+
+> Pair a tablet or second computer with nearhost pair, list and revoke devices, and see how a paired device is signed in to your projects.
+
+A device must be paired before it can open Nearhost’s page or your projects. Pairing gives the device a cookie that proves it is yours. You pair each device once, from the machine that runs the core.
+
+Networked mode must be on first. See [turning it on](/pr-preview/pr-151/docs/other-devices/turn-it-on/). If your certificates use `ca`, `nearhost pair` shows the profile address first. Install the profile on the device before you pair it, as [certificates](/pr-preview/pr-151/docs/other-devices/certificates/) shows, so the pages open without a warning.
+
+## Pair a device
+
+On the machine that runs the core:
+
+```sh
+nearhost pair
+```
+
+```text
+Install the certificate profile first, so the device trusts Nearhost:
+  http://192.168.1.20/profile.mobileconfig
+Or, on another network:
+  http://10.0.0.20/profile.mobileconfig
+
+
+<QR code for the first URL>
+
+
+Check that the fingerprint iOS shows under More Details is:
+  3A 9F 07 C2 5B E1 84 6D 10 F7 2C A9 D3 48 BE 65 91 0A 7E C4 22 F8 5D B0 6A 17 E9 83 CC 3F 54 D2
+
+
+Open this on the device:
+  https://nearhost.lab.example.com:6327/pair/K7M2QX9P
+
+
+Or go to the page and type the code: K7M2QX9P
+
+
+Waiting for the device. The code works once and expires in 10 minutes.
+```
+
+The first lines, down to the fingerprint, appear only with `certificates: ca`. They give the address of the certificate profile, which the device installs before it pairs. The device doesn’t trust Nearhost’s certificate yet, so that address is plain HTTP, and the fingerprint is how you check the profile is the right one. A QR code for the first address follows it. A second QR code for the pairing address follows the code. On a terminal both print. Pass `--qr` to print them when the output isn’t a terminal.
+
+The code is 8 characters, from letters and digits that are hard to mix up. It works once. If nobody uses it within 10 minutes, `nearhost pair` exits with an error and you run it again:
+
+```text
+The pairing code expired before a device used it.
+```
+
+You have two ways to use it on the device:
+
+* Scan the QR code, or open the address.
+* Go to `https://nearhost.<domain>:6327/pair` and type the code under “Pairing code”.
+
+The pair page says “Pair this device” and “With Nearhost on” followed by the machine’s name. It asks for a name for the device, then you tap Pair. When it works, `nearhost pair` prints `Paired "iPad".` and exits.
+
+A wrong, used or expired code gives [`pair.code-invalid`](/pr-preview/pr-151/docs/reference/errors/#pair.code-invalid). Run `nearhost pair` for a new one.
+
+### On an iPhone or iPad
+
+The order matters here. In Safari, and in an app added to the Home Screen, cookies are kept apart, so a device paired in one isn’t paired in the other.
+
+1. Pair in Safari first, with the QR code, the address or the code.
+2. Then add Nearhost to your Home Screen from Safari. The pair page says it too: “Pair here, then add Nearhost to your Home Screen. It stays paired.”
+
+If you add Nearhost to the Home Screen before you pair, the installed app starts unpaired. To pair an installed app, open it and type the code from `nearhost pair` on its pair page. You don’t need to go back to Safari.
+
+### On Android and computers
+
+Pair in the browser, and install the [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/) from there if you want it. No other steps.
+
+## The device name
+
+The pair page suggests a name from the browser, such as “iPhone”, “iPad”, “Android phone”, “Android tablet”, “Chromebook”, “Mac”, “Windows PC” or “Linux PC”. You can change it. Names are up to 64 characters. If another device already has the name, the new one gets “ 2” added.
+
+## List and revoke devices
+
+```sh
+nearhost devices
+```
+
+```text
+NAME    PAIRED      LAST SEEN   FROM
+iPad    2026-12-01  2 min ago   192.168.1.40
+```
+
+The columns are `NAME`, `PAIRED`, `LAST SEEN` and `FROM`. With no devices, it says “No devices are paired. Pair one with `nearhost pair`.”
+
+To unpair one:
+
+```sh
+nearhost devices revoke iPad
+```
+
+```text
+Revoked "iPad".
+```
+
+A name that isn’t paired gives `No paired device is called "iPad".` and [`devices.unknown`](/pr-preview/pr-151/docs/reference/errors/#devices.unknown).
+
+A revoked device’s next request is refused and sent back to the pair page. It stays out until you pair it again.
+
+You can also do it in the web app. Open “Paired devices” on any paired device. Every other device has a Revoke button, and a confirmation says it “will need to pair again”. The device you hold has an Unpair button, which signs it out. Revoking in the app needs the app to be connected to the core.
+
+## Sites behind pairing
+
+Your projects at names under the domain are open to paired devices only. A device doesn’t pair separately for each site.
+
+On the first visit to a site, the device has no cookie for it yet. Nearhost sends it to the page’s `/auth`, which checks the device and sends it back to the site’s own `/.nearhost/auth` with a one-time link. That sets a cookie for that site, and the site opens. You see a short redirect and nothing else.
+
+* The link lasts 60 seconds and works once.
+* The cookies are `__Host-nearhost-device` and `__Host-nearhost-site`. They last 400 days.
+* Nearhost removes them from each request before it reaches your app, so your app never sees them.
+
+Each new site gets this once per device.
+
+## When it fails
+
+A WebSocket to a site before the device’s first visit gets a 401. The message is “This site is open to paired devices only”, with “Open the site in the browser first, so Nearhost can sign this device in.” Other background requests, such as a fetch, are sent to sign in, and a background request usually can’t follow that. Open the site’s address in a browser on the device. After that, the calls work. The code is [`pair.needed`](/pr-preview/pr-151/docs/reference/errors/#pair.needed).
+
+A sign-in link that is used again, or older than 60 seconds, gives a 403: “That sign-in link has been used or has expired”. Open the site again to get a new link. The code is [`pair.link-used`](/pr-preview/pr-151/docs/reference/errors/#pair.link-used).
+
+Ten wrong tries in 10 minutes from one device, counting wrong pairing codes and failed sign-in links, gives a 429: “Too many wrong tries from this device”. Wait ten minutes, then try again. The code is [`pair.too-many-tries`](/pr-preview/pr-151/docs/reference/errors/#pair.too-many-tries).
+
+If Nearhost’s page isn’t being served, devices can’t pair, and sites say so with [`pair.unavailable`](/pr-preview/pr-151/docs/reference/errors/#pair.unavailable). A sign-in to an address outside the domain is refused with [`pair.bad-target`](/pr-preview/pr-151/docs/reference/errors/#pair.bad-target).
+
+# The web app
+
+> Use Nearhost's web app on the machine or on a paired tablet or phone to see your projects, preview them, answer agents' requests, add projects and servers, and read documents.
+
+Every core serves Nearhost’s web app, networked or not. On the machine that runs the core it is at `https://nearhost.localhost:6327`, or on the port `--web-port` gives. With [networked mode](/pr-preview/pr-151/docs/other-devices/turn-it-on/) on, paired devices open it on the web port, such as `https://nearhost.lab.example.com:6327`.
+
+On the machine itself, open the page address that `nearhost status` prints, or click it in `nearhost`. That sets the page’s cookie. A browser without it sees “Open Nearhost’s page from this machine first”. On another device, [pair it](/pr-preview/pr-151/docs/other-devices/pairing/) first. Until then every screen says “Pair this device”, with a Type the code button.
+
+## Install it on a tablet or phone
+
+The app installs like any web app, and then opens without the browser’s bars. After pairing, choose Add to Home Screen or Install app from the browser’s menu.
+
+On an iPhone or iPad, pair in the browser first and add it to the Home Screen after. [Pairing](/pr-preview/pr-151/docs/other-devices/pairing/#on-an-iphone-or-ipad) has the steps, and how to pair an app you installed first.
+
+## Finding your way
+
+On a wide screen a sidebar lists the sections: Overview, Waiting for you, Documents and This machine. Below them, Machines lists this machine and each server, with a button to add a server. The foot says which name this device is paired as.
+
+On a phone the sections are a bar at the bottom: Overview, Waiting, Documents and Machine.
+
+The header names the machine and how the connection is: Live, Connecting…, `Can't reach <machine>` or Not paired. While it isn’t live, buttons that change things are off, and a note says why and how old what you see is.
+
+## The overview
+
+The overview lists your projects by the machine they run on: this machine first, then each server that the core reaches over SSH. Each project shows its address, its state and its port or message.
+
+* **Preview** opens the project in the app’s frame.
+* The open-in-browser button beside it opens the project’s address in the browser.
+* The start or stop button starts a stopped project, or stops a running one.
+
+Above the projects, requests from agents and changes to projects that wait for you are listed, each with Review. The Waiting for you section lists the same, or “Nothing is waiting for you.” Documents has its own section, below.
+
+A server that isn’t connected shows Connect, or Reconnect after it dropped or failed. Edit beside a server’s name opens its settings. A server with no projects yet offers Add project on it.
+
+Filter by name narrows the list as you type. Add project at the top opens the project form. With nothing served yet, the overview says “Nothing is served on” the machine, with Add project and Add a server.
+
+## The preview frame
+
+Preview shows the project’s page in a frame inside the app. A bar above it has:
+
+* the routes, when a project has more than one
+* the frame’s width: Fill, Tablet width or Phone width
+* Reload, and Edit for the project’s settings
+* Open in browser
+
+The address shows below, with the hint “Logins and file uploads work better in your browser.”
+
+A project that is starting shows its routes and its log until it runs, then the frame takes over by itself. A stopped project shows a Start button. On a networked core, a route the core hasn’t put on the network yet says “Not on the network yet”, or “Start it to open it here” for a stopped project.
+
+Many apps tell browsers not to show them inside another page. On a networked core, Nearhost removes those headers when the app’s own frame loads a project, so most projects show. Elsewhere, and for pages that still refuse, the frame says “didn’t load in the frame”, with “Some sites can’t be shown inside another page, often on their login pages.” It has Open in browser, and `Always open <name> in the browser`, which makes Preview open that project in the browser on this device from then on. Undo turns it back.
+
+On a networked core, an alias outside your domain, such as `shop.example.com` when the domain is `lab.example.com`, is another site to the browser, which keeps the project’s cookies from the frame. Preview doesn’t try it in the frame: it shows the same message at once, with Open in browser.
+
+## Approvals
+
+A request that waits for you opens on its own screen. It says who asks, from which machine, and what for.
+
+* **Adding a project:** an agent’s proposal. Review and add opens the project form, filled in from the proposal. Decline tells the agent no, with an optional reason under “Reason to tell the agent, if you decline”.
+* **A passthrough:** `Open port <port>` or Decline. Where it’s offered, `Always allow <agent> to open ports on <machine>` answers this one and the ones after it.
+* **A document:** Show the document or Decline. Where it’s offered, `Always allow <agent> to show documents on <machine>` does the same for documents.
+* **A change to a project:** what its `.nearhostrc` now asks for under “Needs your approval”, and the routes before and after under “What it serves after the change”. Approve the change, or Decline to keep serving what was approved before.
+
+A request answered elsewhere, or one that expired, says “This request is no longer waiting”.
+
+## Add a project
+
+Add project opens a form with:
+
+* Machine, to pick this machine or a server, with a link to Add a server
+* Folder, the project’s folder on that machine
+* Name
+* Address: a name without a dot becomes a `.test` alias, shown in the app under your domain on a networked core. A name with dots is used as you type it.
+
+Nearhost looks at the folder and fills in the routes, as [Add a project](/pr-preview/pr-151/docs/getting-started/add-a-project/) describes. Edit routes changes them. The button reads `Add <name>`.
+
+The app never asks for a `sudo` password. On a networked core, names under your domain stay out of the hosts file, as [names](/pr-preview/pr-151/docs/other-devices/names/#names-that-stay-out-of-the-hosts-file) explains, so they need no `sudo`. A project’s `.test` alias still goes in the core machine’s hosts file, and a core in the background never asks for `sudo`. If the file needs updating, the project still starts and serves its network name, with a warning, [`hosts.needs-update`](/pr-preview/pr-151/docs/reference/errors/#hosts.needs-update). Run `nearhost hosts update` in a terminal on that machine. That clears the warning without restarting the project, and the `.test` alias then works on that machine.
+
+## Add a server
+
+Add a server opens a form with Name, Host, User and Port. Hosts in the SSH config on the core’s machine are listed too, and tapping one fills the fields. Nothing is installed on your device. The core’s machine connects to the server over SSH. The server must run macOS or Linux. A Windows server shows [`agents.windows-server`](/pr-preview/pr-151/docs/reference/errors/#agents.windows-server).
+
+Under “Sign in with”, choose a key on the core’s machine or Password. The panel beside the form, “Connecting from” the machine, checks each step before the server is saved:
+
+1. It reaches the server.
+2. It shows the server’s host key the first time. Choose Trust this key only if this is the server you expect.
+3. It finds the machine’s SSH key. If there is none, `Make a key on <machine>` makes one.
+4. It signs in with that key.
+
+If the server doesn’t take the key yet, the panel asks for the account’s password, or offers “Sign in with a password once to install it”. The password goes to the core’s machine, which uses it once to install its key on the server. Nearhost doesn’t keep it. From then on the core signs in with the key. Password needs a direct connection, so it is off for a host reached through another host.
+
+## Documents
+
+Documents lists what agents have had Nearhost show you, by folder, newest first. Tap one to read it in the app. Open in browser opens it in the browser instead.
+
+The Aa button in the reader picks the document style:
+
+* **Paper**, the default, restyles the document for reading.
+* **Match app** restyles it in the app’s colours, light or dark.
+* **As written** shows it as the agent wrote it.
+
+The style you pick is kept on this device for every document.
+
+## This machine and devices
+
+This machine shows how the core serves: its status, its page address, and on a networked core the projects’ domain and where its certificates come from. It also shows the core’s version and the app’s.
+
+Paired devices lists the devices paired with a networked core. The device you hold is marked “this device” and has Unpair. Every other device has Revoke. [Pairing](/pr-preview/pr-151/docs/other-devices/pairing/#list-and-revoke-devices) covers what each does. A core that isn’t networked says that no devices pair with it.
+
+On this device holds settings kept on the device you’re using:
+
+* **Open projects in:** The app or Browser. Browser makes Preview open projects in the browser.
+* **Document style:** Paper, Match app or As written.
+* **Appearance:** System, Light or Dark. System follows the device’s own setting.
+
+## On a networked core
+
+A networked core opens nothing in a browser on its own machine, unless you set `open_locally`. See [links on the core’s machine](/pr-preview/pr-151/docs/other-devices/turn-it-on/#links-on-the-cores-machine). What it would have opened shows in the app instead.
+
+The overview’s Opened list holds each folder’s newest document, up to five, with Open to read it in the app. It also holds every passthrough, with Open in browser. Dismiss removes a row from the list on this device. All documents goes to Documents when there are more.
+
+When something is opened while the app is in front, a bar below the header says so, such as “Claude Code opened plan.md.” It has Open, or Open in browser for a passthrough, and Not now. Not now hides the bar, and the row stays in the Opened list.
+
+## Offline
+
+The app keeps its own files on the device, so it opens even when it can’t reach the core. A short drop keeps the screen you’re on. After 10 seconds without an answer, or at once when the core hasn’t answered since the app opened, every screen shows “Can’t reach” the machine instead.
+
+It lists what to check:
+
+1. This device is on the same network as the machine, or Tailscale is connected.
+2. The machine is switched on and awake.
+3. The core is running: `nearhost status` on the machine says so.
+
+Try again connects at once, and the screen says when the core last answered. The app goes back to where you were once it connects.
+
+When the core serves a newer version of the app, a bar says “A new version of Nearhost is ready.” with Reload and Not now.
+
+# Turn on networked mode
+
+> Add a network section to the config of the machine that runs the core, choose a domain and a certificate source, and check it with nearhost status and nearhost doctor.
+
+Networked mode is a `network:` section in the core’s `config.yaml`. Put it on the machine that runs the core, the one that stays on. The core applies it when you save the file, so you don’t restart anything.
+
+Networked mode is for private networks, such as a home or office LAN or a VPN like Tailscale. Nearhost never opens a core to the whole internet, and you shouldn’t try to.
+
+## The smallest config
+
+```yaml
+network:
+  domain: lab.example.com
+  certificates: ca
+```
+
+The section is on as soon as it has a `domain`. `certificates: ca` makes Nearhost run its own certificate authority, so you need no account anywhere. The other choice is `acme`, below. [Certificates](/pr-preview/pr-151/docs/other-devices/certificates/) compares the two. Nearhost then serves its own page at `https://nearhost.lab.example.com:6327`, on the web port (`--web-port` changes it), and your projects under the same domain.
+
+Nothing resolves `lab.example.com` for you yet. Each device needs DNS to point `*.lab.example.com` at this machine, which the [names page](/pr-preview/pr-151/docs/other-devices/names/) covers.
+
+## The keys
+
+| Key            | What it does                                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`      | On when the section has a `domain`. Set `enabled: false` to turn it off and keep the rest of the section.                                             |
+| `domain`       | Required. A domain you control, such as `lab.example.com`.                                                                                            |
+| `certificates` | `acme` or `ca`. The default is `ca`.                                                                                                                  |
+| `acme`         | A block for `certificates: acme`. It takes `dns: cloudflare`, the only provider.                                                                      |
+| `allow`        | The client address ranges, as CIDRs. See [Who may connect](#who-may-connect).                                                                         |
+| `open_locally` | Whether the core opens links in a browser on its own machine. The default is `false`. See [Links on the core’s machine](#links-on-the-cores-machine). |
+
+With `certificates: acme`, Nearhost gets a Let’s Encrypt certificate by proving it owns the domain through Cloudflare DNS:
+
+```yaml
+network:
+  domain: lab.example.com
+  certificates: acme
+  acme:
+    dns: cloudflare
+```
+
+The domain must be one whose DNS Cloudflare runs. The core also needs a token for it, which the next section covers.
+
+The older `web_app` key is still accepted, and ignored. Every core serves the [web app](/pr-preview/pr-151/docs/other-devices/the-web-app/) now.
+
+## The DNS token
+
+Only `certificates: acme` needs a token. Save a Cloudflare token with Zone → DNS → Edit on your domain:
+
+```sh
+nearhost network token
+```
+
+```text
+DNS provider token:
+Saved the DNS token.
+```
+
+Paste the token at the prompt. Nearhost keeps it in a `dns-token` file in its data folder. To remove it:
+
+```sh
+nearhost network token --clear
+```
+
+```text
+Removed the DNS token.
+```
+
+Without a `dns-token` file, Nearhost reads the `NEARHOST_DNS_TOKEN` environment variable. The file comes first. A token that isn’t 20 or more letters, digits, hyphens and underscores gives “DNS token looks wrong”, and Nearhost serves with its local CA until you fix it.
+
+## Who may connect
+
+`allow` lists the address ranges a device may connect from. Leave it out and Nearhost allows the private ranges:
+
+```yaml
+network:
+  domain: lab.example.com
+  allow:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 100.64.0.0/10
+    - fc00::/7
+```
+
+Those five are the default: the three private IPv4 ranges, the range Tailscale uses, and IPv6 unique-local addresses. Set `allow` to narrow it, for example to `192.168.1.0/24`.
+
+A range can be no wider than `/8` for IPv4 and `/7` for IPv6. This keeps a core from being open to the whole internet, whatever the file says. A range that is too wide is refused:
+
+```text
+allow entry "0.0.0.0/0" is too wide: a range must be /8 or narrower, so a core is never open to the whole internet
+```
+
+A device in range still has to be paired before it gets anything.
+
+## Links on the core’s machine
+
+By default a networked core opens nothing in a browser on its own machine. Links show in the web app on your paired device instead. `nearhost doctor` says so on its `Browser` row: “opens nothing here: links show in the app”.
+
+Set `open_locally: true` if you also use the core’s machine directly and want links to open there:
+
+```yaml
+network:
+  domain: lab.example.com
+  open_locally: true
+```
+
+## On Windows: the firewall
+
+Windows Firewall blocks other devices from reaching a program that nobody has allowed. Run this once, in a terminal on the core’s machine:
+
+```sh
+nearhost network firewall
+```
+
+It adds an inbound rule called `Nearhost` for the private and domain network profiles, and Windows asks you to confirm it. Choose Yes. It prints:
+
+```text
+Added the firewall rule. Once networked mode is on, other devices on private
+networks can reach Nearhost.
+```
+
+Run again with the rule in place, it says `The firewall rule is already in place.` If you decline the Windows prompt, it says to run it again and choose Yes.
+
+Until the rule exists, the core waits and shows “waiting for the firewall rule” in `nearhost status`. It looks again every 30 seconds, so it starts to serve the network soon after you add the rule. On macOS and Linux, `nearhost network firewall` says there is nothing to do. On Linux, a host firewall such as firewalld or ufw may still block port 443 and the web port, so allow them for your LAN or VPN.
+
+## Check that it works
+
+`nearhost status` shows the network on its own line, after the page:
+
+```text
+Page: https://nearhost.localhost:6327
+Network: https://nearhost.lab.example.com:6327 (local CA)
+```
+
+The parentheses say where the certificate comes from: `Let's Encrypt` or `local CA`. A problem adds a warning, such as `(warning: waiting for the firewall rule)`. When the core doesn’t serve the network, the line reads `Network: off (<reason>)`. Each project also gets a `NETWORK` column with its name on the domain.
+
+`nearhost doctor` checks what networked mode needs and shows a fix beside each problem:
+
+| Row                   | What it checks                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Network DNS token`   | With `certificates: acme`, that a token exists. The fix is to run `nearhost network token` and paste a Cloudflare token with Zone → DNS → Edit.                                                              |
+| `Network name`        | That `nearhost.<domain>` resolves to an address of this machine. The fix is to point `*.<domain>` at this machine’s LAN address in your DNS: public DNS, Pi-hole, Tailscale split DNS or your router.        |
+| `Network page`        | That the core serves its page. Networked mode needs it, so don’t start the core with `--web-port 0`.                                                                                                         |
+| `Network certificate` | Where the page’s certificate comes from. For the local CA it prints `local CA (install the profile on each device from http://<address>/profile.mobileconfig)`. For Let’s Encrypt it prints the expiry date. |
+| `Network firewall`    | On Windows, that the rule is in place. The fix is to run `nearhost network firewall`.                                                                                                                        |
+
+Each failure has a code you can look up in [Errors](/pr-preview/pr-151/docs/reference/errors/): [`network.no-token`](/pr-preview/pr-151/docs/reference/errors/#network.no-token), [`network.dns`](/pr-preview/pr-151/docs/reference/errors/#network.dns), [`network.no-page`](/pr-preview/pr-151/docs/reference/errors/#network.no-page), [`network.cert`](/pr-preview/pr-151/docs/reference/errors/#network.cert) and [`network.firewall`](/pr-preview/pr-151/docs/reference/errors/#network.firewall).
+
+## Keep it running
+
+Devices can only reach a core that is running, so run it as a service that starts at login:
+
+```sh
+nearhost service install
+```
+
+It uses launchd on macOS, a systemd user service on Linux and a logon task on Windows. [Run Nearhost in the background](/pr-preview/pr-151/docs/guides/run-in-the-background/#start-it-at-login) covers what it writes and how it restarts.
+
+On a headless Linux machine, with nobody logged in, a systemd user service starts at boot only if lingering is on. Run `loginctl enable-linger` once to turn it on. That is how systemd works, and Nearhost doesn’t turn it on for you.
+
+## Messages you may meet
+
+The core checks the section when it reads the file. A problem is reported with the key it belongs to.
+
+* `network needs a domain, such as lab.example.com`: the section has no `domain`.
+* `network domain "lab.test" must be a real domain you control, not a name that only resolves on this machine`: the domain is `localhost`, `.localhost`, `test` or `.test`. Those names only work on one machine, so devices can’t use them. Use a domain you control.
+* `certificates: acme needs an acme: block with dns: cloudflare`: add the `acme:` block shown above.
+* `acme dns "route53" is not supported, only cloudflare is`: Cloudflare is the only DNS provider.
+* `certificates "letsencrypt" must be acme or ca`: `certificates` is `acme` or `ca`.
+* `allow entry "10.0.0.0" is not a CIDR range such as 192.168.0.0/16`: write the entry as a range, such as `10.0.0.0/8`.
+* `allow entry "0.0.0.0/0" is too wide: a range must be /8 or narrower, so a core is never open to the whole internet`: narrow the range. For an IPv6 range the limit is `/7`.
+* `project "shop": nearhost.lab.example.com is Nearhost's own page on the network; choose another name`: the project’s alias or one of its route hosts is `nearhost.<domain>`. Change it.
+
+A device that isn’t paired gets nothing, so the next steps are [names](/pr-preview/pr-151/docs/other-devices/names/), [certificates](/pr-preview/pr-151/docs/other-devices/certificates/) and [pairing](/pr-preview/pr-151/docs/other-devices/pairing/).
