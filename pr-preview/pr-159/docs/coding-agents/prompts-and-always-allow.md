@@ -28,6 +28,8 @@ For a proposal, it says to run `nearhost` on the laptop to review it, and gives 
 
 With no interface attached and the page off, because you gave `--web-port 0` or its port was taken, there is nowhere to ask, and the agent is told so. See [Nearhost has no page or window to ask you in](https://nearhost.dev/pr-preview/pr-159/docs/coding-agents/troubleshooting.md#nearhost-has-no-page-or-window-to-ask-you-in).
 
+On a [networked core](https://nearhost.dev/pr-preview/pr-159/docs/other-devices.md), the approve link works on a paired device: open it in the web app or the browser there and answer. The web app also shows the request in its approvals. See [Approvals](https://nearhost.dev/pr-preview/pr-159/docs/other-devices/the-web-app.md#approvals).
+
 ## Always allow
 
 Always allow covers one tool on one server: Claude Code on `mini`, say, but not Claude Code on another server, and not another tool on `mini`. Only Claude Code is offered it. Codex documents no variable that identifies it, so Codex and every other agent are shown as `An agent`, are always prompted and are never offered Always allow.

@@ -4,6 +4,8 @@
 
 Let a coding agent on a server open its dev server's preview in your laptop's browser, after you allow it in Nearhost.
 
+For a step-by-step walk-through, see [Open a coding agent's localhost preview in your browser](https://nearhost.dev/pr-preview/pr-159/docs/guides/agent-browser-previews.md). If Claude Code gave you a `localhost` address that does not open, see [Claude Code shows a localhost URL you can't open](https://nearhost.dev/pr-preview/pr-159/docs/guides/claude-code-localhost-url.md).
+
 With the [`nearhost` skill installed](https://nearhost.dev/pr-preview/pr-159/docs/coding-agents.md#install-the-skill), an agent on a server can start a dev server, but you cannot see it in your browser until its port is forwarded to your laptop. With a passthrough, the agent asks Nearhost to forward that one port for the rest of the session, and you approve it first. The preview then opens on your laptop. It works for any HTTP dev server, whatever it is built with, as long as the page loads everything from that one port. Needs Nearhost 0.10.0 or later; an older Nearhost answers without passthrough, and the agent tells you to update it.
 
 1. The agent asks for a port, and Nearhost opens a prompt over the interface, or, with no interface open, waits for your answer on its page, at a link the agent prints: `Claude Code on mini wants to open port 5173 on this laptop (browser preview).` If that port is in use on the laptop, the prompt says so and that it will open on another port; the agent reports the laptop URL once it opens.
@@ -49,6 +51,28 @@ Sometimes an agent works on one machine while the app runs on another it reaches
 If no Nearhost reaches that machine, the skill falls back to forwarding the port itself with `ssh -L`, opens the passthrough from the machine it is on, and puts where the app runs in the label, for example `preflash on apollo`. The passthrough then lists the agent's own machine as its server, and the label says where the app is. If SSH cannot reach the host at all, the agent tells you and stops, because forwarding the port itself would fail the same way.
 
 A session can open passthroughs on several machines. When the session ends, Claude Code's `SessionEnd` hook closes all of them, within about 2.5 seconds. One it cannot close in time, because that host is unreachable, stays open until Nearhost drops that server's connection or you close it with `x` in the `passthroughs` panel. The same option works from `nearhost.ps1` on Windows; the host it runs on must be a Linux or macOS server.
+
+## On a networked core
+
+A [networked core](https://nearhost.dev/pr-preview/pr-159/docs/other-devices.md) allows passthroughs of its own ports as well. An agent on the core's machine asks for a port it runs a dev server on, and you approve it as usual. A paired device, such as a tablet, can then open the preview, because the passthrough gets an HTTPS name. Here the core's machine is called `core`:
+
+```text
+https://p5173-core.lab.example.com
+```
+
+The name is `p<port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a passthrough of the core's own port. See [Passthrough names](https://nearhost.dev/pr-preview/pr-159/docs/other-devices/names.md#passthrough-names). The agent gives you this link as well as the laptop URL. A paired device opens it from the web app's Opened list with Open in browser. See [On a networked core](https://nearhost.dev/pr-preview/pr-159/docs/other-devices/the-web-app.md#on-a-networked-core).
+
+Two kinds of request are answered at once, with no prompt. If a running project covers the port, the answer is `via: project`, whichever machine the request is for. If the request is for the core's own port and an open passthrough from a server already forwards it there, the answer is `via: passthrough`. Neither answer has an `id`, so there is nothing to wait for or close. The skill tells the agent that a `via: passthrough` link lasts only as long as that other passthrough, so the agent asks again before giving it again.
+
+## On a laptop that isn't networked
+
+A laptop whose Nearhost isn't networked gives no passthrough for its own ports. The agent's request is refused with `agent.local-passthrough`:
+
+```text
+Nearhost on dev is not networked, so it gives no passthrough for its own ports; use http://localhost:5173/ as it is.
+```
+
+The agent then gives you the `localhost` URL as it is. It already works on that machine. To reach a dev server there from a tablet, [turn on networked mode](https://nearhost.dev/pr-preview/pr-159/docs/other-devices/turn-it-on.md).
 
 ## When a passthrough ends
 
