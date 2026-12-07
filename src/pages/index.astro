@@ -2,11 +2,13 @@
 import Landing from '../layouts/Landing.astro';
 import Nav from '../components/landing/Nav.astro';
 import Hero from '../components/landing/Hero.astro';
+import HeroDevices from '../components/landing/devices/HeroDevices.astro';
 import TuiMock from '../components/landing/TuiMock.astro';
 import Problem from '../components/landing/Problem.astro';
 import Steps from '../components/landing/Steps.astro';
 import RequestPath from '../components/landing/RequestPath.astro';
 import Agents from '../components/landing/Agents.astro';
+import WorksWith from '../components/landing/WorksWith.astro';
 import Features from '../components/landing/Features.astro';
 import Compare from '../components/landing/Compare.astro';
 import Trust from '../components/landing/Trust.astro';
@@ -18,17 +20,19 @@ import { agentNote, siteUrl } from '../lib/markdown-twin.mjs';
 
 <Landing
   title="Nearhost: open remote dev servers locally over SSH, with HTTPS"
-  description="Open the dev server on your other machine at a trusted https://name.test address on your laptop, over the SSH you already have. Any stack, no server install."
+  description="Open the dev server on another machine at a trusted https://name.test address, from your laptop, tablet or phone, over your existing SSH. No server install."
 >
   <Nav slot="header" />
   <p class="sr-only" aria-hidden="true" data-agent-note>
     {agentNote(siteUrl(import.meta.env.BASE_URL))}
   </p>
   <Hero />
-  <TuiMock />
+  <HeroDevices />
   <Problem />
-  <Agents />
   <Steps />
+  <TuiMock />
+  <Agents />
+  <WorksWith />
   <RequestPath />
   <Features />
   <Compare />
