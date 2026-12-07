@@ -1377,6 +1377,58 @@ The core is networked, so it opens nothing in a browser on its own machine.
 
 The document could not be read.
 
+## The Herdr panel
+
+See [Show Nearhost in Herdr](/docs/guides/show-nearhost-in-herdr/).
+
+<h3 id="herdr.changed"><code>herdr.changed</code></h3>
+
+**Error** · status 409
+
+Files in the Herdr panel were changed by hand since Nearhost installed it.
+
+<h3 id="herdr.check-failed"><code>herdr.check-failed</code></h3>
+
+**Warning**
+
+Herdr's own check of the installed panel failed, so Herdr may not show it.
+
+<h3 id="herdr.foreign"><code>herdr.foreign</code></h3>
+
+**Error** · status 409
+
+Herdr already has a nearhost panel that Nearhost didn't install.
+
+<h3 id="herdr.linked"><code>herdr.linked</code></h3>
+
+**Note**
+
+The Herdr panel's folder is a link, such as a clone for development, so Nearhost leaves it alone.
+
+<h3 id="herdr.no-home"><code>herdr.no-home</code></h3>
+
+**Error** · status 404
+
+Herdr's folder isn't there, so Nearhost has nowhere to put its panel.
+
+<h3 id="herdr.unsupported"><code>herdr.unsupported</code></h3>
+
+**Error** · status 501
+
+The Herdr panel isn't supported on this system yet.
+
+<h3 id="herdr.updated"><code>herdr.updated</code></h3>
+
+**Note**
+
+Nearhost brought the Herdr panel up to date when it started after an update.
+
+<h3 id="herdr.write-failed"><code>herdr.write-failed</code></h3>
+
+**Error** · status 500
+
+Nearhost couldn't write the Herdr panel's files.
+
 ## Nearhost's page
 
 See [Nearhost's page](/docs/guides/run-in-the-background/#nearhosts-page).
