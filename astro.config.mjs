@@ -7,8 +7,10 @@ import svelte from '@astrojs/svelte';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import baseLinks from './src/lib/base-links.mjs';
+import releaseHeadingIds from './src/lib/release-heading-ids.mjs';
 import { lastModified, sourcesFor } from './src/lib/lastmod.mjs';
 import { docsIndex, sidebarGroups } from './src/lib/docs-index.mjs';
+import { hasChangelog } from './src/lib/changelog.mjs';
 import { siteUrl, twinPath } from './src/lib/markdown-twin.mjs';
 import { plausibleInit, plausibleSrc, tracked } from './src/lib/plausible.mjs';
 
@@ -19,6 +21,8 @@ const atBase = (path) => base.replace(/\/$/, '') + path;
 const site = siteUrl(base);
 /** @param {string} id a docs page id */
 const twin = (id) => site + twinPath(id);
+// The changelog page, its sidebar link and its llms.txt line wait for the first release notes.
+const changelog = hasChangelog(fileURLToPath(new URL('./src/content/changelog/', import.meta.url)));
 const analytics = tracked(base, process.argv.includes('build'))
   ? [
       { tag: /** @type {const} */ ('script'), attrs: { async: true, src: plausibleSrc } },
@@ -30,7 +34,9 @@ export default defineConfig({
   site: 'https://nearhost.dev',
   base,
   markdown: {
-    processor: satteri({ hastPlugins: base === '/' ? [] : [baseLinks(base)] }),
+    processor: satteri({
+      hastPlugins: [...(base === '/' ? [] : [baseLinks(base)]), releaseHeadingIds],
+    }),
   },
   redirects: {
     '/docs': atBase('/docs/getting-started/introduction/'),
@@ -69,6 +75,15 @@ export default defineConfig({
             `- [See what an agent is building, live](${twin('docs/guides/agent-browser-previews')})`,
             '',
             docsIndex(fileURLToPath(new URL('./src/content/docs/', import.meta.url)), site),
+            // Last, as in the sidebar.
+            ...(changelog
+              ? [
+                  '',
+                  '## Changelog',
+                  '',
+                  `- [Changelog](${twin('docs/changelog')}): what changed in each release`,
+                ]
+              : []),
           ].join('\n'),
           // The docs in reading order, as the sidebar has them; the guides come last.
           promote: [
@@ -108,10 +123,14 @@ export default defineConfig({
         Footer: './src/components/starlight/Footer.astro',
         PageTitle: './src/components/starlight/PageTitle.astro',
       },
-      sidebar: sidebarGroups.map(({ label, directory }) => ({
-        label,
-        items: [{ autogenerate: { directory } }],
-      })),
+      sidebar: [
+        ...sidebarGroups.map(({ label, directory }) => ({
+          label,
+          items: [{ autogenerate: { directory } }],
+        })),
+        // Starlight puts the base on this link itself.
+        ...(changelog ? [{ label: 'Changelog', link: '/docs/changelog/' }] : []),
+      ],
     }),
     svelte(),
     // Starlight adds a plain sitemap unless one is configured here; this one adds lastmod.

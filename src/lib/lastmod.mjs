@@ -12,13 +12,21 @@ const landingSources = [
 
 /**
  * The source files behind a page, from its path below the site base: its Markdown file, or
- * the index file of its folder, or none for a page that does not come from a file of its own.
+ * the index file of its folder, or the release notes for the changelog, or none for a page
+ * that does not come from a file of its own.
  * @param {string} path such as "" or "docs/guides/workos-sign-in/"
+ * @param {string} [changelogDir] where the release notes are
  * @returns {string[]}
  */
-export function sourcesFor(path) {
+export function sourcesFor(path, changelogDir = 'src/content/changelog') {
   if (path === '') return landingSources;
   const slug = path.replace(/\/$/, '');
+  if (slug === 'docs/changelog') {
+    if (!existsSync(changelogDir)) return [];
+    return readdirSync(changelogDir)
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => join(changelogDir, name));
+  }
   if (!slug.startsWith('docs/')) return [];
   return ['.md', '.mdx', '/index.md', '/index.mdx']
     .map((ext) => `src/content/docs/${slug}${ext}`)
