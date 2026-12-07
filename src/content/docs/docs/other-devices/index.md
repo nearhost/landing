@@ -16,7 +16,7 @@ If you leave it off, nothing changes. Projects keep their `.test` names, and the
 
 Three things:
 
-- A domain you control, such as `lab.example.com`. It doesn't have to be a public site. Nearhost serves names under it, like `nearhost.lab.example.com` for its own page.
+- A domain you control, such as `lab.example.com`. It doesn't have to be a public site. Nearhost serves names under it, like `nearhost.lab.example.com` for its own page. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca` and Pi-hole, dnsmasq or router DNS. Let's Encrypt can't issue for it.
 - A DNS answer that points `*.<domain>` at the machine running the core. Public DNS, a Pi-hole, Tailscale split DNS or your router can all do it.
 - A certificate for those names. Nearhost can get a Let's Encrypt certificate through Cloudflare DNS, or run its own local certificate authority and give each device a profile to trust.
 
@@ -34,13 +34,13 @@ Each step gets its own page: [turning it on](/docs/other-devices/turn-it-on/), [
 
 ## One name everywhere
 
-A project can have an alias under your domain, such as `shop.lab.example.com`. Use it on the laptop as well as on other devices. Then `APP_URL`, OAuth callbacks and links in emails are the same wherever you open the project, and nothing needs changing when you switch device. For aliases and a project's main name, see [Multi-host projects](/docs/concepts/multi-host-projects/).
+A project can have an alias under your domain, such as `shop.lab.example.com`. Use it on the core's machine as well as on other devices, and on a laptop that runs its own Nearhost. Then `APP_URL`, OAuth callbacks and links in emails are the same wherever you open the project, and nothing needs changing when you switch device. For aliases and a project's main name, see [Multi-host projects](/docs/concepts/multi-host-projects/).
 
 You don't have to write every name yourself. Nearhost generates them:
 
 - The main route of a project gets its `.test` alias without `.test`, followed by the domain. `shop.test` becomes `shop.lab.example.com`.
 - Other routes get their `.test` host with the dots turned into hyphens.
-- A passthrough gets `p<remote port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a local passthrough.
+- A passthrough gets `p<port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a local passthrough.
 
 Generated names are never written to your config. Names under the domain also stay out of your hosts file, since DNS answers for them.
 

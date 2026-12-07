@@ -13,7 +13,7 @@ The examples use the domain `lab.example.com` and a core at `192.168.1.20`. Swap
 
 ## What gets a name
 
-The core's own page is at `nearhost.<domain>`, for example `https://nearhost.lab.example.com`. The web port follows unless it is 443. Your projects sit under the same domain, so one wildcard record covers all of them.
+The core's own page is at `nearhost.<domain>`, for example `https://nearhost.lab.example.com:6327`, on the web port. Your projects sit under the same domain, so one wildcard record covers all of them.
 
 ### Generated names
 
@@ -27,7 +27,7 @@ If you want a particular name, give the project an alias under the domain, such 
 
 ### Passthrough names
 
-A passthrough gets `p<remote port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a local passthrough. A passthrough of port 5173 on a server called `box` is `p5173-box.lab.example.com`.
+A passthrough gets `p<port>-<origin>.<domain>`. The port is the dev server's port on its own machine. The origin is the server's name, or the machine's hostname for a local passthrough. A passthrough of port 5173 on a server called `box` is `p5173-box.lab.example.com`.
 
 ### Names that stay out of the hosts file
 
@@ -54,7 +54,7 @@ In your router's settings, find the rebind protection or DNS rebind option and a
 
 ## Pi-hole or dnsmasq
 
-Use this if you run Pi-hole or dnsmasq and want the names to stay on your network.
+Use this if you run Pi-hole or dnsmasq and want the names to stay on your network. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca`. Let's Encrypt can't issue for it. Use Pi-hole or dnsmasq for the name.
 
 In the dnsmasq config, add one line:
 
@@ -97,7 +97,7 @@ network:
 
 ## Router DNS
 
-Use this if your router lets you add DNS entries.
+Use this if your router lets you add DNS entries. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca`. Let's Encrypt can't issue for it. Use the router's DNS for the name.
 
 1. Open your router's DNS or local DNS settings.
 2. Add a wildcard entry for `lab.example.com` that points at `192.168.1.20`. Some routers call it a wildcard host, a domain override or a dnsmasq option.
@@ -113,4 +113,4 @@ This works on the LAN only, unless your VPN also uses the router as its DNS. Rou
 point `*.lab.example.com` at this machine's LAN address in your DNS (public DNS, Pi-hole, Tailscale split DNS or your router). See nearhost.dev/docs/other-devices/
 ```
 
-The code is [`network.dns`](/docs/reference/errors/#network.dns). The check runs on the core's machine, so a device on another network can still fail to resolve the name when the doctor passes. Test from the device itself by opening `https://nearhost.lab.example.com` there. Next is [certificates](/docs/other-devices/certificates/).
+The code is [`network.dns`](/docs/reference/errors/#network.dns). The check runs on the core's machine, so a device on another network can still fail to resolve the name when the doctor passes. Test from the device itself by opening `https://nearhost.lab.example.com:6327` there. Next is [certificates](/docs/other-devices/certificates/).
