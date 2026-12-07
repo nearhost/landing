@@ -18,6 +18,8 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 <host> true
 
 If it exits 0, Nearhost can connect. If it asks about a host key or a passphrase, answer it in a normal `ssh <host>` session first.
 
+A server must run macOS or Linux. A Windows server connects, but shows [`agents.windows-server`](https://nearhost.dev/pr-preview/pr-173/docs/reference/errors.md#agents.windows-server), and agents there cannot reach Nearhost.
+
 ## From the interface
 
 Press `s`. A box titled "Add server" opens over the screen, in three steps.

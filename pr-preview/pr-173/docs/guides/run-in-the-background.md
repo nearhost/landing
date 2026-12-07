@@ -123,7 +123,7 @@ A service does not get your shell's environment, so `service install` writes wha
 
 `nearhost doctor` checks the core's view of this. See [What doctor says](#what-doctor-says).
 
-A service on Linux runs while you are logged in. Nearhost does not turn on lingering (`loginctl enable-linger`), so the core stops when your last session ends, and starts again at your next login. Run `loginctl enable-linger` yourself if you want it to run without a session.
+A service on Linux runs while you are logged in. Nearhost does not turn on lingering (`loginctl enable-linger`), so the core stops when your last session ends, and starts again at your next login. Run `loginctl enable-linger` yourself if you want it to run without a session. A core that serves other devices should run this way. See [Turn on networked mode](https://nearhost.dev/pr-preview/pr-173/docs/other-devices/turn-it-on.md).
 
 On macOS, run `nearhost service install` from Terminal on the Mac's desktop, not over SSH. The service then runs in your desktop session, where it can open links.
 
@@ -136,6 +136,8 @@ docdemo  stopped  https://docdemo.test  project "docdemo"'s hosts are not resolv
 ```
 
 `nearhost status` also warns `Warning: docdemo waits for the hosts file to be updated.`, and the core's log has the same refusal with `Fix: nearhost hosts update` under it. Run `nearhost hosts update` in a terminal. It asks for your password through `sudo` (on Windows, for your approval in a User Account Control prompt), brings the block up to date for every enabled project, and tells the core, which starts the projects that were waiting. `nearhost add` does the same at its end, and so does the interface, with its password box.
+
+On a [networked](https://nearhost.dev/pr-preview/pr-173/docs/other-devices/turn-it-on.md) core, the project starts anyway and serves its network name. It carries the same text as a warning, whose first step is `nearhost hosts update` in a terminal. Running it clears the warning without restarting the project.
 
 Most starts need no change: the hosts file is only changed when a project's names are new, so a service that starts at login finds the block right after the first time.
 
