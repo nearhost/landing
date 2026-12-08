@@ -47,7 +47,7 @@ For a port other than 22, give the host an entry in `~/.ssh/config` with a `Port
 
 ## If the check fails
 
-The box shows OpenSSH's error, followed by what to do: run `ssh <host>` once in a terminal to fix access. That is where OpenSSH handles unknown host keys, `ssh-add` and similar. Fix it there, then press `r` to check again.
+The box shows OpenSSH's error, followed by what to do: run `ssh <host>` once in a terminal to fix access. OpenSSH asks about unknown host keys and passphrases there. Fix it, then press `r` to check again.
 
 ## Afterwards
 
