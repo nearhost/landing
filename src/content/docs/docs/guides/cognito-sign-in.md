@@ -11,13 +11,13 @@ Needs Nearhost 0.6.0 or later, which lets a project's main name be a domain that
 
 New to Nearhost? [Install it](/docs/getting-started/install/) and [add a server](/docs/getting-started/add-a-server/) first.
 
-This guide gets Amazon Cognito sign-in working at `https://local.myapp.com` while your Laravel app runs on another machine. The worked example uses Laravel Socialite with the community `socialiteproviders/cognito` provider and Cognito's managed login pages. The Cognito and Nearhost steps are the same for any stack.
+Get Amazon Cognito sign-in working at `https://local.myapp.com` while your Laravel app runs on another machine. The worked example uses Laravel Socialite with the community `socialiteproviders/cognito` provider and Cognito's managed login pages. The Cognito and Nearhost steps are the same for any stack.
 
 ## The symptom
 
 Cognito sends the browser back to your app at a callback URL you list on the app client. Every callback URL has to use HTTPS, with one exception: `http://localhost`, which Cognito allows for testing. When the app runs on your laptop, that exception is all you need.
 
-When the app runs on a server or a VM, `localhost` in your browser is not where the app is. You can forward a port with `ssh -L` and use `http://localhost:8080`, and for one app that works. It stops being enough when:
+When the app runs on a server or a VM, `localhost` in your browser is not where the app is. You can forward a port with `ssh -L` and use `http://localhost:8080`, and that works for one app, but not when:
 
 - **You run more than one app.** Browsers do not separate cookies by port, so two apps on `localhost` can overwrite each other's session cookies.
 - **The app shares cookies across subdomains.** An app that sets cookies for `myapp.com`, or talks to an API on another subdomain, only behaves as it does on staging when it runs under that domain.
@@ -162,7 +162,7 @@ Route::post('/auth/cognito/logout', function (Request $request) {
 
 With `APP_URL` set to `https://local.myapp.com`, the callback and sign-out URLs follow it. If you have cached the config, run `php artisan config:clear`.
 
-Nearhost's proxy ends HTTPS on your laptop and passes plain HTTP to the server, with `X-Forwarded-Proto: https`. Laravel ignores that header until it trusts the proxy, so it thinks the request was `http://`. The callback is unaffected while `COGNITO_CALLBACK_URL` is a full URL, because Socialite uses it as it is. A path such as `/auth/cognito/callback` would be built from the request instead, as `http://`, and Cognito would refuse it. What goes wrong either way is everything Laravel builds from the request: `route()` and `url()` links, the redirect to `/dashboard` after sign-in, and `asset()` URLs.
+Nearhost's proxy ends HTTPS on your laptop and passes plain HTTP to the server, with `X-Forwarded-Proto: https`. Laravel ignores that header until it trusts the proxy, so it thinks the request was `http://`. The callback is unaffected while `COGNITO_CALLBACK_URL` is a full URL, because Socialite uses it as it is. A path such as `/auth/cognito/callback` would be built from the request instead, as `http://`, and Cognito would refuse it. Either way, Laravel builds everything else from the request as `http://`: `route()` and `url()` links, the redirect to `/dashboard` after sign-in, and `asset()` URLs.
 
 The fix is one line in the `withMiddleware` closure in `bootstrap/app.php`:
 
@@ -174,13 +174,13 @@ The [WorkOS guide](/docs/guides/workos-sign-in/#set-up-the-app) explains it, and
 
 If the page loads its scripts from Vite at `http://localhost:5173`, that port needs a `loopback` route so your browser can reach it. See [Dev servers and hot reload](/docs/concepts/dev-servers-and-hot-reload/). If `public/hot` says `http://[::1]:5173` instead, the forward answers there too from Nearhost 0.7.0. With an older Nearhost, see [Vite on `[::1]`](/docs/concepts/dev-servers-and-hot-reload/#vite-on-1).
 
-On another stack the idea is the same. Use any OpenID Connect client with the pool's domain and the app client's ID and secret. Set the app's public URL and its callback URL to `https://local.myapp.com`, and tell the framework to trust `X-Forwarded-Proto` from the proxy, so it builds `https://` links and the callback URL it sends to Cognito matches the one you listed.
+On another stack, use any OpenID Connect client with the pool's domain and the app client's ID and secret. Set the app's public URL and its callback URL to `https://local.myapp.com`, and tell the framework to trust `X-Forwarded-Proto` from the proxy, so it builds `https://` links and the callback URL it sends to Cognito matches the one you listed.
 
 ## Check it works
 
 Start the project with `nearhost up`, or from the interface, and open `https://local.myapp.com/auth/cognito/redirect`. You should land on Cognito's sign-in page, and after signing in come back to `https://local.myapp.com/auth/cognito/callback` and on to the dashboard.
 
-When it does not:
+If it fails:
 
 - **Cognito shows an error page instead of the sign-in page.** Usually the callback URL your app sent is not in **Allowed callback URLs** on the app client whose ID you use. Compare them character by character: `https`, the host, `/auth/cognito/callback`, no trailing slash. Check that `COGNITO_CALLBACK_URL` and `APP_URL` are what you expect.
 - **You come back with `error=invalid_scope` in the address.** The app asked for a scope the app client does not allow. Add `openid`, `email` and `profile` under **OpenID Connect scopes**, or ask for fewer.
@@ -190,7 +190,7 @@ When it does not:
 
 ## When you still need ngrok
 
-Nearhost is local-only. The name works in your browser on your laptop, and nowhere else.
+Nearhost is local-only: the name works only in your browser on your laptop.
 
 Cognito itself does not need to reach your app. The browser carries the sign-in there and back, and your server calls Cognito, not the other way round. Cognito's hooks into sign-up and sign-in are Lambda triggers, which run in AWS, not webhooks sent to your app. Use a public tunnel when:
 

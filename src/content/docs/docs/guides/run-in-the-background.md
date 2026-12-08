@@ -21,7 +21,7 @@ This starts the core with no interface and returns once it answers. It prints:
 Nearhost is running in the background (pid 4121). Stop it with nearhost stop.
 ```
 
-With no core running, `nearhost -d` waits up to 15 seconds for it. If the core stops while starting, `nearhost -d` prints `Error: Nearhost stopped while starting.` with the end of its log, and exits 1. If it is still starting when the wait is over, it says `Error: Nearhost is still starting.` with the path of its log, and exits 1, and the core goes on starting. Ctrl-C during the wait exits 130, and says whether the core goes on starting. Run again with a core already running, it starts nothing and says how that one was started:
+With no core running, `nearhost -d` waits up to 15 seconds for it. If the core stops while starting, `nearhost -d` prints `Error: Nearhost stopped while starting.` with the end of its log, and exits 1. If it is still starting when the wait is over, it says `Error: Nearhost is still starting.` with the path of its log, and exits 1, and the core goes on starting. Ctrl-C during the wait exits 130, and says whether the core goes on starting. Run it again while a core is running, and it starts nothing and says how that one was started:
 
 ```text
 Nearhost is already running in the background (pid 4121, started with nearhost -d).
@@ -69,7 +69,7 @@ What quitting does depends on who started the core:
 - **Anything else started it.** `nearhost -d`, a service, or another interface that is still open. Quitting leaves it running and says `Nearhost is still running in the background. Stop it with nearhost stop.`
 - **Ctrl-C, or the terminal closing,** never asks, as no one may be there to answer. Where `q` would ask, it stops the core.
 
-When the core runs another release than the `nearhost` you opened, which is what happens after an update, the interface asks `Nearhost in the background is <old>; this is <new>. Restart it now? [Y/n]`. A core started in a terminal, or by a service that runs another copy of `nearhost`, is not restarted for you: the interface says how to. `nearhost --config <file>` refuses when the running core serves another file. See [Updating](#updating).
+After an update, the core may run another release than the `nearhost` you opened. The interface then asks `Nearhost in the background is <old>; this is <new>. Restart it now? [Y/n]`. A core started in a terminal, or by a service that runs another copy of `nearhost`, is not restarted for you: the interface says how to. `nearhost --config <file>` refuses when the running core serves another file. See [Updating](#updating).
 
 ## Nearhost's page
 
@@ -101,7 +101,11 @@ Linux needs systemd with a user manager. Without one, `service install` says so;
 
 The service runs the copy of `nearhost` that you ran `service install` from, at that path. It refuses a copy that will not be there at your next login: one fetched by `npx`, `bunx` or `pnpm dlx` for a single run, one built by `go run`, and one inside Homebrew's versioned folder, which the next upgrade removes. The message says how to install a lasting copy. On Linux it also refuses a copy that may not use ports 80 and 443, such as one you built yourself, and gives the `setcap` command to run first. See [Errors, warnings and notes](/docs/reference/cli/#errors-warnings-and-notes). A copy under an nvm or fnm Node version runs from there, so install the service again if you change your default Node version; `service install` notes this.
 
-If the core fails, it is started again. On macOS and Linux the service manager does it, and systemd gives up after five tries in a minute. Task Scheduler never restarts a program that fails, so on Windows the service's own `nearhost` does it: it runs the core as a second `nearhost.exe`, which is why Task Manager shows two, and starts it again 5 seconds after it fails or is ended, giving up after five tries in a minute, as systemd does. Each restart is a line in [the core's log](#the-cores-log), and while one is due `nearhost doctor` warns `installed; it is starting Nearhost again after it stopped`. A core that stops within 10 seconds of the service starting it failed to start, for example because port 443 is taken, so it is not started again, and `nearhost -d` or `service install` shows why. A clean `nearhost stop` is not a failure, so the core stays stopped until you start it again or log in.
+If the core fails, it is started again. On macOS and Linux the service manager does it, and systemd gives up after five tries in a minute. Task Scheduler never restarts a program that fails, so on Windows the service's own `nearhost` does it: it runs the core as a second `nearhost.exe`, which is why Task Manager shows two, and starts it again 5 seconds after it fails or is ended, giving up after five tries in a minute, as systemd does.
+
+Each restart is a line in [the core's log](#the-cores-log), and while one is due `nearhost doctor` warns `installed; it is starting Nearhost again after it stopped`.
+
+A core that stops within 10 seconds of the service starting it failed to start, for example because port 443 is taken, so it is not started again, and `nearhost -d` or `service install` shows why. A clean `nearhost stop` is not a failure, so the core stays stopped until you start it again or log in.
 
 On Windows the task runs only while you are signed in, at the screen or over Remote Desktop. With nobody signed in, as over SSH, `nearhost -d` and `service install` start the core directly and say `Note: You are not signed in to Windows, so the service could not start Nearhost, and it was started directly.` The service starts it from your next sign-in.
 
@@ -130,7 +134,7 @@ On macOS, run `nearhost service install` from Terminal on the Mac's desktop, not
 
 ## The hosts file
 
-The core never asks for your password and never raises a User Account Control prompt: a prompt with no one at the terminal, or a dialog at login with no context, is not a thing Nearhost does. When a project's names are missing from the [hosts file](/docs/concepts/the-hosts-file/), the core leaves the project stopped and says so:
+The core never asks for your password and never raises a User Account Control prompt, since no one may be at the terminal, and a dialog at login would come with no context. When a project's names are missing from the [hosts file](/docs/concepts/the-hosts-file/), the core leaves the project stopped and says so:
 
 ```text
 docdemo  stopped  https://docdemo.test  project "docdemo"'s hosts are not resolvable: the hosts file was not updated (the hosts file needs updating, and Nearhost in the background never asks for sudo.)
@@ -140,7 +144,7 @@ docdemo  stopped  https://docdemo.test  project "docdemo"'s hosts are not resolv
 
 On a [networked](/docs/other-devices/turn-it-on/) core, the project starts anyway and serves its network name. It carries the same text as a warning, whose first step is `nearhost hosts update` in a terminal. Running it clears the warning without restarting the project. In the terminal app, such a project keeps its running dot, and its state reads `running !` in amber (a narrow sidebar shows an amber `!`).
 
-Most starts need no change: the hosts file is only changed when a project's names are new, so a service that starts at login finds the block right after the first time.
+Nearhost changes the hosts file only when a project's names are new, so after the first time, a service that starts at login finds the block already up to date.
 
 The core does not trust the local certificate authority for you either. If browsers warn about the certificate, run `nearhost trust` once in a terminal. The core's log says so when the CA is not trusted.
 
@@ -163,7 +167,7 @@ At 5 MiB the log is set aside as `core.log.1`, replacing the older one, and a ne
 
 ## Updating
 
-`nearhost update` replaces the binary as it always has, and then restarts the core on the new one, so the update is not left half done. A core that a service started comes back through the service. Any other core comes back started by `nearhost -d`, with the same config file, ports and flags as before.
+`nearhost update` replaces the binary, then restarts the core on the new one, so the update is not left half done. A core that a service started comes back through the service. Any other core comes back started by `nearhost -d`, with the same config file, ports and flags as before.
 
 - **Open passthroughs and forwards close for a moment.** When there are any, it asks first, as `Restart Nearhost now to run <version>? This closes 2 passthroughs for a moment. [Y/n]`. `--yes` restarts without asking. Without a terminal, or when you answer no, it leaves the core as it is, and says `Note: Nearhost in the background still runs <old>.`, with the commands to restart it when you are ready. With nothing to close it restarts at once, and prints `Restarted Nearhost (pid <pid>); it now runs <version>.`
 - **A core started by the interface closes the interface.** The open `nearhost` window ends, and you open it again.
@@ -186,7 +190,7 @@ The core also looks for a new release once a day, and says so in the log, the in
 | `core: ssh`       | Where the core finds `ssh`.                                                                                       |
 | `service`         | Whether a service is installed, runs this copy and is running.                                                    |
 
-On a machine with no desktop, such as a server you reach over SSH, `core: browser` warns because there is no display. That is right: there is nothing to open links in.
+On a machine with no desktop, such as a server you reach over SSH, `core: browser` warns because there is no display to open links in. You can ignore it there.
 
 Each warning has a fix beside it. Most come to running `nearhost service install` again from a shell where the thing works, then `nearhost stop` and `nearhost -d`.
 

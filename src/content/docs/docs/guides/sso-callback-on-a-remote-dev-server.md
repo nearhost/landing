@@ -9,15 +9,15 @@ sidebar:
 The fix on this page uses a name under your own domain, which needs Nearhost 0.6.0 or later. Run `nearhost update` to get it. See [CLI](/docs/reference/cli/#nearhost-update).
 :::
 
-Sign-in works when the app runs on your laptop. Move the dev server to a server or a VM, and it falls apart: the provider shows a redirect URI error, or you sign in and land on `localhost` with nothing there, or you come back to the app and it says the sign-in state is invalid.
+Sign-in works when the app runs on your laptop. Move the dev server to a server or a VM, and it fails in one of three ways: the provider shows a redirect URI error, or you sign in and land on `localhost` with nothing there, or you come back to the app and it says the sign-in state is invalid.
 
 ## Why it happens
 
-Sign-in with an SSO or OAuth provider is a round trip through your browser. The app sends the browser to the provider with a callback URL. The provider checks that URL against the list you registered, and after sign-in sends the browser back to it. The callback has to be right three times over: the app has to send it, the provider has to accept it, and your browser has to reach the app at it.
+Sign-in with an SSO or OAuth provider is a round trip through your browser. The app sends the browser to the provider with a callback URL. The provider checks that URL against the list you registered, and after sign-in sends the browser back to it. The callback has to work in three places: the app has to send it, the provider has to accept it, and your browser has to reach the app at it.
 
 A remote dev server breaks one of those, depending on the address you use.
 
-- **`http://localhost`.** Most providers accept it for development, and the app sends it happily. But your browser resolves `localhost` on your laptop, so after sign-in it lands where nothing is listening. Forwarding the port with `ssh -L` fixes that for one app.
+- **`http://localhost`.** Most providers accept it for development, and the app sends it. But your browser resolves `localhost` on your laptop, so after sign-in it lands where nothing is listening. Forwarding the port with `ssh -L` fixes that for one app.
 - **The server's own address,** such as `http://192.168.1.20:8080`. The browser reaches it, but providers that allow plain HTTP usually allow it only for `localhost`. Cognito, for example, requires HTTPS for every other callback.
 - **A tunnel,** such as ngrok. It gives you HTTPS, but each new tunnel name is one more callback to register, and the app still builds its callback from its own config. If that says `http://localhost`, or the app does not trust the tunnel and builds `http://`, the URL it sends does not match the one you registered. See [ngrok loads the page, but assets point at localhost](/docs/guides/ngrok-assets-on-localhost/).
 
@@ -54,7 +54,7 @@ For other providers, such as Auth0, Okta or Google, the same four steps apply. F
 
 ## When ngrok is still the right tool
 
-Nearhost is local-only. The name works in your browser on your laptop, and nowhere else. The sign-in round trip goes through your browser, so it does not need a tunnel. Keep one for:
+Nearhost is local-only: the name works only in your browser on your laptop. The sign-in round trip goes through your browser, so it does not need a tunnel. Keep one for:
 
 - **Webhooks.** A provider that sends events to your app does so from its own servers, which cannot reach your laptop.
 - **Sharing a link.** A colleague or a client cannot open `local.myapp.com` from their machine.

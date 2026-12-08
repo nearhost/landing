@@ -32,7 +32,7 @@ It attaches to a booted Simulator. To use another port, pass `-p <port>`.
 
 ## 2. Open it through Nearhost
 
-Pick one. A project keeps a name you can come back to. A passthrough opens the port for one agent session.
+Pick one: a project keeps a name you can come back to, and a passthrough opens the port for one agent session.
 
 ### As a project
 

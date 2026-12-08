@@ -9,7 +9,7 @@ sidebar:
 Names under your own domain, such as `local.myapp.com`, need Nearhost 0.6.0 or later. `.test` names work on every version. Run `nearhost update` to get the latest. See [CLI](/docs/reference/cli/#nearhost-update).
 :::
 
-Some things in local development only work over HTTPS. On your laptop you rarely notice, because browsers treat `http://localhost` as secure. Once you browse to the dev server by its address or by a name instead of `localhost`, which is usual when it runs on another machine, plain HTTP stops being enough.
+Some things in local development only work over HTTPS. On your laptop you rarely notice, because browsers treat `http://localhost` as secure. Once you browse to the dev server by its address or by a name instead of `localhost`, which is usual when it runs on another machine, you need HTTPS.
 
 ## What needs HTTPS
 
@@ -31,7 +31,7 @@ You need a name the browser resolves to the dev server, and a certificate for it
 
 **A `.test` name, such as `myapp.test`.** `.test` is reserved for testing and never exists on the public internet, so it cannot clash with a real site. It is Nearhost's default, and works with no setup. Some third-party services, such as sign-in providers, may not accept a `.test` callback, or do not say whether they do.
 
-**A name under your own domain, such as `local.myapp.com`.** It is shaped like production, so cookie scoping, cross-subdomain requests and provider settings behave as they do on staging. It needs no DNS record. Two things to know:
+**A name under your own domain, such as `local.myapp.com`.** It is shaped like production, so cookie scoping, cross-subdomain requests and provider settings behave as they do on staging. It needs no DNS record, but note:
 
 - Cookies your production site sets for the whole domain, with `Domain=myapp.com`, are sent to `local.myapp.com` too, if your browser has them.
 - Nearhost writes the name to `/etc/hosts` only while the project is enabled. Disable the project, and the name reaches the real site again, if there is one. See [Main name](/docs/reference/config/#main-name).

@@ -17,7 +17,7 @@ Claude Code runs on a server, a VM or a second machine you reach over SSH. It st
 
 The dev server listens on the server's loopback address, `127.0.0.1`, which only programs on the server can reach. When you type `localhost` in your browser, that means your own machine. Nothing connects the two, so the browser asks your laptop for a port where nothing listens, or where an unrelated app does.
 
-Listening on `0.0.0.0` instead would expose the dev server to the network. That is why most frameworks default to localhost, and why changing it is rarely the right fix.
+Listening on `0.0.0.0` instead would expose the dev server to the network. Most frameworks default to localhost for that reason, so changing it is rarely the right fix.
 
 ## Fixing it with plain SSH
 
