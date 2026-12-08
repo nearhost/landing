@@ -15,7 +15,7 @@ New to Nearhost? [Install it](/docs/getting-started/install/) and [add a server]
 
 ## 1. Give Claude Code the skill
 
-Install the `nearhost` skill where Claude Code runs. On a server, install it there.
+Install the `nearhost` skill where Claude Code runs, which may be the server.
 
 ```sh
 npx skills add nearhost/nearhost -g
