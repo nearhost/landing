@@ -21,7 +21,7 @@ On a wide screen a sidebar lists the sections: Overview, Waiting for you, Docume
 
 On a phone the sections are a bar at the bottom: Overview, Waiting, Documents and Machine.
 
-The header names the machine and how the connection is: Live, Connecting…, `Can't reach <machine>` or Not paired. While it isn't live, buttons that change things are off, and a note says why and how old what you see is.
+The header names the machine and the connection's state: Live, Connecting…, `Can't reach <machine>` or Not paired. While it isn't live, buttons that change things are off, and a note says why and how old what you see is.
 
 ## The overview
 
@@ -48,7 +48,7 @@ Preview shows the project's page in a frame inside the app. A bar above it has:
 
 The address shows below, with the hint "Logins and file uploads work better in your browser."
 
-A project that is starting shows its routes and its log until it runs, then the frame takes over by itself. A stopped project shows a Start button. On a networked core, a route the core hasn't put on the network yet says "Not on the network yet", or "Start it to open it here" for a stopped project.
+A project that is starting shows its routes and its log until it runs, then the frame shows the page. A stopped project shows a Start button. On a networked core, a route the core hasn't put on the network yet says "Not on the network yet", or "Start it to open it here" for a stopped project.
 
 Many apps tell browsers not to show them inside another page. On a networked core, Nearhost removes those headers when the app's own frame loads a project, so most projects show. Elsewhere, and for pages that still refuse, the frame says "didn't load in the frame", with "Some sites can't be shown inside another page, often on their login pages." It has Open in browser, and `Always open <name> in the browser`, which makes Preview open that project in the browser on this device from then on. Undo turns it back.
 
@@ -76,7 +76,7 @@ Add project opens a form with:
 
 Nearhost looks at the folder and fills in the routes, as [Add a project](/docs/getting-started/add-a-project/) describes. Edit routes changes them. The button reads `Add <name>`.
 
-The app never asks for a `sudo` password. On a networked core, names under your domain stay out of the hosts file, as [names](/docs/other-devices/names/#names-that-stay-out-of-the-hosts-file) explains, so they need no `sudo`. A project's `.test` alias still goes in the core machine's hosts file, and a core in the background never asks for `sudo`. If the file needs updating, the project still starts and serves its network name, with a warning, [`hosts.needs-update`](/docs/reference/errors/#hosts.needs-update). Run `nearhost hosts update` in a terminal on that machine. That clears the warning without restarting the project, and the `.test` alias then works on that machine.
+The app never asks for a `sudo` password. On a networked core, names under your domain stay out of the hosts file, as [names](/docs/other-devices/names/#names-that-stay-out-of-the-hosts-file) explains, so they need no `sudo`. A project's `.test` alias still goes in the core machine's hosts file. If the file needs updating, the project still starts and serves its network name, with a warning, [`hosts.needs-update`](/docs/reference/errors/#hosts.needs-update). Run `nearhost hosts update` in a terminal on that machine. That clears the warning without restarting the project, and the `.test` alias then works on that machine.
 
 ## Add a server
 

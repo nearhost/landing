@@ -7,8 +7,6 @@ sidebar:
 
 Devices need to trust the HTTPS certificate for `nearhost.<domain>` and your projects. Nearhost has two ways to give them one. Set it with `certificates:` in the `network:` section, as [turning it on](/docs/other-devices/turn-it-on/) shows.
 
-Networked mode is for private networks only. Neither choice makes a core public.
-
 | Choice | What you need                                               | What each device does                      |
 | ------ | ----------------------------------------------------------- | ------------------------------------------ |
 | `acme` | A domain whose DNS is at Cloudflare, and a Cloudflare token | Nothing. Let's Encrypt is already trusted. |
@@ -74,13 +72,13 @@ local CA (install the profile on each device from http://192.168.1.20/profile.mo
 4. Install the profile. Enter your passcode if asked.
 5. Turn on trust for it. Go to Settings → General → About → Certificate Trust Settings and switch on "Nearhost Local CA".
 
-Installing the profile alone isn't enough. Without the trust switch in step 5, the device still rejects the certificate.
+Without the trust switch in step 5, the device still rejects the certificate.
 
 The profile address uses plain HTTP, not HTTPS. The device doesn't trust Nearhost's certificate yet, so an HTTPS address would only give it a warning. Plain HTTP is safe here because the fingerprint is the check: if anything changed the profile on the way, the fingerprint wouldn't match. The profile holds only the public certificate, no secrets.
 
 The address is the machine's own network address, such as `192.168.1.20`. A port follows it only when the core's HTTP port isn't 80. When the machine has more than one address, `nearhost pair` lists the others under "Or, on another network:". Use the one the device can reach.
 
-Do this before you pair the device, so the page opens without a warning.
+Install the profile before you open the pairing link, so the page opens without a warning.
 
 ### On other devices
 
@@ -88,4 +86,4 @@ The profile is made for iPhone and iPad. On another device, trust the Nearhost l
 
 ### On the core's machine
 
-On the machine that runs the core, nothing changes. The local CA is already trusted in that machine's stores, and it covers every alias, including names under the base domain.
+The core's machine already trusts the local CA, and it covers every alias, including names under the base domain.

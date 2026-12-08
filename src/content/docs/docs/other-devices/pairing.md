@@ -55,7 +55,7 @@ A wrong, used or expired code gives [`pair.code-invalid`](/docs/reference/errors
 
 ### On an iPhone or iPad
 
-The order matters here. In Safari, and in an app added to the Home Screen, cookies are kept apart, so a device paired in one isn't paired in the other.
+Safari and an app added to the Home Screen keep separate cookies, so a device paired in one isn't paired in the other.
 
 1. Pair in Safari first, with the QR code, the address or the code.
 2. Then add Nearhost to your Home Screen from Safari. The pair page says it too: "Pair here, then add Nearhost to your Home Screen. It stays paired."
@@ -64,7 +64,7 @@ If you add Nearhost to the Home Screen before you pair, the installed app starts
 
 ### On Android and computers
 
-Pair in the browser, and install the [web app](/docs/other-devices/the-web-app/) from there if you want it. No other steps.
+Pair in the browser, and install the [web app](/docs/other-devices/the-web-app/) from there if you want it.
 
 ## The device name
 
