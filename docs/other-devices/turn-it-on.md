@@ -122,7 +122,7 @@ Added the firewall rule. Once networked mode is on, other devices on private
 networks can reach Nearhost.
 ```
 
-Run again with the rule in place, it says `The firewall rule is already in place.` If you decline the Windows prompt, it says to run it again and choose Yes.
+Run it again with the rule in place, and it says `The firewall rule is already in place.` If you decline the Windows prompt, it says to run it again and choose Yes.
 
 Until the rule exists, the core waits and shows "waiting for the firewall rule" in `nearhost status`. It looks again every 30 seconds, so it starts to serve the network soon after you add the rule. On macOS and Linux, `nearhost network firewall` says there is nothing to do. On Linux, a host firewall such as firewalld or ufw may still block port 443 and the web port, so allow them for your LAN or VPN.
 
@@ -159,7 +159,7 @@ nearhost service install
 
 It uses launchd on macOS, a systemd user service on Linux and a logon task on Windows. [Run Nearhost in the background](https://nearhost.dev/docs/guides/run-in-the-background.md#start-it-at-login) covers what it writes and how it restarts.
 
-On a headless Linux machine, with nobody logged in, a systemd user service starts at boot only if lingering is on. Run `loginctl enable-linger` once to turn it on. That is how systemd works, and Nearhost doesn't turn it on for you.
+On a headless Linux machine, with nobody logged in, a systemd user service starts at boot only if lingering is on. Run `loginctl enable-linger` once to turn it on. Nearhost doesn't turn lingering on for you.
 
 ## Messages you may meet
 

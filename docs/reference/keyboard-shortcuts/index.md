@@ -6,7 +6,7 @@ Every key in the Nearhost interface, by screen.
 
 The footer always shows the keys that work where you are. When the window is narrow it leaves some out and shows `? more`, and `?` lists them all.
 
-Mouse and keyboard both work. Anything you can do with a key you can also do with a click.
+Anything you can do with a key you can also do with a click.
 
 ## Mouse
 
@@ -28,7 +28,9 @@ While a box or form is open, only its own keys, rows and fields answer the mouse
 
 Clicks on keys, rows and fields everywhere need Nearhost 0.18.0 or later. Earlier versions answer a click only on sidebar rows, the main screen's footer keys and the quit box's buttons.
 
-Copies made with a key or the mouse, adds, saves and removals are confirmed in a toast for two seconds and written to the log too, and so are warnings and notes. An action of yours that fails opens an alert box instead, with what went wrong, why and how to fix it, and writes it to the log as well. A problem that arrives on its own, such as a project failing in the background, never opens the alert: it shows in a toast and stays under problems on Home. Copies go to the clipboard through the terminal, over OSC 52, and through `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, or the Windows clipboard on Windows, so they work in terminals without OSC 52 too. In most terminals, holding Shift hands the mouse back to the terminal for its own selection and links. In Ghostty, Shift+Cmd+click opens a link the terminal's way. Needs Nearhost 0.8.0 or later.
+Copies made with a key or the mouse, adds, saves and removals are confirmed in a toast for two seconds and written to the log too, and so are warnings and notes. An action of yours that fails opens an alert box instead, with what went wrong, why and how to fix it, and writes it to the log as well. A problem that arrives on its own, such as a project failing in the background, never opens the alert: it shows in a toast and stays under problems on Home. Toasts need Nearhost 0.8.0 or later.
+
+Copies go to the clipboard through the terminal, over OSC 52, and through `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, or the Windows clipboard on Windows, so they work in terminals without OSC 52 too. In most terminals, holding Shift hands the mouse back to the terminal for its own selection and links. In Ghostty, Shift+Cmd+click opens a link the terminal's way. Mouse copying, and copying without OSC 52, need Nearhost 0.8.0 or later.
 
 ## Anywhere
 

@@ -4,7 +4,7 @@
 
 Every file, privilege, port and network request Nearhost uses on your laptop and your servers, and how to undo each one.
 
-Nearhost asks for your password, trusts a certificate authority and edits `/etc/hosts`, so you should know exactly what it does. This page lists all of it, on your laptop and on your servers, and how to undo each part. The other concept pages explain the reasons; this one is the inventory.
+Nearhost asks for your password, trusts a certificate authority and edits `/etc/hosts`. This page lists everything it changes on your laptop and your servers, and how to undo each part.
 
 ## Files on your laptop
 
@@ -34,7 +34,7 @@ On Linux, binding ports 80 and 443 needs `cap_net_bind_service`. Nearhost itself
 
 ## The certificate authority
 
-Nearhost creates its certificate authority on your machine the first time it starts: an ECDSA P-256 root, valid for ten years, with an intermediate that lasts 30 days. Certificates for your names last 7 days and renew automatically, within a minute of the laptop waking when one fell due during sleep. Nearhost issues them only for names you serve, and at start removes expired ones for names under a wildcard pattern.
+Nearhost creates its certificate authority on your machine the first time it starts: an ECDSA P-256 root, valid for ten years, with an intermediate that lasts 30 days. Certificates for your names last 7 days and renew without a restart, within a minute of the laptop waking when one fell due during sleep. Nearhost issues them only for names you serve, and at start removes expired ones for names under a wildcard pattern.
 
 Nothing limits the root to `.test`, the same as mkcert's root. Anyone with its private key could make certificates your browser trusts for any domain. The key never leaves the `caddy` folder above, and that folder is readable only by you, but keep it out of dotfiles repositories and shared backups. See [TLS and the proxy](https://nearhost.dev/docs/concepts/tls-and-the-proxy.md).
 
@@ -65,7 +65,7 @@ Nearhost makes these requests and no others. It has no telemetry, no analytics a
 
 ## Requests through the proxy
 
-To show request bodies and send requests again, Nearhost keeps recent requests and responses in memory while it runs: the last thousand or so, bodies up to 64 KiB, 32 MiB in all. They are never written to disk and are gone when Nearhost quits. The log hides `Cookie` and `Authorization` headers. `--no-capture` turns capture off. See [The request log](https://nearhost.dev/docs/concepts/the-request-log.md).
+To show request bodies and send requests again, Nearhost keeps recent requests and responses in memory while it runs: the last 1000, bodies up to 64 KiB, 32 MiB in all. They are never written to disk and are gone when Nearhost quits. The log hides `Cookie` and `Authorization` headers. `--no-capture` turns capture off. See [The request log](https://nearhost.dev/docs/concepts/the-request-log.md).
 
 ## On your servers
 
@@ -75,7 +75,7 @@ Nearhost installs nothing on a server and opens no ports there. It runs your `ss
 - forwards each route's port to your laptop
 - reads files over SFTP: `.env`, `.env.local`, `.nearhostrc`, Compose files and any files an enabled preset names
 - creates `~/.nearhost`, readable only by you, with a socket for coding agents on the server
-- from Nearhost 0.12.0, on a server with a private runtime folder (`/run/user/<uid>`, as systemd makes), creates `nearhost` in it, readable only by you, keeps the socket there, and links to it from `~/.nearhost`. SELinux on Fedora and its relatives stops sshd making a socket in a home folder
+- from Nearhost 0.12.0, on a server with a private runtime folder (`/run/user/<uid>`, as systemd makes), creates `nearhost` in it, readable only by you, keeps the socket there, and links to it from `~/.nearhost`, because SELinux on Fedora and its relatives stops sshd making a socket in a home folder
 - when the laptop runs Windows, writes the token for that socket beside it, as `~/.nearhost/<id>.token`, readable only by you
 
 When Nearhost quits, the forwards and the connection close. `~/.nearhost` stays, and may hold a stale socket or link that the next connection replaces. The system clears the runtime folder when your last session on the server ends. A `.nearhostrc` written by `nearhost export` stays in the project. See [SSH transport](https://nearhost.dev/docs/concepts/ssh-transport.md).

@@ -4,7 +4,7 @@
 
 How assets and live reload reach your browser, and when a project needs a loopback forward.
 
-A page served from `https://<alias>` usually needs a second thing to work: the dev server that builds its scripts and pushes live updates. There are two ways that server shows up, and Nearhost handles both.
+A page served from `https://<alias>` often loads its scripts and live updates from a dev server. That server is either the web app itself or a separate process beside a backend, and Nearhost handles both.
 
 ## The dev server is the web app
 
@@ -42,8 +42,8 @@ To see which forwards plain `ssh -L` would need for the same project, see [Vite 
 ## What happens when a project starts
 
 1. For a project on a server, Nearhost waits for its SSH connection. If the server cannot connect, the project does not start.
-2. The hosts block is checked. It holds `127.0.0.1 <alias>` and `::1 <alias>` for every `.test` project, and for an enabled project with another [main name](https://nearhost.dev/docs/reference/config.md#main-name) unless DNS already sends that name only to loopback. An enabled project's exact web hosts are listed the same way. Nearhost asks for your password only if it needs to change.
-3. For a project on a server, one `-L` forward is added per `web` route, each on an ephemeral local port, and one per `loopback` route, on the same port locally. A local project needs no forwards.
+2. Nearhost checks the hosts block. It holds `127.0.0.1 <alias>` and `::1 <alias>` for every `.test` project, and for an enabled project with another [main name](https://nearhost.dev/docs/reference/config.md#main-name) unless DNS already sends that name only to loopback. An enabled project's exact web hosts are listed the same way. Nearhost asks for your password only if it needs to change.
+3. For a project on a server, Nearhost adds one `-L` forward per `web` route, each on an ephemeral local port, and one per `loopback` route, on the same port locally. A local project needs no forwards.
 4. The proxy rebuilds its Caddy config with the new site and applies it in-process.
 5. The project's state becomes `running`.
 
@@ -55,7 +55,7 @@ Under Sail, `laravel-vite-plugin` writes `public/hot` as `http://localhost:<VITE
 
 ## Running several projects at once
 
-A loopback route uses the same port number on both machines, so two running projects cannot share one. Give each project's dev server its own port. Nearhost warns you before the clash happens, and suggests a free port when the port comes from a variable. Adding a clashing project is refused unless you add it with `--disabled`. See [Advisories](https://nearhost.dev/docs/reference/advisories.md).
+A loopback route uses the same port number on both machines, so two running projects cannot share one. Give each project's dev server its own port. Nearhost warns you before the clash happens, and suggests a free port when the port comes from a variable. Nearhost refuses to add a clashing project unless you add it with `--disabled`. See [Advisories](https://nearhost.dev/docs/reference/advisories.md).
 
 If another program already holds the port on your laptop, the project goes into `error` and names the program. Its other routes still start.
 

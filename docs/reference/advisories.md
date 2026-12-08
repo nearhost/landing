@@ -4,7 +4,7 @@
 
 The advice Nearhost gives about a project, when each appears and how to fix it.
 
-Advisories are shown, never applied. Nearhost does not edit your project's files. In the interface they appear in amber boxes under a project's routes, and `y` copies their snippets. `nearhost add` prints each one as `Advisory (<id>): <message>`.
+Nearhost shows advisories and leaves the fix to you: it does not edit your project's files. In the interface they appear in amber boxes under a project's routes, and `y` copies their snippets. `nearhost add` prints each one as `Advisory (<id>): <message>`.
 
 One advisory is built in. The others come from the official presets and appear only when that preset is enabled and applies to the project. Any preset can add its own, and a later preset can replace or remove an earlier one's by its id. See [Presets and registries](https://nearhost.dev/docs/concepts/presets-and-registries.md).
 
@@ -26,7 +26,7 @@ VITE_PORT=5174
 
 ## Vite on the default port
 
-`vite-default-port`, from `nearhost/vite`. Appears when the Vite config sets no `server.port`, unless it reads `VITE_PORT` and `.env` sets it. Any `server.port` counts, a number, an expression such as `Number(process.env.APP_VITE_PORT) || 5291` or the shorthand `server: { port }`, but not one that is commented out. A port whose value reads `VITE_PORT` counts only while `.env` sets `VITE_PORT`. Vite will use 5173, which other Vite projects also use, so set a port in the Vite config. The snippet suggests a free one:
+`vite-default-port`, from `nearhost/vite`. Without a port, Vite falls back to 5173, which other Vite projects also use, so set a port in the Vite config. The advisory appears when the Vite config sets no `server.port`, unless it reads `VITE_PORT` and `.env` sets it. Any `server.port` counts: a number, an expression such as `Number(process.env.APP_VITE_PORT) || 5291` or the shorthand `server: { port }`. A commented-out one does not. A port whose value reads `VITE_PORT` counts only while `.env` sets `VITE_PORT`. The snippet suggests a free port:
 
 ```ts
 // vite.config.ts

@@ -4,7 +4,7 @@
 
 Let Claude Code, Codex or another coding agent add projects, open browser previews and show documents through Nearhost, on this machine or on a server, with your approval.
 
-A coding agent can ask Nearhost to add the project it is working in, can read whether a project is served and where, and can find and fix what stops it being served. It works the same when the agent runs on your laptop or on a server Nearhost is connected to, for example in an SSH session. The agent proposes and you decide: every add opens the add form in Nearhost, filled in, for you to save or dismiss.
+A coding agent can ask Nearhost to add the project it is working in, can read whether a project is served and where, and can find and fix what stops it being served. It works the same when the agent runs on your laptop or on a server Nearhost is connected to, for example in an SSH session. Every add opens the add form in Nearhost, filled in, for you to save or dismiss.
 
 - [Add a project](https://nearhost.dev/docs/coding-agents/add-a-project.md): the agent proposes the project, and Nearhost opens the add form, filled in, for you to save.
 - [Fix a project](https://nearhost.dev/docs/coding-agents/fix-a-project.md): the agent runs Nearhost's checks on the project and fixes what it can, with your agreement.
@@ -13,11 +13,11 @@ A coding agent can ask Nearhost to add the project it is working in, can read wh
 
 For step-by-step walk-throughs, see [Open a coding agent's localhost preview in your browser](https://nearhost.dev/docs/guides/agent-browser-previews.md) and [Review Claude Code's plans in your browser](https://nearhost.dev/docs/guides/review-claude-code-plans.md).
 
-An add waits for your yes in Nearhost. A browser preview or a document asks first too, unless you chose Always allow for it. You answer in the interface or, with none open, on Nearhost's page. See [Prompts and Always allow](https://nearhost.dev/docs/coding-agents/prompts-and-always-allow.md).
+A browser preview or a document asks first too, unless you chose Always allow for it. You answer in the interface or, with none open, on Nearhost's page. See [Prompts and Always allow](https://nearhost.dev/docs/coding-agents/prompts-and-always-allow.md).
 
 ## Install the skill
 
-The `nearhost` skill installs with the [skills](https://skills.sh) CLI, which puts it where your agents look for skills: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and many more.
+The `nearhost` skill installs with the [skills](https://skills.sh) CLI, which puts it where your agents look for skills: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and the other agents the skills CLI supports.
 
 ```sh
 npx skills add nearhost/nearhost -g
@@ -31,4 +31,4 @@ In Claude Code you can install it as a plugin instead:
 /plugin install nearhost --marketplace nearhost/nearhost
 ```
 
-The skill needs `sh` and `curl`, and nothing else. On a Windows laptop it uses PowerShell and the `curl.exe` that Windows ships instead. A server that reaches a Windows laptop needs curl 7.55 or later. See [Windows laptops](https://nearhost.dev/docs/coding-agents/how-it-works.md#windows-laptops). Nothing is installed with it. The plugin also brings a `SessionEnd` hook, which closes browser previews when the session ends.
+The skill needs only `sh` and `curl`. On a Windows laptop it uses PowerShell and the `curl.exe` that Windows ships instead. A server that reaches a Windows laptop needs curl 7.55 or later. See [Windows laptops](https://nearhost.dev/docs/coding-agents/how-it-works.md#windows-laptops). Nothing is installed with it. The plugin also brings a `SessionEnd` hook, which closes browser previews when the session ends.

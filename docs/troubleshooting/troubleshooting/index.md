@@ -4,15 +4,15 @@
 
 Symptoms Nearhost reports and the fix for each.
 
-Every failure attaches to the thing that failed, with why it happened and how to fix it. Each has a code, which `--verbose` shows and the core's log always does: look it up in [Errors](https://nearhost.dev/docs/reference/errors.md). A failure in one project or server never affects another. Home lists what needs you under problems. `nearhost doctor` checks most of the causes below at once.
+Nearhost shows each failure on the project or server it belongs to, with the cause and the fix. Each has a code, which `--verbose` shows and the core's log always does: look it up in [Errors](https://nearhost.dev/docs/reference/errors.md). A failure in one project or server never affects another. Home lists what needs you under problems. `nearhost doctor` checks most of the causes below at once.
 
 ## Port 443 or 80 already in use
 
 The proxy does not start. Home shows `proxy down`, names the port and, where it can, the program holding it.
 
-Quit that program, or run Nearhost with `--https-port` and `--http-port`. If the holder is `nearhost`, another Nearhost is running: stop it rather than moving ports. Another local proxy is the usual cause: nginx, Caddy, Herd or Valet. On Linux, also check that the binary may bind low ports. See [Install](https://nearhost.dev/docs/getting-started/install.md).
+Another local proxy is the usual cause: nginx, Caddy, Herd or Valet. Quit that program, or run Nearhost with `--https-port` and `--http-port`. If the holder is `nearhost`, another Nearhost is running: stop it rather than moving ports. On Linux, also check that the binary may bind low ports. See [Install](https://nearhost.dev/docs/getting-started/install.md).
 
-If Home says the port needs permission to bind, nothing holds it, but this user may not use it. On Linux, the fix under it is the `setcap` command for the binary, as in [Allow binding ports 80 and 443](https://nearhost.dev/docs/getting-started/install.md#allow-binding-ports-80-and-443); run it, then start Nearhost again. For an npm install, use the command `nearhost doctor` prints, which names the real binary. From Nearhost 0.8.0. `nearhost up` stops with the same command in its error, as in [nearhost up](https://nearhost.dev/docs/reference/cli.md#nearhost-up), and so does the core's log when Nearhost runs in the background.
+From Nearhost 0.8.0, if Home says the port needs permission to bind, nothing holds it, but this user may not use it. On Linux, the fix under it is the `setcap` command for the binary, as in [Allow binding ports 80 and 443](https://nearhost.dev/docs/getting-started/install.md#allow-binding-ports-80-and-443); run it, then start Nearhost again. For an npm install, use the command `nearhost doctor` prints, which names the real binary. `nearhost up` stops with the same command in its error, as in [nearhost up](https://nearhost.dev/docs/reference/cli.md#nearhost-up), and so does the core's log when Nearhost runs in the background.
 
 `nearhost doctor` run while Nearhost serves shows the ports Nearhost holds as `in use by the running Nearhost`, which passes. If no tool can name what holds a port while Nearhost runs, the check warns and suggests a command to find it.
 
@@ -66,11 +66,11 @@ If it prints `Error: Nearhost is still starting.`, it has not answered in 15 sec
 
 ## A service's Nearhost cannot open links, reach ssh or Docker
 
-A service does not run with your shell's environment. `nearhost doctor` shows it as a warning on `core: browser`, `core: ssh agent` or `core: docker`, with the fix beside it, and on `service` when the service's log folder is missing. Most come to running `nearhost service install` again from a shell where the thing works. See [What doctor says](https://nearhost.dev/docs/guides/run-in-the-background.md#what-doctor-says).
+A service does not run with your shell's environment. `nearhost doctor` shows it as a warning on `core: browser`, `core: ssh agent` or `core: docker`, with the fix beside it, and on `service` when the service's log folder is missing. To fix most of them, run `nearhost service install` again from a shell where the browser, ssh agent or Docker works. See [What doctor says](https://nearhost.dev/docs/guides/run-in-the-background.md#what-doctor-says).
 
 ## A project waits for the hosts file
 
-Nearhost in the background never asks for your password, so a project whose names are missing from `/etc/hosts` stays stopped under `nearhost -d` or a service. `nearhost status` warns `Warning: <project> waits for the hosts file to be updated.` and the log says the hosts file needs updating, both with `nearhost hosts update` to run in a terminal, and `nearhost add` ends with `Warning: The running Nearhost serves the project once the hosts file is up to date.` and the same command.
+Nearhost in the background never asks for your password, so a project whose names are missing from `/etc/hosts` stays stopped under `nearhost -d` or a service. `nearhost status` warns `Warning: <project> waits for the hosts file to be updated.` The log says the hosts file needs updating. `nearhost add` ends with `Warning: The running Nearhost serves the project once the hosts file is up to date.` Each gives `nearhost hosts update` to run in a terminal.
 
 Run `nearhost hosts update` in a terminal. It updates the block, then tells Nearhost, which starts the project. Opening `nearhost` does the same, asking for the password in its box. See [The hosts file](https://nearhost.dev/docs/guides/run-in-the-background.md#the-hosts-file).
 
@@ -104,7 +104,7 @@ Run `nearhost up` once at a terminal so it can update the block, or add the name
 
 ## Port 6327 already in use
 
-Nearhost starts, serves every project and leaves out Nearhost's page, and the log has the warning `port 6327 is in use; serving without Nearhost's page (pass --web-port to choose another)`. The reason after the port number varies: it may name the program holding the port, or read `needs permission to bind` or `is not available`. `nearhost doctor` warns about it. Another program holding the port is the usual cause. If it is another Nearhost, see [Another Nearhost is already running](#another-nearhost-is-already-running) and stop it. Otherwise pass `--web-port` with a free port, or `--web-port 0` to turn the page off. From Nearhost 0.8.0.
+From Nearhost 0.8.0, Nearhost still starts when port 6327 is taken: it serves every project and leaves out Nearhost's page, and the log has the warning `port 6327 is in use; serving without Nearhost's page (pass --web-port to choose another)`. The reason after the port number varies: it may name the program holding the port, or read `needs permission to bind` or `is not available`. `nearhost doctor` warns about it. Another program holding the port is the usual cause. If it is another Nearhost, see [Another Nearhost is already running](#another-nearhost-is-already-running) and stop it. Otherwise pass `--web-port` with a free port, or `--web-port 0` to turn the page off.
 
 Without the page, an agent that asks to show a document is told `Nearhost's page isn't served: port 6327 wasn't available when Nearhost started`.
 
@@ -114,7 +114,7 @@ A browser or a command-line tool cannot find `https://nearhost.localhost:6327`. 
 
 Open `https://localhost:6327` instead. It shows the page without the document list. A document link works there too, with `localhost` in place of `nearhost.localhost`.
 
-Nearhost adds the line for `nearhost.localhost` each time it writes [its block](https://nearhost.dev/docs/concepts/the-hosts-file.md), and does not ask for your password for that line alone, so the line arrives when a project's start next changes the block. With `--no-hosts`, or with no projects, Nearhost writes no block. Then add these lines to the hosts file yourself, outside Nearhost's block:
+Nearhost adds the line for `nearhost.localhost` each time it writes [its block](https://nearhost.dev/docs/concepts/the-hosts-file.md), and does not ask for your password for that line alone, so the line is added the next time a project start changes the block. With `--no-hosts`, or with no projects, Nearhost writes no block. Then add these lines to the hosts file yourself, outside Nearhost's block:
 
 ```text
 127.0.0.1 nearhost.localhost
@@ -223,7 +223,7 @@ On Windows, a key with a passphrase needs the ssh-agent service running, and Win
 
 ## Doctor warns about the ssh vendor
 
-On Windows only, `nearhost doctor` shows `ssh vendor` as `warn`, with the path of the `ssh` it found. That `ssh` is not Microsoft's OpenSSH in `%SystemRoot%\System32\OpenSSH` or `%ProgramFiles%\OpenSSH`. It is often Git for Windows' ssh, which reads another config and agent, so forwards can fail in confusing ways. Put `%SystemRoot%\System32\OpenSSH` first on your `PATH`, then open a new terminal. The warning does not change doctor's exit status.
+On Windows only, `nearhost doctor` shows `ssh vendor` as `warn`, with the path of the `ssh` it found. That `ssh` is not Microsoft's OpenSSH in `%SystemRoot%\System32\OpenSSH` or `%ProgramFiles%\OpenSSH`. It is often Git for Windows' ssh, which reads another config and agent, so forwards can fail with keys or hosts that work in Windows' own ssh. Put `%SystemRoot%\System32\OpenSSH` first on your `PATH`, then open a new terminal. The warning does not change doctor's exit status.
 
 ## A server's ssh configuration sets a forward
 

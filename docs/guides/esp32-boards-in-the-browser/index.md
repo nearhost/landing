@@ -28,7 +28,7 @@ It prints a URL, `http://localhost:7480` unless you pass `--port`. The page show
 
 ## 2. Open it through Nearhost
 
-Pick one. A project keeps a name you can come back to. A passthrough opens the port for one agent session.
+Pick one: a project keeps a name you can come back to, and a passthrough opens the port for one agent session.
 
 ### As a project
 
@@ -46,7 +46,7 @@ Ask the agent to run `preflash web` and show it to you. With the [skill installe
 
 `^C` typed in the page ends only the terminal app, and the page offers to start it again. `^C` to `preflash web` itself stops the terminal app and the firmware.
 
-The speaker button in the device pane's header is off in every tab. One tap turns sound on in that tab. Sound needs a secure page, so under a name of your own, such as a project address, it plays only over https. On plain http the speaker button stays off and says so.
+The speaker button in the device pane's header starts off in each tab; tap it to turn sound on there. Sound needs a secure page, so under a name of your own, such as a project address, it plays only over https. On plain http the speaker button stays off and says so.
 
 Preflash is for quick development and debugging. Test on real hardware before you ship.
 

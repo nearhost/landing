@@ -29,7 +29,7 @@ The official registry is [nearhost/presets](https://github.com/nearhost/presets)
 
 ## Hosts from presets
 
-A preset can name hosts as well as ports. `nearhost/sail` reads them from `APP_URL` and `REVERB_HOST`, and from `FILES_URL`, `MINIO_URL` or both, and serves each on its port. The hosts are fixed when you add or edit the project. A project's `.nearhostrc` wins over them, a real domain among them is asked about first, and `nearhost add` leaves out one that another enabled project serves, with a note. See [Multi-host projects](https://nearhost.dev/docs/concepts/multi-host-projects.md#hosts-from-presets).
+A preset can name hosts as well as ports. `nearhost/sail` reads them from `APP_URL` and `REVERB_HOST`, and from `FILES_URL`, `MINIO_URL` or both, and serves each on its port. See [Multi-host projects](https://nearhost.dev/docs/concepts/multi-host-projects.md#hosts-from-presets).
 
 ## Trusting a registry
 
@@ -52,7 +52,7 @@ Without a terminal, `nearhost add` prints the `--preset` flag for each suggestio
 A registry is a public GitHub repository with an `index.yaml` on its default branch and the presets in `presets/`. The index names a commit and a SHA-256 for every preset. Nearhost downloads each file at that commit and refuses it if its hash differs.
 
 - An installed preset never changes until you run `nearhost preset update`.
-- The index is cached for a day. If a fetch fails, the cached copy is used.
+- The index is cached for a day. If a fetch fails, Nearhost uses the cached copy.
 - A preset written for a newer Nearhost is refused, with a message to upgrade.
 
 Presets from a registry are named after it, as in `nearhost/vite`, so you can see where each one came from. The name before the slash is the registry's alias, which is the repository owner unless you choose another with `--as`.

@@ -37,7 +37,7 @@ When several hosts match a name, the most specific one answers:
 2. Among patterns, the one with more fixed labels wins, so `internal.*.local.example.com` beats `*.*.local.example.com`.
 3. Patterns with as many fixed labels are taken in lexical order.
 
-A host can be served by only one enabled project. Two exact hosts clash when they are the same name, and two patterns when they are written the same. An exact host under another project's pattern does not clash, because the exact host wins. Saving an enabled project, or starting one, that would serve a host another enabled project serves is refused with `host <host> is already served by project "<other>"`. `nearhost doctor` warns, as `hosts.overlap`, when a pattern overlaps another project's without being the same.
+A host can be served by only one enabled project. Two exact hosts clash when they are the same name, and two patterns when they are written the same. An exact host under another project's pattern does not clash, because the exact host wins. Nearhost refuses to save or start an enabled project that would serve a host another enabled project serves, with `host <host> is already served by project "<other>"`. `nearhost doctor` warns, as `hosts.overlap`, when a pattern overlaps another project's without being the same.
 
 ## Certificates and DNS
 
@@ -47,7 +47,7 @@ An exact host goes in the hosts file while its project is enabled. One that does
 
 ## What needs approval
 
-A host that does not end in `.test`, any pattern and `localhost` wait for your approval before they are served. A host you type with `--host` or `h` is approved by typing it. See [Approval](https://nearhost.dev/docs/reference/nearhostrc.md#approval).
+A host that does not end in `.test`, any pattern and `localhost` wait for your approval before they are served. Typing a host with `--host` or `h` approves it. See [Approval](https://nearhost.dev/docs/reference/nearhostrc.md#approval).
 
 ## Hosts from presets
 
@@ -64,7 +64,7 @@ Only the host is taken from each value. A port in the URL is ignored, and the ro
 - Inference never proposes `localhost`, an IP address or a name without a dot. A malformed name is left out with a warning, and so is `nearhost.localhost`, as `nearhost.localhost is Nearhost's own page, so it is left out`.
 - A route that has inferred hosts becomes a web route. A `loopback` route cannot have hosts, so they are dropped with a warning.
 - A `.nearhostrc` that lists a route wins over the hosts presets found for it. See [Keys](https://nearhost.dev/docs/reference/nearhostrc.md#keys).
-- `nearhost add` leaves out an inferred host that another enabled project already serves, with a note: `Note: Not serving <host>: project "<other>" already serves it.` A later web route left with no hosts becomes `ignore`. A project added with `--disabled` keeps them, since it serves nothing yet. The interface does not leave them out: it refuses to save, and you remove the host with `h`.
+- `nearhost add` leaves out an inferred host that another enabled project already serves, with a note: `Note: Not serving <host>: project "<other>" already serves it.` A later web route left with no hosts becomes `ignore`. A project added with `--disabled` keeps them, since it serves nothing yet. The interface refuses to save instead, and you remove the host with `h`.
 
 Inferred hosts are fixed when the project is added or edited. Changing `APP_URL` later does not change what is served. Editing the project, with `e` in the interface, adds any newly inferred hosts to a saved web route and never removes a saved one. `nearhost doctor` reports a host the project's settings name that no web route serves, as `routes.unserved-host`, and tells you to edit the project.
 

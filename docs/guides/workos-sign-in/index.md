@@ -8,13 +8,13 @@ Give a WorkOS AuthKit app an HTTPS redirect URI in local dev, such as https://lo
 
 New to Nearhost? [Install it](https://nearhost.dev/docs/getting-started/install.md) and [add a server](https://nearhost.dev/docs/getting-started/add-a-server.md) first.
 
-This guide gets WorkOS AuthKit sign-in working at `https://local.myapp.com` while your Laravel app runs on another machine. The worked example uses the `laravel/workos` package from the Laravel starter kits, but the WorkOS and Nearhost steps are the same for any stack.
+Get WorkOS AuthKit sign-in working at `https://local.myapp.com` while your Laravel app runs on another machine. The worked example uses the `laravel/workos` package from the Laravel starter kits, but the WorkOS and Nearhost steps are the same for any stack.
 
 ## The symptom
 
 WorkOS sends the browser back to your app at a redirect URI you register in its dashboard. It has to match the URI your app sends exactly, including `https://` and the path. The staging environment accepts `http://localhost`, which is fine when the app runs on your laptop. When it runs on a server or a VM, `localhost` in your browser is not where the app is.
 
-A tunnel such as ngrok gets the page on screen, but often not much more. The app still builds its links and assets from its own idea of where it lives, so redirects and scripts point back at `localhost` or at `http://`. Each tunnel name is one more redirect URI to register, and WorkOS's advice is to use a stable custom domain if you must use a tunnel at all.
+A tunnel such as ngrok loads the page, but the app still builds its links and assets from its own idea of where it lives, so redirects and scripts point back at `localhost` or at `http://`. Each tunnel name is one more redirect URI to register, and WorkOS's advice is to use a stable custom domain if you must use a tunnel at all.
 
 Nearhost serves the remote app on your laptop at a name you choose, with a trusted certificate, over SSH. The browser sees one stable HTTPS origin, and that is the origin you register with WorkOS.
 
@@ -82,7 +82,7 @@ These are the names the starter kits read in `config/services.php`.
 
 If you have cached the config, run `php artisan config:clear`.
 
-Nearhost's proxy ends HTTPS on your laptop and passes plain HTTP to the server, with `X-Forwarded-Proto: https`. Laravel ignores that header until it trusts the proxy, so it thinks the request was `http://`. The WorkOS callback is unaffected, because `laravel/workos` reads it from `WORKOS_REDIRECT_URL`. What goes wrong is everything Laravel builds from the request: `route()` and `url()` links, the redirect to the dashboard after sign-in, and `asset()` URLs.
+Nearhost's proxy ends HTTPS on your laptop and passes plain HTTP to the server, with `X-Forwarded-Proto: https`. Laravel ignores that header until it trusts the proxy, so it thinks the request was `http://`. The WorkOS callback is unaffected, because `laravel/workos` reads it from `WORKOS_REDIRECT_URL`. Laravel builds everything else from the request as `http://`: `route()` and `url()` links, the redirect to the dashboard after sign-in, and `asset()` URLs.
 
 The starter kit's `bootstrap/app.php` already has a `withMiddleware` closure. Add one line inside it (Laravel 11 and later):
 
@@ -94,17 +94,17 @@ The starter kit's `bootstrap/app.php` already has a `withMiddleware` closure. Ad
 })
 ```
 
-`'*'` trusts the forwarded headers from any address. If this file also runs in production behind a known load balancer, list that load balancer's addresses plus `127.0.0.1`, or the Docker network's gateway under Sail, instead, or read the list from an environment variable. Nearhost's forward arrives from `127.0.0.1`, or from the Docker network's gateway under Sail, so leaving it out stops Laravel trusting it and brings back `http://` links.
+`'*'` trusts the forwarded headers from any address. If this file also runs in production behind a known load balancer, list that load balancer's addresses instead, plus `127.0.0.1` (or the Docker network's gateway under Sail), or read the list from an environment variable. Nearhost's forward arrives from `127.0.0.1`, or from the Docker network's gateway under Sail, so leaving it out stops Laravel trusting it and brings back `http://` links.
 
 If the page loads its scripts from Vite at `http://localhost:5173`, that port needs a `loopback` route so your browser can reach it. See [Dev servers and hot reload](https://nearhost.dev/docs/concepts/dev-servers-and-hot-reload.md). If `public/hot` says `http://[::1]:5173` instead, the forward answers there too from Nearhost 0.7.0. With an older Nearhost, see [Vite on `[::1]`](https://nearhost.dev/docs/concepts/dev-servers-and-hot-reload.md#vite-on-1).
 
-On another stack the idea is the same. Set the app's public URL to `https://local.myapp.com`, and tell the framework to trust `X-Forwarded-Proto` from the proxy, so it builds `https://` links and the callback URL it sends to WorkOS matches the one you registered.
+On another stack, set the app's public URL to `https://local.myapp.com`, and tell the framework to trust `X-Forwarded-Proto` from the proxy, so it builds `https://` links and the callback URL it sends to WorkOS matches the one you registered.
 
 ## Check it works
 
 Start the project with `nearhost up`, or from the interface, and open `https://local.myapp.com/login`. You should land on the AuthKit sign-in page, and after signing in come back to `https://local.myapp.com/authenticate` and on to the dashboard.
 
-When it does not:
+If it fails:
 
 - **WorkOS shows an error instead of the sign-in page.** Usually the redirect URI your app sent is not on the Redirects tab of the environment whose keys you use. Compare them character by character: `https`, the host, `/authenticate`, no trailing slash. Check that `WORKOS_REDIRECT_URL` and `APP_URL` are what you expect, and that the keys are the staging ones.
 - **Links, the redirect after sign-in, or asset URLs use `http://`.** Laravel does not trust the proxy yet. Add `trustProxies` as above. Nearhost redirects `http://` to HTTPS, so a link may still seem to work, but `http://` scripts and styles on an HTTPS page are blocked as mixed content. Look for those warnings in the console.
@@ -112,7 +112,7 @@ When it does not:
 
 ## When you still need ngrok
 
-Nearhost is local-only. The name works in your browser on your laptop, and nowhere else. Use a public tunnel when:
+Nearhost is local-only: the name works only in your browser on your laptop. Use a public tunnel when:
 
 - **WorkOS sends webhooks.** They come from WorkOS's servers, which cannot reach your laptop. Point the staging webhook endpoint at a tunnel. Or use WorkOS's events API, where your app fetches events from WorkOS rather than receiving them.
 - **Someone outside needs the link.** A colleague or a client cannot open `local.myapp.com` from their machine.

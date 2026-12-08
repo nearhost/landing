@@ -6,11 +6,11 @@ Why a dev site behind ngrok still loads its scripts, redirects or hot reload fro
 
 You put your dev server behind ngrok and open the tunnel's address. The HTML arrives, and then something still points somewhere else: the scripts and styles try `localhost`, a redirect takes you to `http://localhost:8000`, or the page never updates when you edit a file. Sometimes the dev server refuses the request outright.
 
-The tunnel did its job. It forwarded the request. The problem is that the page and the dev server still describe themselves with the addresses in their own config, and those addresses mean nothing in the browser that opened the tunnel.
+The tunnel forwarded the request as it should. The page and the dev server still describe themselves with the addresses in their own config, which mean nothing in the browser that opened the tunnel.
 
 ## Why it happens
 
-Three different things build URLs, and each one gets it wrong in its own way.
+Three things build URLs, and each needs its own fix.
 
 ### The asset dev server
 
@@ -29,7 +29,7 @@ Most frameworks build absolute URLs from the request, or from a URL in their con
 
 ### Host checks in single-port dev servers
 
-Next.js and plain Vite serve pages, assets and hot reload from one port, so their assets use relative paths. What gets in the way is the dev server's host check:
+Next.js and plain Vite serve pages, assets and hot reload from one port, so their assets use relative paths. The dev server's host check gets in the way:
 
 - **Next.js** serves the page, assets included. Recent versions block its dev resources, hot reload included, from hostnames it was not told about, and log `Blocked cross-origin request to Next.js dev resource` on the server. The page loads, but edits never show.
 - **Vite** refuses every request whose `Host` it does not recognise, the page included, and answers with `Blocked request. This host ("…") is not allowed.`, naming the host. Nothing loads until the host is in `server.allowedHosts`.

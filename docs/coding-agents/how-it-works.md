@@ -4,8 +4,6 @@
 
 The socket a coding agent reaches Nearhost on, how Nearhost forwards it to each server, and the agent API.
 
-This page explains the socket an agent talks to Nearhost on, and the calls it makes.
-
 Nearhost listens on `~/.nearhost/<id>.sock` on your laptop, where `<id>` is six letters and digits made when Nearhost first runs and kept in `~/.config/nearhost/id` (`%APPDATA%\nearhost\id` on Windows) with a fingerprint of the machine. A config directory copied to another machine gets a new id there, so two laptops never share a socket. On each server it is connected to, it forwards a socket of the same name over its own SSH connection:
 
 ```sh
@@ -19,9 +17,9 @@ A socket path can be at most 103 bytes on macOS and 107 on Linux. With a home di
 - **The one change on a server.** Nearhost creates `~/.nearhost` there, private to your account, and removes its own socket from an earlier run before forwarding again. From Nearhost 0.12.0, where the server gives your account a private runtime folder (`/run/user/<uid>`), the socket is made in `nearhost` inside it and `~/.nearhost/<id>.sock` is a link to it, because SELinux on Fedora and its relatives stops sshd making a socket in a home folder. sshd leaves the socket behind when the connection ends; the skill skips sockets that do not answer.
 - **Two laptops on one account.** Each install has its own id and socket, so both work. When more than one answers, the agent asks which laptop you mean.
 - **A server with no tunnel.** The forward exists while Nearhost is connected to the server, which is from when one of its projects starts, or when you select the server and press `c`. Otherwise the agent says to start Nearhost and connect the server, or gives the `nearhost add --server` command to run on the laptop for a server Nearhost does not know yet.
-- **A server that is this machine.** A server whose home is the laptop's own, such as `ssh_host: localhost` on your account, gets no forward: agents there already reach Nearhost on the laptop's socket. Nearhost tells this from another machine whose home has the same path, such as a second Mac with the same user name, by checking whether the server sees a file it has just made on the laptop. That machine gets its forward like any other.
+- **A server that is this machine.** A server whose home is the laptop's own, such as `ssh_host: localhost` on your account, gets no forward: agents there already reach Nearhost on the laptop's socket. Nearhost tells it apart from another machine whose home has the same path, such as a second Mac with the same user name, by checking whether the server sees a file it has just made on the laptop. That machine gets its forward like any other.
 
-To use one socket explicitly, set `NEARHOST_SOCKET` to its path where the agent runs.
+To pin one socket, set `NEARHOST_SOCKET` to its path where the agent runs.
 
 ## Which Nearhost an agent uses
 
@@ -105,7 +103,7 @@ The skill's script talks to Nearhost over that socket, with `curl --unix-socket`
 
 ### Errors and warnings
 
-An error answers with `Content-Type: application/problem+json`, as [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) defines, and with the status code it has always had. `error` comes first and holds the same text as before, so a skill installed before these fields reads it as it did:
+An error answers with `Content-Type: application/problem+json`, as [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) defines, and with the same status code as before. `error` comes first and holds the same text, so a skill installed before these fields reads it as it did:
 
 ```json
 {
@@ -120,4 +118,4 @@ An error answers with `Content-Type: application/problem+json`, as [RFC 9457](ht
 
 `code` is the error's code, and `type` links to its entry in [Errors](https://nearhost.dev/docs/reference/errors.md). When the error has them, `detail` says why, `fix` lists the steps, each with its `text` and any `command`, `doctor` is `true` when `nearhost doctor` checks the cause, and `data` holds facts such as a port or a path.
 
-`GET /v1/projects` gives a project with a problem, such as one in `error`, a `problem` beside its `error` text: the same message, with its `code`, `level`, `title` and any `detail` and `fix`. A reply that came with warnings lists them last, under `warnings`, in the same shape. A reply with none has no `warnings` key.
+In `GET /v1/projects`, a project with a problem, such as one in `error`, has a `problem` field beside its `error` text: the same message, with its `code`, `level`, `title` and any `detail` and `fix`. A reply that came with warnings lists them last, under `warnings`, in the same shape. A reply with none has no `warnings` key.

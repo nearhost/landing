@@ -4,9 +4,9 @@
 
 How Nearhost reads a project's files to propose routes without running anything.
 
-Discovery takes a server and a path, reads the project's files and proposes routes with labels and roles, plus advisories. It saves typing. It is not a requirement: a project it knows nothing about works once you give its web port.
+Discovery takes a server and a path, reads the project's files and proposes routes with labels and roles, plus advisories. It saves typing, and you can do without it: a project it knows nothing about works once you give its web port.
 
-Discovery only reads. No command runs on the remote machine. On a server the files are read over SFTP, through an SSH connection of discovery's own. On `local` they are read from disk.
+Discovery only reads files and runs no command on the remote machine. On a server the files are read over SFTP, through an SSH connection of discovery's own. On `local` they are read from disk.
 
 ## The .env rule
 
@@ -27,7 +27,15 @@ With no registry trusted, this is all discovery does, and it makes no network re
 
 Each enabled preset that applies to the project adds to what is found. See [Presets and registries](https://nearhost.dev/docs/concepts/presets-and-registries.md).
 
-- **Compose files.** A preset that asks for Compose ports, such as `nearhost/compose` or `nearhost/sail`, makes discovery read the Compose file as Compose does: the first of `compose.yaml`, `compose.yml`, `docker-compose.yml` and `docker-compose.yaml`, with the first override file beside it, of `compose.override.yml`, `compose.override.yaml`, `docker-compose.override.yml` and `docker-compose.override.yaml`, merged over it. An override's ports and `extra_hosts` add to the service's, its `environment` replaces values by key, and `!reset` and `!override` apply. A port both files publish is found once. Each published TCP port becomes a route, labelled with its service, or `service (VAR)` when a variable sets it. `${VAR}`, `${VAR:-default}`, `${VAR-default}` and `$VAR` are filled in from `.env`, as Compose fills them, never from `.env.local` or your shell. When `.env.local` gives a port variable a different value, discovery notes it. Ranges, UDP ports and ports that are not published are skipped. Without such a preset the Compose file is not read, and Nearhost says so.
+- **Compose files.** A preset that asks for Compose ports, such as `nearhost/compose` or `nearhost/sail`, makes discovery read the Compose file as Compose does:
+  - It reads the first of `compose.yaml`, `compose.yml`, `docker-compose.yml` and `docker-compose.yaml`, and merges over it the first override file beside it, of `compose.override.yml`, `compose.override.yaml`, `docker-compose.override.yml` and `docker-compose.override.yaml`.
+  - An override's ports and `extra_hosts` add to the service's, its `environment` replaces values by key, and `!reset` and `!override` apply. A port both files publish is found once.
+  - Each published TCP port becomes a route, labelled with its service, or `service (VAR)` when a variable sets it.
+  - `${VAR}`, `${VAR:-default}`, `${VAR-default}` and `$VAR` are filled in from `.env`, as Compose fills them, never from `.env.local` or your shell. When `.env.local` gives a port variable a different value, discovery notes it.
+  - Ranges, UDP ports and ports that are not published are skipped.
+
+  Without such a preset the Compose file is not read, and Nearhost says so.
+
 - **Other files.** A preset can scan files such as `vite.config.ts` for values with a regular expression, and check `package.json` for a dependency. Nothing is executed, and JavaScript is not parsed.
 - **Labels and roles.** A preset can relabel a port variable, propose a route as `loopback`, and hint which port should be the web route.
 - **Advice.** Most advisories come from presets. See [Advisories](https://nearhost.dev/docs/reference/advisories.md).

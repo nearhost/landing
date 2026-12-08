@@ -12,7 +12,7 @@ New to Nearhost? [Install it](https://nearhost.dev/docs/getting-started/install.
 
 ## 1. Give Claude Code the skill
 
-Install the `nearhost` skill where Claude Code runs. On a server, install it there.
+Install the `nearhost` skill where Claude Code runs, which may be the server.
 
 ```sh
 npx skills add nearhost/nearhost -g

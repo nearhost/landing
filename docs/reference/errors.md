@@ -4,9 +4,9 @@
 
 Every code Nearhost puts on an error, a warning or a note, and what it means.
 
-Every error, warning and note Nearhost shows has a code, such as `port.needs-permission`. A code names one problem wherever it shows up, and it never changes once released, so you can search for it here or match on it in a script. Each entry below says what the code means. Where the fix is always the same, it gives the fix too; otherwise the message itself says what to do, as it names the path, port or server involved.
+Every error, warning and note Nearhost shows has a code, such as `port.needs-permission`. A code names one problem wherever it shows up, and it never changes once released, so you can search for it here or match on it in a script. Each entry below says what the code means. The entry gives the fix when it never varies; otherwise the message says what to do, since it names the path, port or server involved.
 
-Where codes show up:
+Codes show up in four places:
 
 - `nearhost <command> --verbose` prints the code under the title of an error, a warning or a note. See [Errors, warnings and notes](https://nearhost.dev/docs/reference/cli.md#errors-warnings-and-notes).
 - The core log has it in brackets, as in `error [port.needs-permission] HTTPS port 443 needs permission to bind.` See [The core's log](https://nearhost.dev/docs/guides/run-in-the-background.md#the-cores-log).

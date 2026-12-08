@@ -6,7 +6,7 @@ Every key in a project's .nearhostrc, how its variables are filled, and what it 
 
 A `.nearhostrc` is a YAML file in a project's root directory. You commit it with the project, so everyone who adds the project gets the same ports, hosts and main name, and each worktree can fill them from its own `.env`.
 
-The file only ever proposes. A host or main name that is not `.test`, a wildcard, `localhost`, a new loopback port and Docker access all wait for your approval before they go live. See [Approval](#approval).
+The file proposes, and you approve: a host or main name that is not `.test`, a wildcard, `localhost`, a new loopback port and Docker access all wait for your approval before they go live. See [Approval](#approval).
 
 ```yaml
 version: 1
@@ -75,7 +75,7 @@ A variable with no value and no default is an error that names it:
 .nearhostrc line 3: ${APP_PORT} has no value in .env.local or .env, and no default
 ```
 
-A variable can fill part of a value, as in `app.${APP_DOMAIN}`. Worktrees of one repository can then share the committed file and each serve its own hosts. Approval works on the filled values, so you approve the names that will actually be served, and a change in `.env` that gives a new real domain asks again.
+A variable can fill part of a value, as in `app.${APP_DOMAIN}`. Worktrees of one repository can then share the committed file and each serve its own hosts. Approval works on the filled values, so you approve the names Nearhost will serve, and a change in `.env` that gives a new real domain asks again.
 
 ## Errors
 
@@ -93,7 +93,7 @@ So is a `version` newer than this Nearhost understands:
 .nearhostrc is version 2; this Nearhost understands version 1, so update Nearhost
 ```
 
-Run `nearhost update` for the second. For the first, check the key's spelling against [Keys](#keys).
+For the first, check the key's spelling against [Keys](#keys). For the second, run `nearhost update`.
 
 ## Approval
 
@@ -130,8 +130,6 @@ Each front end asks in its own way:
 
 - **`nearhost up` and the background Nearhost.** They ask no question of their own. A project whose file asks for something new keeps serving what was approved before, and the log says what is waiting. `nearhost status` lists it with a link to answer it on Nearhost's page. Approve it there, or open `nearhost`.
 
-Nothing approves itself.
-
 ## When it is read
 
 Nearhost reads the file, and applies what it finds:
@@ -146,7 +144,7 @@ A change that needs no approval, such as a port moved in `.env`, a new label or 
 
 ## Docker clients
 
-Nearhost answers only this machine. On Linux, a request from a container comes from a Docker network, not from this machine's loopback address, so Nearhost drops it. `docker_clients: true` also serves the project to the networks Docker has on this machine, while other projects stay loopback-only. It works only for a project on this machine, and it always needs your approval. Docker Desktop on macOS already delivers container requests from 127.0.0.1, so this matters on Linux.
+Nearhost answers only this machine. On Linux, a request from a container comes from a Docker network, not from this machine's loopback address, so Nearhost drops it. `docker_clients: true` also serves the project to the networks Docker has on this machine, while other projects stay loopback-only. It works only for a project on this machine, and it always needs your approval. Docker Desktop on macOS already delivers container requests from 127.0.0.1, so you need `docker_clients` only on Linux.
 
 A container also needs to find the host and trust the local certificate authority. See [Callbacks from Docker containers to a local HTTPS domain](https://nearhost.dev/docs/guides/container-callbacks.md).
 

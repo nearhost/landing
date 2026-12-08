@@ -17,7 +17,7 @@ Three things can stop an agent reaching Nearhost: the server's sshd, the agent's
   { "sandbox": { "network": { "allowUnixSockets": ["/Users/dev/.nearhost/k3f9q2.sock"] } } }
   ```
 
-Two settings also work, but open far more than Nearhost:
+Two settings also work, but they open far more than Nearhost needs:
 
 - **Claude Code on Linux** cannot allow one socket, only every one, with `"allowAllUnixSockets": true`.
 - **Codex's** `network_access = true` under `[sandbox_workspace_write]` gives its sandbox the network and every socket.
@@ -46,4 +46,4 @@ The agent reports that the request was refused, with:
 Nearhost on dev@laptop has no page or window to ask you in; open nearhost there, then ask again.
 ```
 
-In the skill's script this is exit status 3, and the agent tells you to open `nearhost` on the laptop. Nearhost answers a request that needs your answer with this when it has no way to ask: no interface is open, and Nearhost's page is off because it runs with `--web-port 0`, or because the page's port was taken. Open `nearhost` and ask again, or run Nearhost with a page. `nearhost doctor` warns when the port is taken, and `nearhost status` prints the page's address. See [Answer from the page](https://nearhost.dev/docs/coding-agents/prompts-and-always-allow.md#answer-from-the-page).
+In the skill's script this is exit status 3, and the agent tells you to open `nearhost` on the laptop. Nearhost sends this when it has no way to ask you: no interface is open, and Nearhost's page is off because it runs with `--web-port 0`, or because the page's port was taken. Open `nearhost` and ask again, or run Nearhost with a page. `nearhost doctor` warns when the port is taken, and `nearhost status` prints the page's address. See [Answer from the page](https://nearhost.dev/docs/coding-agents/prompts-and-always-allow.md#answer-from-the-page).

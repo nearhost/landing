@@ -21,7 +21,7 @@ routes:
 
 ## web
 
-Served through the proxy. A project has at least one. The first is served at `https://<alias>`, and each later one only at hosts of its own, so it needs at least one.
+The proxy serves these. A project has at least one web route. The first is served at `https://<alias>`. Each later one is served only at its own hosts, so it needs one or more of them.
 
 Discovery proposes one: a route a preset prefers, then a Compose port mapped to container port 80, then a route a preset offers as a fallback, such as Vite's configured port, then a project's only port. See [Discovery](https://nearhost.dev/docs/concepts/discovery.md#roles). You can move the role to any route.
 
@@ -35,7 +35,7 @@ A loopback route means nothing for local projects, because the port is already l
 
 ## ignore
 
-Discovered and listed, not forwarded. Discovery proposes every route as `ignore` unless it is the web route or a preset proposes `loopback`. In a project's panel, ignored routes fold into one line with their ports, such as `3 ignored: 3306 6379 1025`. Press `i` to list them, and `i` again to fold them.
+Nearhost lists the route but does not forward it. Discovery proposes every route as `ignore` unless it is the web route or a preset proposes `loopback`. In a project's panel, ignored routes fold into one line with their ports, such as `3 ignored: 3306 6379 1025`. Press `i` to list them, and `i` again to fold them.
 
 ## Changing roles
 
@@ -44,7 +44,7 @@ In the interface, select the project and press `tab` to move into its routes. Ch
 - `space` switches it between `loopback` and `ignore`
 - `w` makes it a web route, the primary if it has no hosts, and other web routes with no hosts become `ignore`
 
-Press `tab` or `esc` when you are done. The change is saved and applied at once. `e` on the project reads its files again and walks through the routes step of the form. From the command line, `nearhost add --web <port>` chooses the web route.
+Press `tab` or `esc` when you are done. Nearhost saves and applies the change at once. `e` on the project reads its files again and walks through the routes step of the form. From the command line, `nearhost add --web <port>` chooses the web route.
 
 ## Uniqueness rules
 

@@ -29,7 +29,7 @@ Host myserver
   ServerAliveInterval 15
 ```
 
-`ExitOnForwardFailure` makes `ssh` stop when a port is taken on your laptop, rather than connect without that forward. `ServerAliveInterval` makes a dead connection end, after about 45 seconds with the default `ServerAliveCountMax` of 3, instead of hanging. The catch: every interactive `ssh myserver` now tries the same ports, and the second one fails while the first is open. A separate `Host` alias just for the forwards avoids that.
+`ExitOnForwardFailure` makes `ssh` stop when a port is taken on your laptop, rather than connect without that forward. `ServerAliveInterval` makes a dead connection end, after about 45 seconds with the default `ServerAliveCountMax` of 3, instead of hanging. Every interactive `ssh myserver` then tries the same ports, so the second one fails while the first is open. A separate `Host` alias just for the forwards avoids that.
 
 ## Add forwards to a running connection
 
@@ -47,7 +47,7 @@ ssh -O forward -L 5173:localhost:5173 myserver   # add a forward
 ssh -O cancel -L 5173:localhost:5173 myserver    # remove it
 ```
 
-No reconnect, and no restart of the forwards already open. Nothing re-adds them if the master exits, though.
+The forwards already open keep running, with no reconnect. If the master exits, though, nothing re-adds them.
 
 ## Use one SOCKS proxy instead
 

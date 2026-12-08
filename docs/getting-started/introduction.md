@@ -10,15 +10,15 @@ Nearhost opens your dev servers at trusted `https://name.test` addresses, whethe
 
 You run dev servers on your laptop, or somewhere else: a desktop under the desk, a home server, a VPS. Over there the app listens on `localhost`, and your browser is over here.
 
-Without Nearhost that means an `ssh -L` flag per port, a certificate warning, and hot reload that fails to connect. With it, each project has a name, a certificate your browser trusts, and forwards that reconnect on their own.
+Without Nearhost you need an `ssh -L` flag per port, you click through a certificate warning, and hot reload fails to connect. With it, each project has a name and a certificate your browser trusts, and its forwards reconnect on their own.
 
 ## What you get
 
 - **One address per project.** `https://myapp.test` today, tomorrow and after a reboot.
 - **Real HTTPS.** Secure cookies, OAuth callbacks and service workers behave as they do in production.
 - **Hot reload and WebSockets.** They travel through the same SSH connection.
-- **Nothing installed on the server.** No daemon, no open ports, and nothing written to your project unless you run `nearhost export`. Nearhost only keeps a socket in `~/.nearhost` there, so a coding agent on the server can reach it. If `ssh <host>` works without a prompt, Nearhost works.
-- **Any stack.** Nearhost routes ports. It finds them in `.env`, and [presets](https://nearhost.dev/docs/concepts/presets-and-registries.md) teach it Compose files, Vite and Laravel Sail. You can set routes by hand for anything else.
+- **Nothing installed on the server.** No daemon, no open ports, and nothing written to your project unless you run `nearhost export`. Nearhost only keeps a socket in `~/.nearhost` there, so a coding agent on the server can reach it. Nearhost needs only that `ssh <host>` works without a prompt.
+- **Any stack.** Nearhost routes ports, which it finds in `.env`. [Presets](https://nearhost.dev/docs/concepts/presets-and-registries.md) add Compose files, Vite and Laravel Sail. You can set routes by hand for anything else.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ nearhost
 
 Then press `s` to add a server, `n` to add a project on it or on this machine, and `o` to open it. Nearhost starts each project as soon as it is added, and every enabled project each time it opens. `q` quits. If this window started Nearhost, it asks whether to stop it or leave it running in the background. See [First run](https://nearhost.dev/docs/getting-started/first-run.md#quitting).
 
-The same steps from the command line, which offers to add `mini` when it is not a server yet:
+From the command line, `nearhost add` does the same, and offers to add `mini` if it is not a server yet:
 
 ```sh
 nearhost add --server mini ~/code/myapp

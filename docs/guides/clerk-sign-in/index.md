@@ -8,13 +8,13 @@ Run a Clerk and Next.js app at a local HTTPS domain, such as https://local.myapp
 
 New to Nearhost? [Install it](https://nearhost.dev/docs/getting-started/install.md) and [add a server](https://nearhost.dev/docs/getting-started/add-a-server.md) first.
 
-This guide gets Clerk sign-in working at `https://local.myapp.com` while your Next.js app runs on another machine. The worked example uses Clerk's Next.js SDK, `@clerk/nextjs`, with a Clerk development instance. The Clerk and Nearhost steps are the same for any stack.
+Get Clerk sign-in working at `https://local.myapp.com` while your Next.js app runs on another machine. The worked example uses Clerk's Next.js SDK, `@clerk/nextjs`, with a Clerk development instance. The Clerk and Nearhost steps are the same for any stack.
 
 ## The symptom
 
-A Clerk development instance is relaxed about where your app runs. It is built for an app on `localhost`, and it does not ask you to register a domain or a callback URL. When the app runs on a server or a VM, though, `localhost` in your browser is not where the app is.
+A Clerk development instance does not restrict where your app runs. It is built for an app on `localhost`, and it does not ask you to register a domain or a callback URL. When the app runs on a server or a VM, though, `localhost` in your browser is not where the app is.
 
-A tunnel such as ngrok gets the page on screen, but often not much more. The page loads at the ngrok address, and then hot reload never connects. Recent versions of Next.js block requests for its dev resources, hot reload included, from any host it was not told about, and logs `Blocked cross-origin request to Next.js dev resource` on the server. Anything the app builds from a URL in its environment, such as an app URL set to `http://localhost:3000`, still points there. And the app is on the public internet while you work on it.
+With a tunnel such as ngrok, the page loads at the ngrok address, but hot reload never connects. Recent versions of Next.js block requests for its dev resources, hot reload included, from any host it was not told about, and logs `Blocked cross-origin request to Next.js dev resource` on the server. Anything the app builds from a URL in its environment, such as an app URL set to `http://localhost:3000`, still points there. The tunnel also puts the app on the public internet while you work on it.
 
 Nearhost serves the remote app on your laptop at a name you choose, with a trusted certificate, over SSH. The browser sees one stable HTTPS origin, the page and its hot reload connection come from that origin, and nothing is public.
 
@@ -105,13 +105,13 @@ export default clerkMiddleware({
 
 Nearhost's proxy passes the `Host` header through unchanged and sets `X-Forwarded-Proto: https`, so the app sees the name you browse to. If the app keeps its own public URL in an environment variable, such as `NEXT_PUBLIC_APP_URL`, set it to `https://local.myapp.com`.
 
-On another stack the idea is the same. Clerk needs nothing new, and the dev server needs to accept the new hostname. Vite, for example, wants it in `server.allowedHosts`. See [Dev servers and hot reload](https://nearhost.dev/docs/concepts/dev-servers-and-hot-reload.md).
+On another stack, Clerk needs nothing new, and the dev server needs to accept the new hostname. Vite, for example, wants it in `server.allowedHosts`. See [Dev servers and hot reload](https://nearhost.dev/docs/concepts/dev-servers-and-hot-reload.md).
 
 ## Check it works
 
 Start the project with `nearhost up`, or from the interface, and open `https://local.myapp.com`. The page should load, Clerk's sign-in button should appear, and signing in should bring you back signed in. Edit a component, and the page should update without a reload.
 
-When it does not:
+If it fails:
 
 - **The page loads, but edits do not show until you reload.** Next.js is blocking hot reload from the new name. The server log shows `Blocked cross-origin request to Next.js dev resource` with the hostname it saw. Add that hostname to `allowedDevOrigins` and restart `next dev`.
 - **You sign in, but come back signed out, or requests return 401.** If `clerkMiddleware()` has `authorizedParties`, check that it lists `https://local.myapp.com` exactly, with `https` and no port. Check too that the publishable and secret keys come from the same instance.
@@ -123,7 +123,7 @@ Clerk's production keys only work on your production domain. Clerk describes a w
 
 ## When you still need ngrok
 
-Nearhost is local-only. The name works in your browser on your laptop, and nowhere else. Use a public tunnel when:
+Nearhost is local-only: the name works only in your browser on your laptop. Use a public tunnel when:
 
 - **Clerk sends webhooks.** Clerk sends them through Svix, from its servers, which cannot reach your laptop. Point the endpoint on the dashboard's **Webhooks** page at a tunnel to the server, such as `https://<your-tunnel>/api/webhooks`. Clerk's CLI also has `clerk webhooks listen --forward-to`, a relay that forwards deliveries to a local URL. Run it on the server, next to the app.
 - **Someone outside needs the link.** A colleague or a client cannot open `local.myapp.com` from their machine.

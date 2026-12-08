@@ -22,7 +22,7 @@ The control socket is in `run/` in Nearhost's config folder. The example shows t
 
 The last three options keep the master to Nearhost's own forwards: `LocalForward` and `RemoteForward` lines in your config are left out, and a `RemoteCommand` is not run. The `local` server needs no transport.
 
-Discovery and the add forms open a separate connection of their own, so reading a project's files never disturbs a running one.
+Discovery and the add forms open a separate connection of their own, so reading a project's files never disturbs the master or its forwards.
 
 ## Forwards added live
 
@@ -45,15 +45,17 @@ Each master also forwards a Unix socket back to the laptop, at `~/.nearhost/<id>
 
 ## On Windows
 
-The OpenSSH client in Windows, `ssh.exe`, has no connection sharing: no ControlMaster and no `-O` commands. So on Windows, Nearhost runs one long-lived `ssh.exe -N` per server for the connection and the agent socket, and one more `ssh.exe` for each forward, started when the project or browser preview needs it and stopped when it no longer does. Reading files over SFTP opens a short connection of its own. Starting or stopping one project never touches another project's forwards. Each of these `ssh.exe` processes logs in on its own, so a key that needs a touch or an approval at each login asks once for each forward, and again for each forward every time the server reconnects. Each `ssh.exe` runs with `BatchMode=yes`, `ExitOnForwardFailure=yes` and the same keepalives as above, and your `~/.ssh/config` applies as it does on macOS and Linux, with one limit. Without a control master, Nearhost cannot keep your config's own forwards out of its connections, so the `Host` entry it uses for a server must not set `LocalForward`, `RemoteForward`, `DynamicForward`, `ForkAfterAuthentication yes` or `ClearAllForwardings yes`. If it does, Nearhost stops connecting to that server and names the setting. Move those lines to a `Host` entry Nearhost does not use, such as another alias for the same machine.
+The OpenSSH client in Windows, `ssh.exe`, has no connection sharing: no ControlMaster and no `-O` commands. On Windows, Nearhost therefore runs one long-lived `ssh.exe -N` per server for the connection and the agent socket, and one more `ssh.exe` for each forward, started when the project or browser preview needs it and stopped when it no longer does. Reading files over SFTP opens a short connection of its own. Starting or stopping one project never touches another project's forwards.
+
+Each of these `ssh.exe` processes logs in on its own, so a key that needs a touch or an approval at each login asks once for each forward, and again for each forward every time the server reconnects.
+
+Each `ssh.exe` runs with `BatchMode=yes`, `ExitOnForwardFailure=yes` and the same keepalives as above, and your `~/.ssh/config` applies as it does on macOS and Linux, with one limit. Without a control master, Nearhost cannot keep your config's own forwards out of its connections, so the `Host` entry it uses for a server must not set `LocalForward`, `RemoteForward`, `DynamicForward`, `ForkAfterAuthentication yes` or `ClearAllForwardings yes`. If it does, Nearhost stops connecting to that server and names the setting. Move those lines to a `Host` entry Nearhost does not use, such as another alias for the same machine.
 
 `ssh.exe` cannot forward a server's socket to a Unix socket on the laptop, so the agent socket on the server leads to a port on the laptop's loopback address instead. Nearhost answers there only requests that carry a token, which it writes beside the socket on the server, readable only by your account. See [Agents and Windows laptops](https://nearhost.dev/docs/coding-agents/how-it-works.md#windows-laptops).
 
-Reconnection and backoff below work the same way on every system.
-
 ## Reconnection and backoff
 
-If the master exits, Nearhost starts it again, waiting 1 second, then twice as long each time, up to 30 seconds. A master that does not connect within 20 seconds is stopped and tried again. While it waits, the server shows `reconnecting · attempt 3 · next in 8s`, and its projects show `degraded`.
+Reconnection works the same way on every system. If the master exits, Nearhost starts it again, waiting 1 second, then twice as long each time, up to 30 seconds. A master that does not connect within 20 seconds is stopped and tried again. While it waits, the server shows `reconnecting · attempt 3 · next in 8s`, and its projects show `degraded`.
 
 Some errors do not go away by retrying: `Permission denied`, a host key that failed or changed, and too many authentication failures. After three of those in a row, Nearhost stops and the server shows `auth failed`, with the fix: run `ssh <host>` once in a terminal, then press `r`.
 
@@ -70,4 +72,4 @@ On exit, Nearhost stops every master with `-O exit`, and stops it outright if it
 
 ## What is stored
 
-Nothing beyond the host string. No keys, passwords or sockets are kept in `config.yaml`.
+`config.yaml` stores only the host string, with no keys, passwords or sockets.

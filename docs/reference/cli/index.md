@@ -48,7 +48,7 @@ With no subcommand, each of them prints its help and exits 0.
 
 ## Errors, warnings and notes
 
-Errors, warnings and notes go to stderr, so stdout holds only what the command prints when it works, for a pipe or `--json`. A blank line separates one from the next. An error starts with `Error:` and what happened. Under it come why, in plain words, the steps to fix it, each command on a line of its own so that you can copy it, and a pointer to `nearhost doctor` when it checks the cause. A warning starts with `Warning:`, and a note, which needs nothing done, with `Note:`. At a terminal the label is in colour, unless `NO_COLOR` is set. The text wraps to the terminal's width, but a command never does. A mistyped command, an unknown flag or an argument a command does not take is an error too, which says how to see what the command takes, as `nearhost <command> --help`.
+Errors, warnings and notes go to stderr, so stdout holds only what the command prints when it works, for a pipe or `--json`. A blank line separates one from the next. An error starts with `Error:` and what happened. Under it come the reason in plain words, the steps to fix it (each command on its own line, so you can copy it) and a pointer to `nearhost doctor` when it checks the cause. A warning starts with `Warning:`, and a note, which needs nothing done, with `Note:`. At a terminal the label is in colour, unless `NO_COLOR` is set. The text wraps to the terminal's width, but a command never does. A mistyped command, an unknown flag or an argument a command does not take is an error too, which says how to see what the command takes, as `nearhost <command> --help`.
 
 With `--json`, which `nearhost status` and `nearhost doctor` take, each error, warning and note goes to stderr as one JSON object per line instead, with its `code`, `level`, `title` and, when it has them, `detail` and `fix`:
 
@@ -144,7 +144,14 @@ On Windows the message adds `In Git Bash, run it through winpty or use Windows T
 
 The port flags, `--no-hosts` and `--no-capture` apply only when Nearhost starts. Given to an interface that finds one already running, they change nothing, and the interface says so in its log.
 
-Only one Nearhost runs at a time. `nearhost` attaches to the one that runs, as long as it speaks the same version of the API. Otherwise it fails with `Nearhost in the background speaks a different version of its API.`, with the steps to stop it and open the interface again, and exits 1. When the one that runs is another release, as after an update, it asks `Nearhost in the background is <old>; this is <new>. Restart it now? [Y/n]`. A Nearhost started in a terminal is not offered a restart: a note says to restart it there. Nor is one whose service runs another copy of `nearhost`: it says so. A different `--config` file than the one it serves is refused with `Nearhost in the background serves <file>.`, and the steps: stop it with `nearhost stop` to use the other file, or open the interface on the file it serves. `nearhost up` and `nearhost daemon` stop with the error below, without the pid when it is not known. When the second one's ports are taken, it reports the ports first.
+Only one Nearhost runs at a time. `nearhost` attaches to the one that runs:
+
+- When the one that runs speaks a different version of the API, `nearhost` fails with `Nearhost in the background speaks a different version of its API.`, with the steps to stop it and open the interface again, and exits 1.
+- When the one that runs is another release, as after an update, it asks `Nearhost in the background is <old>; this is <new>. Restart it now? [Y/n]`.
+- A Nearhost started in a terminal is not offered a restart: a note says to restart it there.
+- A Nearhost whose service runs another copy of `nearhost` is not offered a restart either; the interface says so.
+- A different `--config` file than the one it serves is refused with `Nearhost in the background serves <file>.`, and the steps: stop it with `nearhost stop` to use the other file, or open the interface on the file it serves.
+- `nearhost up` and `nearhost daemon` stop with the error below, without the pid when it is not known. When the second one's ports are taken, it reports the ports first.
 
 ```text
 Error: Another Nearhost is already running (pid 4121).
@@ -197,7 +204,13 @@ With no project named, `up` applies a change to the config when the file is save
 
 Once every project has tried to start, `up` checks that at least one is running, or is starting or reconnecting while it waits on its server. If none is, it prints the summary and `Nothing can be served, so nearhost up is stopping.`, stops as Ctrl-C does and exits 1, so a script sees the failure. It does the same when every change to the hosts block is refused.
 
-When the hosts block needs to change, it asks for your password in the terminal. Without a terminal, as under CI or `nohup`, it cannot ask for your password, so it skips the hosts change and prints a warning, once: `Warning: The hosts file needs sudo, and there is no terminal to ask in.`, and the two ways round it: run `nearhost up` once in a terminal, or pass `--no-hosts`. To run Nearhost under a service manager, use `nearhost service install`: it runs the background Nearhost, which never asks for sudo, and `nearhost hosts update` brings the block up to date in a terminal. Do not give Nearhost a passwordless `sudo` rule to get around this: its binary is usually writable by you, so the rule would give your account root. On Windows, the change goes through a User Account Control prompt, with no password.
+When the hosts block needs to change, it asks for your password in the terminal. Without a terminal, as under CI or `nohup`, it cannot ask for your password, so it skips the hosts change and prints a warning, once: `Warning: The hosts file needs sudo, and there is no terminal to ask in.`, and the two ways round it: run `nearhost up` once in a terminal, or pass `--no-hosts`.
+
+To run Nearhost under a service manager, use `nearhost service install`: it runs the background Nearhost, which never asks for sudo, and `nearhost hosts update` brings the block up to date in a terminal.
+
+Do not give Nearhost a passwordless `sudo` rule to get around this: its binary is usually writable by you, so the rule would give your account root.
+
+On Windows, the change goes through a User Account Control prompt, with no password.
 
 On Linux, when this user may not bind port 80 or 443, `up` stops with the `setcap` command for its binary:
 
@@ -225,7 +238,7 @@ Runs the background Nearhost in the foreground, with no interface: it serves eve
 
 It never asks for sudo or a User Account Control approval. When the hosts block needs a change, the projects that need it stay stopped. The log says `the hosts file needs updating, and Nearhost in the background never asks for sudo.`, and `nearhost status` warns `Warning: <project> waits for the hosts file to be updated.`; both give `nearhost hosts update` to run in a terminal. See [nearhost hosts](#nearhost-hosts). On a [networked](https://nearhost.dev/docs/other-devices/turn-it-on.md) core, the project starts anyway and serves its network name, with the refusal as a warning. `nearhost hosts update` clears it without restarting the project.
 
-`--started-by <how>`, left out of `nearhost daemon --help`, records what started it: `foreground`, the default, `detached`, `tui` or `service`. `nearhost -d`, the interface and a service pass it. It is what `nearhost status`, `nearhost doctor` and Nearhost's page report, and it changes how the core is treated. A `service` core exits 0 when another Nearhost runs, and `nearhost update` restarts it through the service manager. A `tui` core is the one the interface may stop when you quit. Pass it by hand only to reproduce how one of those starts behaves.
+`--started-by <how>`, left out of `nearhost daemon --help`, records what started it: `foreground`, the default, `detached`, `tui` or `service`. `nearhost -d`, the interface and a service pass it. `nearhost status`, `nearhost doctor` and Nearhost's page report it, and Nearhost treats each kind of core differently: a `service` core exits 0 when another Nearhost runs, and `nearhost update` restarts it through the service manager. A `tui` core is the one the interface may stop when you quit. Pass it by hand only to reproduce how one of those starts behaves.
 
 Started by a service, it exits 0 with `info [core.already-running] Another Nearhost is already running, so this service start does nothing.` in the log when one runs already, so the service manager sees no failure. Run by hand with one running, it stops as `nearhost up` does.
 
@@ -262,7 +275,9 @@ The `Waiting for your answer` list is left out when nothing waits. With no proje
 
 With networked mode on, a `Network:` line follows the page: `Network: <url> (Let's Encrypt)` or `Network: <url> (local CA)`, with ` (warning: <problem>)` added when something is wrong, or `Network: off (<problem>)` when the core does not serve the network. The project table gets a `NETWORK` column with each project's name on the network. See [Turn on networked mode](https://nearhost.dev/docs/other-devices/turn-it-on.md#check-that-it-works).
 
-Notes go to stderr, so they stay out of a pipe. When a newer release is out, one says `Note: Nearhost <version> is available.`, with the command to update, or, when this copy is already that release, `Note: This copy is <version>; restart Nearhost to run it.`, with the commands to stop and start it. A Nearhost started by `nearhost up` with project names gets `Note: Nearhost serves the projects it was started with and does not reload the config.` At a terminal, the page's address carries the key that lets your browser see the project list and the approvals, so do not paste it where others can read it. Piped, it is plain.
+Notes go to stderr, so they stay out of a pipe. When a newer release is out, one says `Note: Nearhost <version> is available.`, with the command to update, or, when this copy is already that release, `Note: This copy is <version>; restart Nearhost to run it.`, with the commands to stop and start it. A Nearhost started by `nearhost up` with project names gets `Note: Nearhost serves the projects it was started with and does not reload the config.`
+
+At a terminal, the page's address carries the key that lets your browser see the project list and the approvals, so do not paste it where others can read it. Piped, it is plain.
 
 `--json` prints the same as one JSON object:
 
@@ -301,7 +316,11 @@ Or open its interface:
 
 ## nearhost service
 
-`nearhost service install` and `nearhost service uninstall` manage a service that starts the background Nearhost when you log in: a launchd agent on macOS, a systemd user service on Linux and a logon task in Task Scheduler on Windows 11. See [Run Nearhost in the background](https://nearhost.dev/docs/guides/run-in-the-background.md#start-it-at-login) for what each writes and what environment it carries. On a headless Linux machine with no login session, a systemd user service starts at boot only when lingering is on (`loginctl enable-linger`). Nearhost does not turn it on. See [Keep it running](https://nearhost.dev/docs/other-devices/turn-it-on.md#keep-it-running). Where there is no service manager to use, they exit 1 with `Nearhost cannot be a service on this system.`, as services are supported on macOS, on Linux with systemd, and on Windows 11. On Linux when `systemctl --user` does not answer, as in a container, they exit 1 with `This system has no systemd user manager, so Nearhost cannot be a service here.`, and say to run `nearhost -d` from your shell's startup instead.
+`nearhost service install` and `nearhost service uninstall` manage a service that starts the background Nearhost when you log in: a launchd agent on macOS, a systemd user service on Linux and a logon task in Task Scheduler on Windows 11. See [Run Nearhost in the background](https://nearhost.dev/docs/guides/run-in-the-background.md#start-it-at-login) for what each writes and what environment it carries.
+
+On a headless Linux machine with no login session, a systemd user service starts at boot only when lingering is on (`loginctl enable-linger`). Nearhost does not turn it on. See [Keep it running](https://nearhost.dev/docs/other-devices/turn-it-on.md#keep-it-running). Services are supported on macOS, on Linux with systemd and on Windows 11. Elsewhere they exit 1 with `Nearhost cannot be a service on this system.`
+
+On Linux when `systemctl --user` does not answer, as in a container, they exit 1 with `This system has no systemd user manager, so Nearhost cannot be a service here.`, and say to run `nearhost -d` from your shell's startup instead.
 
 ### nearhost service install
 
@@ -442,9 +461,16 @@ Until the rule exists, a networked core waits, shows `waiting for the firewall r
 
 Adds a project. It discovers the routes from the project's files, prints them and saves the project. At a terminal it asks when it needs to: whether to trust the official presets, which suggested presets to enable, which port is the web app, whether to add a server it does not know, and whether to approve hosts, a main name or Docker access that the project's `.nearhostrc` or presets ask for, and loopback ports that its `.nearhostrc` adds. Without a terminal it stops rather than approve them. It starts nothing and changes no file in the project.
 
-Approval asks about each item on its own, as `<item>: approve? [y/N]`. Before it asks about a host or a main name, it says what approving a name does. A no drops that host, loopback port or `docker_clients`, and the add goes on. A refused main name falls back to the `.test` one, and the summary names what was left out. Nearhost asks about a refused item from the `.nearhostrc` again when it next reviews the project. See [Approval](https://nearhost.dev/docs/reference/nearhostrc.md#approval).
+Approval asks about each item on its own, as `<item>: approve? [y/N]`. See [Approval](https://nearhost.dev/docs/reference/nearhostrc.md#approval) for what a no does.
 
-Its last line says whether the Nearhost already running picks the project up. With the interface open, the background Nearhost running, or `nearhost up` with no project named, it says `The running Nearhost picks it up in a moment.` Under `nearhost up` with names, it says to stop `up` and start it again. With nothing running, it says to start it with `nearhost up`. When it cannot tell which kind of Nearhost runs, it says to stop it and start it again if the project does not appear. A project added with `--disabled` is not started: the interface lists it, and the line says `The running Nearhost serves it once it is enabled in the config.`
+Its last line says whether the Nearhost already running picks the project up:
+
+- With the interface open, the background Nearhost running, or `nearhost up` with no project named, it says `The running Nearhost picks it up in a moment.`
+- Under `nearhost up` with names, it says to stop `up` and start it again.
+- With nothing running, it says to start it with `nearhost up`.
+- When it cannot tell which kind of Nearhost runs, it says to stop it and start it again if the project does not appear.
+
+A project added with `--disabled` is not started: the interface lists it, and the line says `The running Nearhost serves it once it is enabled in the config.`
 
 When the interface or the background Nearhost runs, `add` first brings the hosts block up to date, as `nearhost hosts update` does, since that Nearhost never asks for sudo. If that fails, or there is no terminal, it warns `Warning: The running Nearhost serves the project once the hosts file is up to date.`, with the command to run in a terminal: `nearhost hosts update`.
 
@@ -591,7 +617,7 @@ Run as root or administrator, `apply` refuses both flags on macOS and Linux. On 
 
 ## nearhost doctor
 
-Checks the setup and changes nothing, apart from creating `~/.nearhost` on each server for the agents check. It asks the running core what it can reach from where it runs, which a service can differ in from your shell. Each line is `ok`, `warn`, `FAIL` or `info` (a note that needs nothing done), with a fix where there is one, and only a failure makes it exit 1. After the machine checks, it checks each enabled project's files and setup and lists what it finds. See [Project checks](#project-checks). An error there also makes it exit 1. It takes `--https-port`, `--http-port`, `--web-port` and `--no-hosts`, and `--json` prints all of it as one JSON object. See [JSON output](#json-output).
+Checks the setup and changes nothing, apart from creating `~/.nearhost` on each server for the agents check. It asks the running core what it can reach, since a core started by a service can reach different things from your shell. Each line is `ok`, `warn`, `FAIL` or `info` (a note that needs nothing done), with a fix where there is one, and only a failure makes it exit 1. After the machine checks, it checks each enabled project's files and setup and lists what it finds. See [Project checks](#project-checks). An error there also makes it exit 1. It takes `--https-port`, `--http-port`, `--web-port` and `--no-hosts`, and `--json` prints all of it as one JSON object. See [JSON output](#json-output).
 
 `--verbose` adds a `code:` line under each row that did not pass, with the code an error about the same problem has. See [Errors](https://nearhost.dev/docs/reference/errors.md).
 
@@ -673,7 +699,7 @@ A few depend on the project:
 
 - The `nearhostrc.*` findings follow [Approval](https://nearhost.dev/docs/reference/nearhostrc.md#approval) and [When it is read](https://nearhost.dev/docs/reference/nearhostrc.md#when-it-is-read).
 - `routes.unserved-port`, `routes.unserved-host` and `routes.stale-port` are for a project without a `.nearhostrc`. A project with one takes its routes from the file.
-- `routes.not-listening` and the `docker.*` findings are for a project on this machine. `routes.not-listening` is a warning only when Nearhost is running the project, which `nearhost doctor` does not know, so there it is always info.
+- `routes.not-listening` and the `docker.*` findings are for a project on this machine. `routes.not-listening` is a warning only when Nearhost is running the project. `nearhost doctor` cannot tell whether it is, so it always reports it as info.
 - `nearhost doctor` leaves out `hosts.unresolved` for a name the `hosts block` check already names. With `--no-hosts` it is not checked at all.
 - The `docker.*` findings read the Compose file and its override file as Compose does, and name the override when the service is defined there. A Compose file that is not valid YAML is reported as `docker.compose-parse`, and a `COMPOSE_FILE` setting is noted as `docker.compose-file`. See [Discovery](https://nearhost.dev/docs/concepts/discovery.md#what-presets-add).
 - The `docker.*` findings come with the snippet to paste. [Callbacks from Docker containers to a local HTTPS domain](https://nearhost.dev/docs/guides/container-callbacks.md) explains each one.
@@ -812,7 +838,18 @@ After the update, it runs `nearhost version` on the copy your next command start
 
 On Linux, replacing the binary drops its permission to bind ports 80 and 443. After any update, `nearhost update` prints the `setcap` command for the real binary file: the file behind Homebrew's link, or the platform package's binary behind pnpm's shim. It prints nothing when the binary keeps the capability, or when the system lets any user bind port 80. After a shell installer update, the installer prints the command as well.
 
-When a background Nearhost runs, the update restarts it on the new binary, so the update does not leave an old core serving. A core that a service started comes back through the service, and any other as if started by `nearhost -d`, with the same config file and flags. When the restart would close open passthroughs or forwards, it asks `Restart Nearhost now to run <version>? This closes <n> passthroughs for a moment. [Y/n]` first, and `--yes` answers yes. Without a terminal, or on a no, it leaves the core and prints `Note: Nearhost in the background still runs <old>.`, with the commands to restart it when you are ready. After a restart it prints `Restarted Nearhost (pid N); it now runs <version>.` An interface open on that Nearhost closes first, with `The open nearhost window will close; open nearhost again.` On Linux, when the new binary cannot yet bind ports 80 and 443, it leaves the running Nearhost and says to run the `setcap` command first. Nearhost in a terminal, as `nearhost up` runs, is left for you to restart there. A service that runs another copy of `nearhost` is left too, with the command that points it at this one: `nearhost service install`. See [Run Nearhost in the background](https://nearhost.dev/docs/guides/run-in-the-background.md#updating).
+When a background Nearhost runs, the update restarts it on the new binary, so the update does not leave an old core serving.
+
+- A core that a service started comes back through the service, and any other as if started by `nearhost -d`, with the same config file and flags.
+- When the restart would close open passthroughs or forwards, it asks `Restart Nearhost now to run <version>? This closes <n> passthroughs for a moment. [Y/n]` first, and `--yes` answers yes.
+- Without a terminal, or on a no, it leaves the core and prints `Note: Nearhost in the background still runs <old>.`, with the commands to restart it when you are ready.
+- After a restart it prints `Restarted Nearhost (pid N); it now runs <version>.`
+- An interface open on that Nearhost closes first, with `The open nearhost window will close; open nearhost again.`
+- On Linux, when the new binary cannot yet bind ports 80 and 443, it leaves the running Nearhost and says to run the `setcap` command first.
+- Nearhost in a terminal, as `nearhost up` runs, is left for you to restart there.
+- A service that runs another copy of `nearhost` is left too, with the command that points it at this one: `nearhost service install`.
+
+See [Run Nearhost in the background](https://nearhost.dev/docs/guides/run-in-the-background.md#updating).
 
 A release shows on GitHub a few minutes before its files are uploaded. Until this system's file is there, `nearhost update` does not offer that release.
 
@@ -824,7 +861,9 @@ On Windows, `nearhost update` can replace the `nearhost.exe` it runs from. For a
 | `--check`     | Only report. Exits 0 when up to date, 1 when a newer release is out, and 2 when the check failed, with the reason on stderr. |
 | `--next`      | Update to the newest beta, or to the newest release when no beta is newer. Works with `--check` and `--yes`.                 |
 
-With `--next` it looks at betas as well as releases, takes the highest version that has a file for this system, and installs that exact version: `@nearhost/cli@<version>` for npm, pnpm and bun, `@v<version>` for `go install`, `NEARHOST_VERSION=v<version>` for the shell installer, and that version's zip on Windows. Run through `npx`, it tells you to run `npx @nearhost/cli@next`. Betas are not published to Homebrew, so when the newest is a beta, a Homebrew copy installs nothing: it says to run `brew uninstall --cask nearhost`, then install the beta with npm or the shell installer, and to run `nearhost service install` if a service runs Nearhost, and exits 1. When the newest is a release, it runs `brew upgrade` as usual. Once a copy runs a beta, a plain `nearhost update` follows newer betas and then the release, and stays on releases from there.
+With `--next` it looks at betas as well as releases, takes the highest version that has a file for this system, and installs that exact version: `@nearhost/cli@<version>` for npm, pnpm and bun, `@v<version>` for `go install`, `NEARHOST_VERSION=v<version>` for the shell installer, and that version's zip on Windows. Run through `npx`, it tells you to run `npx @nearhost/cli@next`.
+
+Betas are not published to Homebrew, so when the newest is a beta, a Homebrew copy installs nothing: it says to run `brew uninstall --cask nearhost`, then install the beta with npm or the shell installer, and to run `nearhost service install` if a service runs Nearhost, and exits 1. When the newest is a release, it runs `brew upgrade` as usual. Once a copy runs a beta, a plain `nearhost update` follows newer betas and then the release, and stays on releases from there.
 
 With `--check`, up to date prints to stdout, as in `nearhost 0.15.0 is the latest.` A newer release is a note on stderr, `Note: nearhost <new> is available; this is <old>, installed with <how>.`, with the command to update, and the exit status is 1 so that a script can tell. A check that fails prints `Error: Nearhost could not find out whether a newer release is out.`, with the reason under it, such as GitHub not answering.
 

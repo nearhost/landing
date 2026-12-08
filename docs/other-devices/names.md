@@ -6,9 +6,9 @@ Make nearhost.<domain> and your project names resolve on every device, with publ
 
 Every device needs to resolve `nearhost.<domain>` and `*.<domain>` to an address of the machine that runs the core, one the device can reach. Nearhost doesn't run a DNS server and doesn't need a particular one. Pick the setup below that matches your network.
 
-Networked mode is for private networks only. Each setup here points a name at a private address, so keep the core on your LAN or your VPN.
-
 The examples use the domain `lab.example.com` and a core at `192.168.1.20`. Swap in your own. Turn the core on first, as [turning it on](https://nearhost.dev/docs/other-devices/turn-it-on.md) shows.
+
+With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`. Use it with `certificates: ca` and the [Pi-hole or dnsmasq](#pi-hole-or-dnsmasq) or [router DNS](#router-dns) setup. Let's Encrypt can't issue for it.
 
 ## What gets a name
 
@@ -30,7 +30,7 @@ A passthrough gets `p<port>-<origin>.<domain>`. The port is the dev server's por
 
 ### Names that stay out of the hosts file
 
-Names under the domain are never written to the hosts file. DNS answers for them, so every device, and the core's own machine, asks DNS. That's why the setups below matter.
+Names under the domain are never written to the hosts file. DNS answers for them, so every device, and the core's own machine, asks DNS, so each device needs one of the setups below.
 
 The name `nearhost` is taken by the page. A project can't use `nearhost.<domain>`.
 
@@ -53,7 +53,7 @@ In your router's settings, find the rebind protection or DNS rebind option and a
 
 ## Pi-hole or dnsmasq
 
-Use this if you run Pi-hole or dnsmasq and want the names to stay on your network. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca`. Let's Encrypt can't issue for it. Use Pi-hole or dnsmasq for the name.
+Use this if you run Pi-hole or dnsmasq and want the names to stay on your network.
 
 In the dnsmasq config, add one line:
 
@@ -96,7 +96,7 @@ network:
 
 ## Router DNS
 
-Use this if your router lets you add DNS entries. With no domain of your own, use a name under `home.arpa`, which is reserved for home networks, such as `lab.home.arpa`, with `certificates: ca`. Let's Encrypt can't issue for it. Use the router's DNS for the name.
+Use this if your router lets you add DNS entries.
 
 1. Open your router's DNS or local DNS settings.
 2. Add a wildcard entry for `lab.example.com` that points at `192.168.1.20`. Some routers call it a wildcard host, a domain override or a dnsmasq option.

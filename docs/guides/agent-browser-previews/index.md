@@ -14,7 +14,7 @@ New to Nearhost? [Install it](https://nearhost.dev/docs/getting-started/install.
 
 ## 1. Give your agent the skill
 
-This works in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other agents that read skills. Install it where the agent runs. On a server, install it there.
+This works in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other agents that read skills. Install it where the agent runs, which may be the server.
 
 ```sh
 npx skills add nearhost/nearhost -g
@@ -34,7 +34,7 @@ Nearhost shows who is asking and which port:
 Claude Code on mini wants to open port <port> on this laptop (browser preview).
 ```
 
-Press `y`, and the preview opens on your laptop. Once you allow it, the agent gets the laptop address, so the link it gives you works. If that port is in use on the laptop, the prompt says so and the preview opens on another port, and the agent reports the address it got. With no interface open, answer on Nearhost's page, at the link the agent prints.
+Press `y`, and the preview opens on your laptop. The agent gets the laptop address, so the link it gives you works. If that port is in use on the laptop, the prompt says so and the preview opens on another port, and the agent reports the address it got. With no interface open, answer on Nearhost's page, at the link the agent prints.
 
 For Claude Code, choose Always allow to skip the question next time. See [Prompts and Always allow](https://nearhost.dev/docs/coding-agents/prompts-and-always-allow.md).
 
