@@ -31,7 +31,7 @@ export const scenes: Scene[] = [
     title: 'Add this project',
     tag: '/nearhost add',
     caption:
-      'Ask for /nearhost add. Nearhost opens the add form on your laptop, already filled in from the project’s .env and, with presets, its Compose and Vite config, and the agent gets the address once you save it. Away from the laptop, the request waits in the web app.',
+      'Ask for /nearhost add. Nearhost opens the add form on your laptop, filled in from the project’s config, and the agent gets the address once you save it. Away from the laptop, the request waits in the web app.',
     link: { text: 'Add a project from an agent', href: url(guide + 'add-a-project/') },
     prompt: '/nearhost add',
     perChar: 70,
@@ -39,7 +39,7 @@ export const scenes: Scene[] = [
   {
     id: 'codex',
     title: 'Open a browser preview',
-    tag: 'New in 0.10',
+    tag: 'Port forward',
     caption:
       'When an agent on a server starts a preview, such as a brainstorming page, it asks Nearhost to forward that one port. Press y and the preview opens in your browser until the session ends.',
     link: {
@@ -52,7 +52,7 @@ export const scenes: Scene[] = [
   {
     id: 'qwen',
     title: 'Show a plan in your browser',
-    tag: 'New in 0.11',
+    tag: 'Rendered markdown',
     caption:
       'When an agent writes a plan or a spec on a server, it asks Nearhost to show it. Nearhost renders the markdown and opens it in your browser, always as the file is now.',
     link: { text: 'Documents from coding agents', href: url(guide + 'documents/') },
@@ -62,7 +62,7 @@ export const scenes: Scene[] = [
   {
     id: 'elsewhere',
     title: 'Preview another machine',
-    tag: 'New in 0.16',
+    tag: '--on <host>',
     caption:
       'An agent on one server can open an app running on another with --on. Here Claude Code on leto starts preflash on apollo, the Mac with the board set up. Nearhost lists the passthrough under apollo, pinned in the sidebar, so you know where the app is.',
     link: {

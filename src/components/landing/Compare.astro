@@ -39,8 +39,8 @@ import { url } from '../../lib/url';
     <div class="row">
       <h3>VS Code and other editor port forwarding</h3>
       <p>
-        Convenient while the editor window is open. You get <code>localhost:port</code> URLs, so
-        cookies and OAuth settings differ from a named HTTPS origin.
+        Editor forwarding works while the editor window is open. You get <code>localhost:port</code>{' '}
+        URLs, so cookies and OAuth settings differ from a named HTTPS origin.
       </p>
       <p class="diff">
         Nearhost runs in a terminal, independent of any editor, and each project keeps the same
@@ -62,24 +62,24 @@ import { url } from '../../lib/url';
     <div class="row">
       <h3>Tailscale or another VPN or mesh network</h3>
       <p>
-        Makes the machine reachable, which usually means an agent on every machine and a dev server
-        that listens beyond <code>localhost</code>.
+        A VPN makes the machine reachable, which usually means an agent on every machine and a dev
+        server that listens beyond <code>localhost</code>.
       </p>
       <p class="diff">
         Nearhost installs nothing on the server. The dev server keeps listening on{' '}
-        <code>localhost</code> and is reached over SSH.
+        <code>localhost</code> and Nearhost reaches it over SSH.
       </p>
     </div>
     <div class="row">
       <h3>ngrok or another public tunnel service</h3>
       <p>
-        Built for sharing. Your traffic goes through someone else's relay to a public URL, usually
-        behind an account.
+        A tunnel service shares your page: your traffic goes through someone else's relay to a
+        public URL, usually behind an account.
       </p>
       <div class="end">
         <p class="diff">
-          Nearhost has no relay, no account and no public URL. Use a tunnel service when a client
-          needs to see the page.
+          Nearhost keeps the page on your own machines. Use a tunnel service when a client needs to
+          see it.
         </p>
         <a class="more" href={url('/docs/guides/ngrok-assets-on-localhost/')}>
           Fix ngrok assets that point at localhost
