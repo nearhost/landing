@@ -91,7 +91,7 @@ network:
 | `network.allow`        | list    | Client address ranges, as CIDRs. The default is `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10` and `fc00::/7`. A range must be `/8` or narrower for IPv4, and `/7` or narrower for IPv6. |
 | `network.open_locally` | boolean | Whether a networked core also opens links in a browser on its own machine. The default is `false`: links show in the app.                                                                                  |
 
-While `network.domain` is set, a project whose main name or route host is `nearhost.<domain>` is refused with `project "<name>": nearhost.<domain> is Nearhost's own page on the network; choose another name`. That name is Nearhost's own page. The other messages:
+While `network.domain` is set, a project whose main name or route host is `nearhost.<domain>` is refused with `project "<name>": nearhost.<domain> is Nearhost's own page on the network; choose another name`. The other messages:
 
 - `network needs a domain, such as lab.example.com`
 - `network domain "<domain>" must be a real domain you control, not a name that only resolves on this machine`
@@ -107,7 +107,7 @@ While `network.domain` is set, a project whose main name or route host is `nearh
 
 A main name must be lowercase. It cannot be a wildcard pattern, `localhost`, `nearhost.localhost` or an IP address.
 
-A main name that does not end in `.test` is a real domain, so it needs your approval before it goes live. Typing it with `nearhost add --alias` approves it. A name from a `.nearhostrc` that you did not type is asked about in the terminal by `nearhost add`. When a `.nearhostrc` or an agent proposes one later, it waits for you in the interface, and the old name keeps serving until you approve.
+A main name that does not end in `.test` is a real domain, so it needs your approval before it goes live. Typing it with `nearhost add --alias` approves it. `nearhost add` asks in the terminal about a name from a `.nearhostrc` that you did not type. When a `.nearhostrc` or an agent proposes one later, it waits for you in the interface, and the old name keeps serving until you approve.
 
 The hosts file treats the two kinds differently:
 
