@@ -9,7 +9,7 @@
   addEventListener('hashchange', go);
   go();
 });
-</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Errors"/><meta property="og:type" content="article"/><meta property="og:url" content="https://nearhost.dev/docs/reference/errors/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every code Nearhost puts on an error, a warning or a note, and what it means."/><meta property="og:site_name" content="Nearhost"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every code Nearhost puts on an error, a warning or a note, and what it means."/><meta property="og:image" content="https://nearhost.dev/og/docs/reference/errors.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Errors: Nearhost docs"/><meta name="twitter:image" content="https://nearhost.dev/og/docs/reference/errors.png"/><meta name="twitter:image:alt" content="Errors: Nearhost docs"/><link rel="alternate" type="text/markdown" href="https://nearhost.dev/docs/reference/errors.md"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://nearhost.dev/docs/reference/errors/#article","headline":"Errors","description":"Every code Nearhost puts on an error, a warning or a note, and what it means.","url":"https://nearhost.dev/docs/reference/errors/","image":"https://nearhost.dev/og/docs/reference/errors.png","dateModified":"2026-12-08T14:58:41.000Z","inLanguage":"en","author":{"@id":"https://nearhost.dev/#maker"},"publisher":{"@id":"https://nearhost.dev/#organization"},"isPartOf":{"@id":"https://nearhost.dev/#website"},"about":{"@id":"https://nearhost.dev/#software"}},{"@type":"Organization","@id":"https://nearhost.dev/#organization","name":"Nearhost","url":"https://nearhost.dev/","logo":"https://nearhost.dev/logo.png","founder":{"@id":"https://nearhost.dev/#maker"},"sameAs":["https://github.com/nearhost"]},{"@type":"Person","@id":"https://nearhost.dev/#maker","name":"Edward Coleridge Smith","url":"https://github.com/edcs","sameAs":["https://github.com/edcs"]},{"@type":"WebSite","@id":"https://nearhost.dev/#website","name":"Nearhost","url":"https://nearhost.dev/","publisher":{"@id":"https://nearhost.dev/#organization"}}]}</script><script>
+</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Errors"/><meta property="og:type" content="article"/><meta property="og:url" content="https://nearhost.dev/docs/reference/errors/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every code Nearhost puts on an error, a warning or a note, and what it means."/><meta property="og:site_name" content="Nearhost"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every code Nearhost puts on an error, a warning or a note, and what it means."/><meta property="og:image" content="https://nearhost.dev/og/docs/reference/errors.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Errors: Nearhost docs"/><meta name="twitter:image" content="https://nearhost.dev/og/docs/reference/errors.png"/><meta name="twitter:image:alt" content="Errors: Nearhost docs"/><link rel="alternate" type="text/markdown" href="https://nearhost.dev/docs/reference/errors.md"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://nearhost.dev/docs/reference/errors/#article","headline":"Errors","description":"Every code Nearhost puts on an error, a warning or a note, and what it means.","url":"https://nearhost.dev/docs/reference/errors/","image":"https://nearhost.dev/og/docs/reference/errors.png","dateModified":"2026-12-08T15:33:30.000Z","inLanguage":"en","author":{"@id":"https://nearhost.dev/#maker"},"publisher":{"@id":"https://nearhost.dev/#organization"},"isPartOf":{"@id":"https://nearhost.dev/#website"},"about":{"@id":"https://nearhost.dev/#software"}},{"@type":"Organization","@id":"https://nearhost.dev/#organization","name":"Nearhost","url":"https://nearhost.dev/","logo":"https://nearhost.dev/logo.png","founder":{"@id":"https://nearhost.dev/#maker"},"sameAs":["https://github.com/nearhost"]},{"@type":"Person","@id":"https://nearhost.dev/#maker","name":"Edward Coleridge Smith","url":"https://github.com/edcs","sameAs":["https://github.com/edcs"]},{"@type":"WebSite","@id":"https://nearhost.dev/#website","name":"Nearhost","url":"https://nearhost.dev/","publisher":{"@id":"https://nearhost.dev/#organization"}}]}</script><script>
 	window.StarlightThemeProvider = (() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -161,10 +161,10 @@
 <p>The running Nearhost uses a different config file.</p>
 <h3 id="core.other-version"><code>core.other-version</code></h3>
 <p><strong>Warning</strong></p>
-<p>The running Nearhost is another release than this copy.</p>
+<p>The running Nearhost is a different release from this copy.</p>
 <h3 id="core.outdated"><code>core.outdated</code></h3>
 <p><strong>Note</strong></p>
-<p>The running Nearhost is an older release than this copy, and runs it once restarted.</p>
+<p>The running Nearhost is an older release than this copy; a restart runs this copy.</p>
 <h3 id="core.run-dir-failed"><code>core.run-dir-failed</code></h3>
 <p><strong>Error</strong> · status 500</p>
 <p>Nearhost could not create its run directory, which holds its sockets and its lock.</p>
@@ -173,7 +173,7 @@
 <p>Nearhost in the background could not tell whether it runs in the sign-in session, so it may not open links.</p>
 <h3 id="core.ssh-agent-unreachable"><code>core.ssh-agent-unreachable</code></h3>
 <p><strong>Warning</strong></p>
-<p>The SSH agent Nearhost in the background was given does not answer.</p>
+<p>The SSH agent given to Nearhost in the background does not answer.</p>
 <h3 id="core.ssh-agent-unset"><code>core.ssh-agent-unset</code></h3>
 <p><strong>Note</strong></p>
 <p>SSH_AUTH_SOCK is not set for Nearhost in the background, so ssh uses the agent in the SSH config, if any.</p>
@@ -182,7 +182,7 @@
 <p>Nearhost is still starting in the background.</p>
 <h3 id="core.stop-timeout"><code>core.stop-timeout</code></h3>
 <p><strong>Error</strong> · status 504</p>
-<p>Nearhost was asked to stop and had not stopped in time.</p>
+<p>Nearhost did not stop in time after it was asked to.</p>
 <h3 id="core.stopped-while-starting"><code>core.stopped-while-starting</code></h3>
 <p><strong>Error</strong> · status 503</p>
 <p>Nearhost stopped while it was starting in the background.</p>
@@ -196,10 +196,10 @@
 <p>The service must be installed as the user who runs it, not as root.</p>
 <h3 id="service.cannot-bind"><code>service.cannot-bind</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>The service cannot run this copy of nearhost, as it lacks permission to use ports 443 and 80.</p>
+<p>The service cannot run this copy of nearhost, because it lacks permission to use ports 443 and 80.</p>
 <h3 id="service.copy"><code>service.copy</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>This copy of nearhost cannot be run by a service later, such as a one-run copy.</p>
+<p>A service cannot run this copy of nearhost later, for example a one-run copy.</p>
 <h3 id="service.log-folder-missing"><code>service.log-folder-missing</code></h3>
 <p><strong>Warning</strong></p>
 <p>The folder of the service’s log is missing, so the service cannot start again.</p>
@@ -224,13 +224,13 @@
 <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">nearhost</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-d</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="nearhost -d"><div></div></button></div></figure></div>
 <h3 id="service.not-signed-in"><code>service.not-signed-in</code></h3>
 <p><strong>Note</strong></p>
-<p>You are not signed in to Windows, so the service could not start Nearhost, and it was started directly.</p>
+<p>You are not signed in to Windows, so the service could not start Nearhost, and Nearhost started directly instead.</p>
 <h3 id="service.other-copy"><code>service.other-copy</code></h3>
 <p><strong>Warning</strong></p>
-<p>The installed service runs another copy of nearhost than this one.</p>
+<p>The installed service runs a different copy of nearhost from this one.</p>
 <h3 id="service.own-settings"><code>service.own-settings</code></h3>
 <p><strong>Note</strong></p>
-<p>A service is installed, but it runs with its own settings, so Nearhost was started directly with the ones given.</p>
+<p>A service is installed, but it runs with its own settings, so Nearhost started directly with the settings given.</p>
 <h3 id="service.restarting"><code>service.restarting</code></h3>
 <p><strong>Warning</strong></p>
 <p>The service is starting Nearhost again after it stopped.</p>
@@ -242,13 +242,13 @@
 <p>SSH_AUTH_SOCK is not set, so the service uses the agent the login session provides.</p>
 <h3 id="service.start-failed"><code>service.start-failed</code></h3>
 <p><strong>Warning</strong></p>
-<p>Starting Nearhost through its service failed, so it was started directly.</p>
+<p>Starting Nearhost through its service failed, so Nearhost started directly instead.</p>
 <h3 id="service.takes-over"><code>service.takes-over</code></h3>
 <p><strong>Note</strong></p>
-<p>Nearhost runs, started another way, and the installed service takes over at the next login.</p>
+<p>Nearhost is running, started another way; the installed service takes over at the next login.</p>
 <h3 id="service.unreadable"><code>service.unreadable</code></h3>
 <p><strong>Warning</strong></p>
-<p>The installed service’s definition cannot be read, as one edited by hand, so it is removed as it is.</p>
+<p>Nearhost cannot read the installed service’s definition, for example after an edit by hand, so it removes the service without reading it.</p>
 <h3 id="service.unsupported"><code>service.unsupported</code></h3>
 <p><strong>Error</strong> · status 501</p>
 <p>The Nearhost service is not supported on this system.</p>
@@ -268,7 +268,7 @@
 <p>The config file named with –config does not exist yet.</p>
 <h3 id="config.no-home"><code>config.no-home</code></h3>
 <p><strong>Error</strong> · status 500</p>
-<p>Nearhost cannot tell where its files are, as HOME (or XDG_CONFIG_HOME) is not set.</p>
+<p>Nearhost cannot tell where its files are, because HOME (or XDG_CONFIG_HOME) is not set.</p>
 <h3 id="config.pattern-conflict"><code>config.pattern-conflict</code></h3>
 <p><strong>Warning</strong></p>
 <p>A project serves a host under another project’s pattern, and gets its requests.</p>
@@ -279,7 +279,7 @@
 <p>See <a href="/docs/concepts/the-hosts-file/">The hosts file</a>.</p>
 <h3 id="hosts.core-not-told"><code>hosts.core-not-told</code></h3>
 <p><strong>Warning</strong></p>
-<p>The hosts file is updated, but the running Nearhost could not be told.</p>
+<p>The hosts file is updated, but Nearhost could not tell the running core.</p>
 <h3 id="hosts.dns-unchecked"><code>hosts.dns-unchecked</code></h3>
 <p><strong>Note</strong></p>
 <p>Nearhost could not ask DNS directly, so it did not check whether real-domain names resolve elsewhere.</p>
@@ -342,7 +342,7 @@
 <p>sudo, which trusting or untrusting the local CA needs, is not installed.</p>
 <h3 id="trust.not-removed"><code>trust.not-removed</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>The local CA was not removed from a trust store, and running untrust again can finish it.</p>
+<p>Nearhost could not remove the local CA from a trust store; running untrust again can finish it.</p>
 <h3 id="trust.remains"><code>trust.remains</code></h3>
 <p><strong>Error</strong> · status 409</p>
 <p>Something Nearhost cannot change still trusts the local CA.</p>
@@ -353,10 +353,10 @@
 <p>A port could not be forwarded to or from a server.</p>
 <h3 id="forward.reconnecting"><code>forward.reconnecting</code></h3>
 <p><strong>Warning</strong></p>
-<p>A forwarded port is being connected again, and serves nothing until it is.</p>
+<p>Nearhost is reconnecting a forwarded port, which serves nothing until it is back.</p>
 <h3 id="passthrough.closed"><code>passthrough.closed</code></h3>
 <p><strong>Warning</strong></p>
-<p>Nearhost closed a port it had opened for a coding agent, as the server or the port went away.</p>
+<p>Nearhost closed a port it had opened for a coding agent, because the server or the port went away.</p>
 <h3 id="ssh.agent-missing"><code>ssh.agent-missing</code></h3>
 <p><strong>Note</strong></p>
 <p>The OpenSSH Authentication Agent is not installed on Windows.</p>
@@ -374,10 +374,10 @@
 <p>A server shows a different host key from the one known_hosts holds for it, and Nearhost never replaces a known key.</p>
 <h3 id="ssh.host-key-unknown"><code>ssh.host-key-unknown</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>A server’s host key is not in known_hosts yet, so ssh does not log in to it until the key is trusted.</p>
+<p>A server’s host key is not in known_hosts yet, so ssh does not log in to it until you trust the key.</p>
 <h3 id="ssh.key-install-failed"><code>ssh.key-install-failed</code></h3>
 <p><strong>Error</strong> · status 502</p>
-<p>The SSH key could not be added to the account’s authorized_keys on a server.</p>
+<p>Nearhost could not add the SSH key to the account’s authorized_keys on a server.</p>
 <h3 id="ssh.not-found"><code>ssh.not-found</code></h3>
 <p><strong>Error</strong> · status 503</p>
 <p>ssh cannot be run, from this shell’s PATH or that of Nearhost in the background, so Nearhost cannot reach servers.</p>
@@ -430,7 +430,7 @@
 <p>Nearhost could not start accepting requests from new Docker networks.</p>
 <h3 id="docker.unreachable"><code>docker.unreachable</code></h3>
 <p><strong>Warning</strong></p>
-<p>Docker did not answer, so requests from containers are not accepted yet.</p>
+<p>Docker did not answer, so Nearhost does not accept requests from containers yet.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="updates">Updates</h2><a class="sl-anchor-link" href="#updates"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Updates”</span></a></div>
 <p>See <a href="/docs/reference/cli/#nearhost-update">nearhost update</a>.</p>
 <h3 id="update.available"><code>update.available</code></h3>
@@ -453,10 +453,10 @@
 <p>An address in the log is too long to show, so a click does not open it.</p>
 <h3 id="interface.answer-not-saved"><code>interface.answer-not-saved</code></h3>
 <p><strong>Warning</strong></p>
-<p>The quit box’s answer could not be saved, so it asks again next time.</p>
+<p>The interface could not save the quit box’s answer, so it asks again next time.</p>
 <h3 id="interface.change-ignored"><code>interface.change-ignored</code></h3>
 <p><strong>Warning</strong></p>
-<p>A change to the config file could not be applied and was ignored.</p>
+<p>Nearhost could not apply a change to the config file, so it ignored the change.</p>
 <h3 id="interface.copy-failed"><code>interface.copy-failed</code></h3>
 <p><strong>Warning</strong></p>
 <p>The system’s clipboard tool failed on a copy; the terminal may still have copied it.</p>
@@ -475,16 +475,16 @@
 <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">nearhost</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">up</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="nearhost up"><div></div></button></div></figure></div>
 <h3 id="interface.nothing-to-copy"><code>interface.nothing-to-copy</code></h3>
 <p><strong>Warning</strong></p>
-<p>What the interface was asked to copy has nothing it can copy.</p>
+<p>The item the interface was asked to copy holds no text to copy.</p>
 <h3 id="interface.open-failed"><code>interface.open-failed</code></h3>
 <p><strong>Warning</strong></p>
 <p>The interface could not open a link in the browser.</p>
 <h3 id="interface.password-cancelled"><code>interface.password-cancelled</code></h3>
 <p><strong>Error</strong> · status 403</p>
-<p>The password was cancelled, so what needed it was not done.</p>
+<p>You cancelled the password, so Nearhost did not do what needed it.</p>
 <h3 id="interface.prompt-declined"><code>interface.prompt-declined</code></h3>
 <p><strong>Error</strong> · status 403</p>
-<p>The Windows prompt was declined, so what needed it was not done.</p>
+<p>You declined the Windows prompt, so Nearhost did not do what needed it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="adding-and-exporting-projects">Adding and exporting projects</h2><a class="sl-anchor-link" href="#adding-and-exporting-projects"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Adding and exporting projects”</span></a></div>
 <p>See <a href="/docs/getting-started/add-a-project/">Add a project</a>.</p>
 <h3 id="add.alias-taken"><code>add.alias-taken</code></h3>
@@ -522,19 +522,19 @@
 <p>A project on a server was given a relative path, which Nearhost cannot find there.</p>
 <h3 id="add.server-changed"><code>add.server-changed</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>The server was added meanwhile and is reached another way, so nothing was saved.</p>
+<p>The server was added in the meantime with a different way to reach it, so nothing was saved.</p>
 <h3 id="add.unknown-server"><code>add.unknown-server</code></h3>
 <p><strong>Error</strong> · status 404</p>
 <p>The server named is not in the config.</p>
 <h3 id="discovery.incomplete"><code>discovery.incomplete</code></h3>
 <p><strong>Warning</strong></p>
-<p>Something discovery reads, such as a preset or a project file, could not be read, so it went on without it.</p>
+<p>Discovery could not read a file it uses, such as a preset or a project file, and went on without it.</p>
 <h3 id="export.changed"><code>export.changed</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>The project changed while it was exported, so the file written is not approved.</p>
+<p>The project changed during the export, so the written file is not approved.</p>
 <h3 id="export.exists"><code>export.exists</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>The project already has a .nearhostrc, and export does not replace one unasked.</p>
+<p>The project already has a .nearhostrc, and export replaces one only when asked.</p>
 <h3 id="export.no-project"><code>export.no-project</code></h3>
 <p><strong>Error</strong> · status 404</p>
 <p>No Nearhost project contains the folder, or none has the name given.</p>
@@ -652,7 +652,7 @@
 <p>A passthrough of this machine’s own port was asked for on a core that is not networked.</p>
 <h3 id="agent.nearhostrc-unread"><code>agent.nearhostrc-unread</code></h3>
 <p><strong>Error</strong> · status 422</p>
-<p>A project’s .nearhostrc could not be taken into account when an agent asked to reload it.</p>
+<p>Nearhost could not take a project’s .nearhostrc into account when an agent asked it to reload.</p>
 <h3 id="agent.no-page"><code>agent.no-page</code></h3>
 <p><strong>Error</strong> · status 409</p>
 <p>Nearhost’s page is not served, so it cannot show an agent’s document.</p>
@@ -667,7 +667,7 @@
 <p>The agent API has no call at the path asked for, or this Nearhost does not have that call.</p>
 <h3 id="agent.no-token"><code>agent.no-token</code></h3>
 <p><strong>Error</strong> · status 401</p>
-<p>A request to the agent API’s loopback port came without its token, as from an older copy of the skill.</p>
+<p>A request to the agent API’s loopback port came without its token, for example from an older copy of the skill.</p>
 <h3 id="agent.not-a-directory"><code>agent.not-a-directory</code></h3>
 <p><strong>Error</strong> · status 404</p>
 <p>The directory an agent asked the doctor about is not there.</p>
@@ -682,7 +682,7 @@
 <p>A passthrough’s forward could not be opened or closed.</p>
 <h3 id="agent.port-held"><code>agent.port-held</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>Another agent or session has the port passed through, or waiting for approval.</p>
+<p>Another agent or session already has the port passed through, or has a request for it waiting for approval.</p>
 <h3 id="agent.refused"><code>agent.refused</code></h3>
 <p><strong>Error</strong> · status 429</p>
 <p>The user said No to a request of the same kind from the agent’s machine moments ago, so this one is refused for now.</p>
@@ -697,22 +697,22 @@
 <p>The token an agent sent was revoked or never existed.</p>
 <h3 id="agent.too-many-passthroughs"><code>agent.too-many-passthroughs</code></h3>
 <p><strong>Error</strong> · status 429</p>
-<p>The agent’s server has as many passthroughs open as it may.</p>
+<p>The agent’s server has reached its limit of open passthroughs.</p>
 <h3 id="agent.too-many-waiting"><code>agent.too-many-waiting</code></h3>
 <p><strong>Error</strong> · status 429</p>
-<p>The agent’s machine has as many requests waiting for the user as it may.</p>
+<p>The agent’s machine has reached its limit of requests waiting for the user.</p>
 <h3 id="agents.allow-not-saved"><code>agents.allow-not-saved</code></h3>
 <p><strong>Error</strong> · status 500</p>
-<p>A request was answered, but its Always allow could not be saved, so the agent is asked again next time.</p>
+<p>A request was answered, but Nearhost could not save its Always allow, so it asks again next time.</p>
 <h3 id="agents.approval-waiting"><code>agents.approval-waiting</code></h3>
 <p><strong>Note</strong></p>
 <p>A coding agent asks for something that waits for approval in the interface.</p>
 <h3 id="agents.grants-off"><code>agents.grants-off</code></h3>
 <p><strong>Error</strong> · status 503</p>
-<p>Grants cannot be read or changed, as the grants file cannot be read or Nearhost does not serve coding agents in this run.</p>
+<p>Nearhost cannot read or change grants, because the grants file cannot be read or Nearhost does not serve coding agents in this run.</p>
 <h3 id="agents.grants-pruned"><code>agents.grants-pruned</code></h3>
 <p><strong>Note</strong></p>
-<p>Grants of projects that are gone were removed.</p>
+<p>Nearhost removed grants for projects that are gone.</p>
 <h3 id="agents.not-ready"><code>agents.not-ready</code></h3>
 <p><strong>Error</strong> · status 503</p>
 <p>Coding agents on a server cannot reach Nearhost yet.</p>
@@ -735,7 +735,7 @@
 <p>The document’s folder kept changing while Nearhost checked it.</p>
 <h3 id="documents.method-not-allowed"><code>documents.method-not-allowed</code></h3>
 <p><strong>Error</strong> · status 405</p>
-<p>The document server was asked with a method it does not take.</p>
+<p>A request used a method the document server does not take.</p>
 <h3 id="documents.missing"><code>documents.missing</code></h3>
 <p><strong>Error</strong> · status 404</p>
 <p>The document asked for is not there any more.</p>
@@ -758,7 +758,7 @@
 <p>See <a href="/docs/guides/show-nearhost-in-herdr/">Show Nearhost in Herdr</a>.</p>
 <h3 id="herdr.changed"><code>herdr.changed</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>Files in the Herdr panel were changed by hand since Nearhost installed it.</p>
+<p>Someone changed files in the Herdr panel by hand after Nearhost installed it.</p>
 <h3 id="herdr.check-failed"><code>herdr.check-failed</code></h3>
 <p><strong>Warning</strong></p>
 <p>Herdr’s own check of the installed panel failed, so Herdr may not show it.</p>
@@ -784,19 +784,19 @@
 <p>See <a href="/docs/guides/run-in-the-background/#nearhosts-page">Nearhost’s page</a>.</p>
 <h3 id="page.render-failed"><code>page.render-failed</code></h3>
 <p><strong>Error</strong> · status 500</p>
-<p>Nearhost’s page could not be drawn.</p>
+<p>Nearhost could not draw its page.</p>
 <h3 id="proxy.api-sign-in"><code>proxy.api-sign-in</code></h3>
 <p><strong>Error</strong> · status 401</p>
-<p>Nearhost’s API was asked for by a browser with neither the page’s cookie nor a paired device’s.</p>
+<p>A browser asked for Nearhost’s API without the page’s cookie or a paired device’s.</p>
 <h3 id="proxy.api-write-refused"><code>proxy.api-write-refused</code></h3>
 <p><strong>Error</strong> · status 403</p>
-<p>A change through Nearhost’s API lacked the page’s origin, its token or a JSON body, so it was refused.</p>
+<p>Nearhost’s API refused a change that lacked the page’s origin, its token or a JSON body.</p>
 <h3 id="proxy.app-not-answering"><code>proxy.app-not-answering</code></h3>
 <p><strong>Error</strong> · status 502</p>
 <p>Nothing answered on the port a project’s app listens on.</p>
 <h3 id="proxy.forbidden"><code>proxy.forbidden</code></h3>
 <p><strong>Error</strong> · status 403</p>
-<p>A request to Nearhost’s page was refused.</p>
+<p>Nearhost’s page refused a request.</p>
 <h3 id="proxy.forward-reconnecting"><code>proxy.forward-reconnecting</code></h3>
 <p><strong>Error</strong> · status 502</p>
 <p>The forward to a project’s server is down while Nearhost reconnects it.</p>
@@ -805,7 +805,7 @@
 <p>Nearhost’s page must be opened from this machine first, to get its cookie.</p>
 <h3 id="proxy.method-not-allowed"><code>proxy.method-not-allowed</code></h3>
 <p><strong>Error</strong> · status 405</p>
-<p>A path of Nearhost’s page was asked with a method it does not take.</p>
+<p>A request used a method that path of Nearhost’s page does not take.</p>
 <h3 id="proxy.not-found"><code>proxy.not-found</code></h3>
 <p><strong>Error</strong> · status 404</p>
 <p>Nearhost’s page at a project’s domain has nothing at the path asked for.</p>
@@ -842,7 +842,7 @@
 <p>Networked mode is on, but Nearhost does not serve to the network yet, so no device could reach it.</p>
 <h3 id="network.off"><code>network.off</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>Something was asked that needs networked mode, and the config does not turn it on.</p>
+<p>A request needs networked mode, and the config does not turn it on.</p>
 <h3 id="pair.bad-target"><code>pair.bad-target</code></h3>
 <p><strong>Error</strong> · status 400</p>
 <p>A device asked to be signed in to an address outside the network domain.</p>
@@ -856,7 +856,7 @@
 <p>The link that signs a paired device in to a site has been used or has expired.</p>
 <h3 id="pair.needed"><code>pair.needed</code></h3>
 <p><strong>Error</strong> · status 401</p>
-<p>A site on the network domain was asked for by a device that is not paired.</p>
+<p>A device that is not paired asked for a site on the network domain.</p>
 <h3 id="pair.too-many-tries"><code>pair.too-many-tries</code></h3>
 <p><strong>Error</strong> · status 429</p>
 <p>A device made too many wrong attempts to pair or sign in, so it must wait.</p>
@@ -875,13 +875,13 @@
 <p>A folder to list or to work out a project from cannot be read, for instance because its permissions do not let Nearhost in.</p>
 <h3 id="setup.host-clash"><code>setup.host-clash</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>A project was to be saved serving a host another enabled project serves.</p>
+<p>A project to save would serve a host that another enabled project serves.</p>
 <h3 id="setup.invalid"><code>setup.invalid</code></h3>
 <p><strong>Error</strong> · status 422</p>
 <p>A server or project to save has a value the config does not take.</p>
 <h3 id="setup.key-exists"><code>setup.key-exists</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>An SSH key was to be made where a key file already is.</p>
+<p>Nearhost was asked to make an SSH key where a key file already exists.</p>
 <h3 id="setup.key-has-passphrase"><code>setup.key-has-passphrase</code></h3>
 <p><strong>Error</strong> · status 409</p>
 <p>Every SSH key Nearhost could install on a server has a passphrase, and no ssh agent holds one, so Nearhost in the background could not log in with it.</p>
@@ -890,7 +890,7 @@
 <p>The machine Nearhost runs on, local, cannot be removed as a server.</p>
 <h3 id="setup.name-taken"><code>setup.name-taken</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>A server or project was to be saved with a name another already has.</p>
+<p>Another server or project already has the name to save under.</p>
 <h3 id="setup.needs-approval"><code>setup.needs-approval</code></h3>
 <p><strong>Error</strong> · status 409</p>
 <p>A project’s .nearhostrc asks for something the user has not approved, so the project was not saved.</p>
@@ -899,10 +899,10 @@
 <p>A server is reached through a jump host or a proxy command, so Nearhost cannot check its host key or sign in to it with a password.</p>
 <h3 id="setup.port-clash"><code>setup.port-clash</code></h3>
 <p><strong>Error</strong> · status 409</p>
-<p>A project was to be saved forwarding a loopback port another enabled project forwards.</p>
+<p>A project to save would forward a loopback port that another enabled project forwards.</p>
 <h3 id="setup.proposal-ended"><code>setup.proposal-ended</code></h3>
 <p><strong>Warning</strong></p>
-<p>A project was saved for an agent’s proposal that was no longer waiting, so the agent was not told.</p>
+<p>Nearhost saved a project for an agent’s proposal that had stopped waiting, so the agent never heard back.</p>
 <h3 id="setup.rate-limited"><code>setup.rate-limited</code></h3>
 <p><strong>Error</strong> · status 429</p>
 <p>A device made too many requests to Nearhost’s API in a short time, so it must wait.</p>
@@ -912,7 +912,7 @@
 <p>A request to the control API is not what the route takes.</p>
 <h3 id="control.method-not-allowed"><code>control.method-not-allowed</code></h3>
 <p><strong>Error</strong> · status 405</p>
-<p>A route of the control API was asked with a method it does not take.</p>
+<p>A request used a method its control API route does not take.</p>
 <h3 id="control.no-route"><code>control.no-route</code></h3>
 <p><strong>Error</strong> · status 404</p>
 <p>The control API has no route at the path asked for; the running Nearhost may be an older release.</p>
@@ -925,4 +925,4 @@
 <h3 id="control.unimplemented"><code>control.unimplemented</code></h3>
 <p><strong>Error</strong> · status 501</p>
 <p>The running Nearhost cannot do what was asked yet.</p>
-</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/nearhost/landing/edit/main/src/content/docs/docs/reference/errors.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-08T14:58:41.000Z">Dec 8, 2026</time></p></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/docs/reference/advisories/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Advisories</span></span></a><a href="/docs/troubleshooting/troubleshooting/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Troubleshooting</span></span></a></div></footer><footer class="footer astro-ocqibz2a"><div class="inner astro-ocqibz2a"><div class="brand astro-ocqibz2a"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" class="mark astro-4pt2nqzy"><path d="M13 17l15 15-15 15" fill="none" stroke="var(--nh-mark-chevron)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="astro-4pt2nqzy"></path><circle cx="46" cy="44" r="7.5" fill="var(--nh-mark-dot)" class="astro-4pt2nqzy"></circle></svg><span class="astro-ocqibz2a">nearhost · <span data-version class="astro-ocqibz2a">v0.18.0</span> · MIT licence</span></div><div class="links astro-ocqibz2a"><a href="/docs/getting-started/introduction/" class="astro-ocqibz2a">Docs</a><a href="/docs/changelog/" class="astro-ocqibz2a">Changelog</a><a href="https://github.com/nearhost/nearhost" class="astro-ocqibz2a">GitHub</a><a href="https://github.com/nearhost/nearhost/releases" class="astro-ocqibz2a">Releases</a><a href="https://snyk.io/" class="astro-ocqibz2a">Security by Snyk</a></div></div></footer></div></div></main></div></div></div></div></body></html>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/nearhost/landing/edit/main/src/content/docs/docs/reference/errors.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-08T15:33:30.000Z">Dec 8, 2026</time></p></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/docs/reference/advisories/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Advisories</span></span></a><a href="/docs/troubleshooting/troubleshooting/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Troubleshooting</span></span></a></div></footer><footer class="footer astro-ocqibz2a"><div class="inner astro-ocqibz2a"><div class="brand astro-ocqibz2a"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" class="mark astro-4pt2nqzy"><path d="M13 17l15 15-15 15" fill="none" stroke="var(--nh-mark-chevron)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="astro-4pt2nqzy"></path><circle cx="46" cy="44" r="7.5" fill="var(--nh-mark-dot)" class="astro-4pt2nqzy"></circle></svg><span class="astro-ocqibz2a">nearhost · <span data-version class="astro-ocqibz2a">v0.18.0</span> · MIT licence</span></div><div class="links astro-ocqibz2a"><a href="/docs/getting-started/introduction/" class="astro-ocqibz2a">Docs</a><a href="/docs/changelog/" class="astro-ocqibz2a">Changelog</a><a href="https://github.com/nearhost/nearhost" class="astro-ocqibz2a">GitHub</a><a href="https://github.com/nearhost/nearhost/releases" class="astro-ocqibz2a">Releases</a><a href="https://snyk.io/" class="astro-ocqibz2a">Security by Snyk</a></div></div></footer></div></div></main></div></div></div></div></body></html>
