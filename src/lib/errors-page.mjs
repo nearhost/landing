@@ -81,6 +81,11 @@ export const sections = [
     see: '[Documents](/docs/coding-agents/documents/)',
   },
   {
+    label: 'The Herdr panel',
+    areas: ['herdr'],
+    see: '[Show Nearhost in Herdr](/docs/guides/show-nearhost-in-herdr/)',
+  },
+  {
     label: "Nearhost's page",
     areas: ['page', 'proxy'],
     see: "[Nearhost's page](/docs/guides/run-in-the-background/#nearhosts-page)",
