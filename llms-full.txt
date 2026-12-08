@@ -855,16 +855,16 @@ With no app or interface open on any of them, the script exits with status 4 and
 ```text
 Nearhost answers here from 2 machines, and no app or interface is open on either. Ask the user which to use:
 1. dev (the laptop, over SSH): NEARHOST_SOCKET=/home/dev/.nearhost/k3f9q2.sock
-2. mini (this machine, networked, for a paired device such as an iPad): NEARHOST_SOCKET=/home/dev/.nearhost/m7x2p4.sock
+2. mini (this machine, networked, for a paired device such as a tablet): NEARHOST_SOCKET=/home/dev/.nearhost/m7x2p4.sock
 ```
 
-With three or more it says `any`. The last part of each line says what the machine is: `the laptop, over SSH`, `this machine, networked, for a paired device such as an iPad`, or `this machine`.
+With three or more it says `any`. The last part of each line says what the machine is: `the laptop, over SSH`, `this machine, networked, for a paired device such as a tablet`, or `this machine`.
 
 The agent asks you which to use. You can answer two ways:
 
 * Open Nearhost’s app or page on the one you mean. The agent runs the command again.
 
-* Name the machine. The agent runs `use` with the path after `NEARHOST_SOCKET=`, which keeps that Nearhost for the rest of the session:
+* Name the machine. The agent runs `use` with the path after `NEARHOST_SOCKET=`, which keeps that Nearhost, as an absolute path, for the rest of the session:
 
   ```sh
   nearhost.sh use /home/dev/.nearhost/m7x2p4.sock
@@ -878,7 +878,9 @@ Without a session, `use` says to set `NEARHOST_SOCKET=<path>` on each run instea
 
 ### Follow-ups go to the same core
 
-A `wait`, or any other command that takes an id, goes to the Nearhost that knows the id. A request you approved on one stays with it, even after you open the app on another.
+A `wait`, or any other command that takes an id, goes to the Nearhost that knows the id. A request you approved on one stays with it, even after you open the app on another. After a `use` choice, a follow-up on an id the chosen Nearhost doesn’t know also tries the other Nearhosts.
+
+The choice ends with the session. A session you resume runs `use` again.
 
 ## Windows laptops
 
@@ -6300,7 +6302,7 @@ docdemo  stopped  https://docdemo.test  project "docdemo"'s hosts are not resolv
 
 `nearhost status` also warns `Warning: docdemo waits for the hosts file to be updated.`, and the core’s log has the same refusal with `Fix: nearhost hosts update` under it. Run `nearhost hosts update` in a terminal. It asks for your password through `sudo` (on Windows, for your approval in a User Account Control prompt), brings the block up to date for every enabled project, and tells the core, which starts the projects that were waiting. `nearhost add` does the same at its end, and so does the interface, with its password box.
 
-On a [networked](/docs/other-devices/turn-it-on/) core, the project starts anyway and serves its network name. It carries the same text as a warning, whose first step is `nearhost hosts update` in a terminal. Running it clears the warning without restarting the project.
+On a [networked](/docs/other-devices/turn-it-on/) core, the project starts anyway and serves its network name. It carries the same text as a warning, whose first step is `nearhost hosts update` in a terminal. Running it clears the warning without restarting the project. In the terminal app, such a project keeps its running dot, and its state reads `running !` in amber (a narrow sidebar shows an amber `!`).
 
 Most starts need no change: the hosts file is only changed when a project’s names are new, so a service that starts at login finds the block right after the first time.
 
@@ -6794,6 +6796,14 @@ Nearhost asks Let’s Encrypt for a certificate for `*.<domain>` over the DNS ch
    DNS provider token:
    Saved the DNS token.
    ```
+
+You can also pipe it in, which keeps it out of your shell history:
+
+```sh
+printenv CF_DNS_TOKEN | nearhost network token
+```
+
+With `acme`, `nearhost pair` has no profile step, and Nearhost serves no profile over HTTP. The device already trusts the certificate.
 
 Nearhost reads the token from the `dns-token` file in its data folder first, then from the `NEARHOST_DNS_TOKEN` environment variable. To remove the file, run `nearhost network token --clear`.
 
