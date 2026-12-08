@@ -177,13 +177,13 @@ The running Nearhost uses a different config file.
 
 **Warning**
 
-The running Nearhost is another release than this copy.
+The running Nearhost is a different release from this copy.
 
 <h3 id="core.outdated"><code>core.outdated</code></h3>
 
 **Note**
 
-The running Nearhost is an older release than this copy, and runs it once restarted.
+The running Nearhost is an older release than this copy; a restart runs this copy.
 
 <h3 id="core.run-dir-failed"><code>core.run-dir-failed</code></h3>
 
@@ -201,7 +201,7 @@ Nearhost in the background could not tell whether it runs in the sign-in session
 
 **Warning**
 
-The SSH agent Nearhost in the background was given does not answer.
+The SSH agent given to Nearhost in the background does not answer.
 
 <h3 id="core.ssh-agent-unset"><code>core.ssh-agent-unset</code></h3>
 
@@ -219,7 +219,7 @@ Nearhost is still starting in the background.
 
 **Error** · status 504
 
-Nearhost was asked to stop and had not stopped in time.
+Nearhost did not stop in time after it was asked to.
 
 <h3 id="core.stopped-while-starting"><code>core.stopped-while-starting</code></h3>
 
@@ -247,13 +247,13 @@ The service must be installed as the user who runs it, not as root.
 
 **Error** · status 409
 
-The service cannot run this copy of nearhost, as it lacks permission to use ports 443 and 80.
+The service cannot run this copy of nearhost, because it lacks permission to use ports 443 and 80.
 
 <h3 id="service.copy"><code>service.copy</code></h3>
 
 **Error** · status 409
 
-This copy of nearhost cannot be run by a service later, such as a one-run copy.
+A service cannot run this copy of nearhost later, for example a one-run copy.
 
 <h3 id="service.log-folder-missing"><code>service.log-folder-missing</code></h3>
 
@@ -307,19 +307,19 @@ nearhost -d
 
 **Note**
 
-You are not signed in to Windows, so the service could not start Nearhost, and it was started directly.
+You are not signed in to Windows, so the service could not start Nearhost, and Nearhost started directly instead.
 
 <h3 id="service.other-copy"><code>service.other-copy</code></h3>
 
 **Warning**
 
-The installed service runs another copy of nearhost than this one.
+The installed service runs a different copy of nearhost from this one.
 
 <h3 id="service.own-settings"><code>service.own-settings</code></h3>
 
 **Note**
 
-A service is installed, but it runs with its own settings, so Nearhost was started directly with the ones given.
+A service is installed, but it runs with its own settings, so Nearhost started directly with the settings given.
 
 <h3 id="service.restarting"><code>service.restarting</code></h3>
 
@@ -343,19 +343,19 @@ SSH_AUTH_SOCK is not set, so the service uses the agent the login session provid
 
 **Warning**
 
-Starting Nearhost through its service failed, so it was started directly.
+Starting Nearhost through its service failed, so Nearhost started directly instead.
 
 <h3 id="service.takes-over"><code>service.takes-over</code></h3>
 
 **Note**
 
-Nearhost runs, started another way, and the installed service takes over at the next login.
+Nearhost is running, started another way; the installed service takes over at the next login.
 
 <h3 id="service.unreadable"><code>service.unreadable</code></h3>
 
 **Warning**
 
-The installed service's definition cannot be read, as one edited by hand, so it is removed as it is.
+Nearhost cannot read the installed service's definition, for example after an edit by hand, so it removes the service without reading it.
 
 <h3 id="service.unsupported"><code>service.unsupported</code></h3>
 
@@ -395,7 +395,7 @@ The config file named with --config does not exist yet.
 
 **Error** · status 500
 
-Nearhost cannot tell where its files are, as HOME (or XDG_CONFIG_HOME) is not set.
+Nearhost cannot tell where its files are, because HOME (or XDG_CONFIG_HOME) is not set.
 
 <h3 id="config.pattern-conflict"><code>config.pattern-conflict</code></h3>
 
@@ -417,7 +417,7 @@ See [The hosts file](/docs/concepts/the-hosts-file/).
 
 **Warning**
 
-The hosts file is updated, but the running Nearhost could not be told.
+The hosts file is updated, but Nearhost could not tell the running core.
 
 <h3 id="hosts.dns-unchecked"><code>hosts.dns-unchecked</code></h3>
 
@@ -547,7 +547,7 @@ sudo, which trusting or untrusting the local CA needs, is not installed.
 
 **Error** · status 409
 
-The local CA was not removed from a trust store, and running untrust again can finish it.
+Nearhost could not remove the local CA from a trust store; running untrust again can finish it.
 
 <h3 id="trust.remains"><code>trust.remains</code></h3>
 
@@ -569,13 +569,13 @@ A port could not be forwarded to or from a server.
 
 **Warning**
 
-A forwarded port is being connected again, and serves nothing until it is.
+Nearhost is reconnecting a forwarded port, which serves nothing until it is back.
 
 <h3 id="passthrough.closed"><code>passthrough.closed</code></h3>
 
 **Warning**
 
-Nearhost closed a port it had opened for a coding agent, as the server or the port went away.
+Nearhost closed a port it had opened for a coding agent, because the server or the port went away.
 
 <h3 id="ssh.agent-missing"><code>ssh.agent-missing</code></h3>
 
@@ -611,13 +611,13 @@ A server shows a different host key from the one known_hosts holds for it, and N
 
 **Error** · status 409
 
-A server's host key is not in known_hosts yet, so ssh does not log in to it until the key is trusted.
+A server's host key is not in known_hosts yet, so ssh does not log in to it until you trust the key.
 
 <h3 id="ssh.key-install-failed"><code>ssh.key-install-failed</code></h3>
 
 **Error** · status 502
 
-The SSH key could not be added to the account's authorized_keys on a server.
+Nearhost could not add the SSH key to the account's authorized_keys on a server.
 
 <h3 id="ssh.not-found"><code>ssh.not-found</code></h3>
 
@@ -723,7 +723,7 @@ Nearhost could not start accepting requests from new Docker networks.
 
 **Warning**
 
-Docker did not answer, so requests from containers are not accepted yet.
+Docker did not answer, so Nearhost does not accept requests from containers yet.
 
 ## Updates
 
@@ -771,13 +771,13 @@ An address in the log is too long to show, so a click does not open it.
 
 **Warning**
 
-The quit box's answer could not be saved, so it asks again next time.
+The interface could not save the quit box's answer, so it asks again next time.
 
 <h3 id="interface.change-ignored"><code>interface.change-ignored</code></h3>
 
 **Warning**
 
-A change to the config file could not be applied and was ignored.
+Nearhost could not apply a change to the config file, so it ignored the change.
 
 <h3 id="interface.copy-failed"><code>interface.copy-failed</code></h3>
 
@@ -819,7 +819,7 @@ nearhost up
 
 **Warning**
 
-What the interface was asked to copy has nothing it can copy.
+The item the interface was asked to copy holds no text to copy.
 
 <h3 id="interface.open-failed"><code>interface.open-failed</code></h3>
 
@@ -831,13 +831,13 @@ The interface could not open a link in the browser.
 
 **Error** · status 403
 
-The password was cancelled, so what needed it was not done.
+You cancelled the password, so Nearhost did not do what needed it.
 
 <h3 id="interface.prompt-declined"><code>interface.prompt-declined</code></h3>
 
 **Error** · status 403
 
-The Windows prompt was declined, so what needed it was not done.
+You declined the Windows prompt, so Nearhost did not do what needed it.
 
 ## Adding and exporting projects
 
@@ -913,7 +913,7 @@ A project on a server was given a relative path, which Nearhost cannot find ther
 
 **Error** · status 409
 
-The server was added meanwhile and is reached another way, so nothing was saved.
+The server was added in the meantime with a different way to reach it, so nothing was saved.
 
 <h3 id="add.unknown-server"><code>add.unknown-server</code></h3>
 
@@ -925,19 +925,19 @@ The server named is not in the config.
 
 **Warning**
 
-Something discovery reads, such as a preset or a project file, could not be read, so it went on without it.
+Discovery could not read a file it uses, such as a preset or a project file, and went on without it.
 
 <h3 id="export.changed"><code>export.changed</code></h3>
 
 **Error** · status 409
 
-The project changed while it was exported, so the file written is not approved.
+The project changed during the export, so the written file is not approved.
 
 <h3 id="export.exists"><code>export.exists</code></h3>
 
 **Error** · status 409
 
-The project already has a .nearhostrc, and export does not replace one unasked.
+The project already has a .nearhostrc, and export replaces one only when asked.
 
 <h3 id="export.no-project"><code>export.no-project</code></h3>
 
@@ -1173,7 +1173,7 @@ A passthrough of this machine's own port was asked for on a core that is not net
 
 **Error** · status 422
 
-A project's .nearhostrc could not be taken into account when an agent asked to reload it.
+Nearhost could not take a project's .nearhostrc into account when an agent asked it to reload.
 
 <h3 id="agent.no-page"><code>agent.no-page</code></h3>
 
@@ -1203,7 +1203,7 @@ The agent API has no call at the path asked for, or this Nearhost does not have 
 
 **Error** · status 401
 
-A request to the agent API's loopback port came without its token, as from an older copy of the skill.
+A request to the agent API's loopback port came without its token, for example from an older copy of the skill.
 
 <h3 id="agent.not-a-directory"><code>agent.not-a-directory</code></h3>
 
@@ -1233,7 +1233,7 @@ A passthrough's forward could not be opened or closed.
 
 **Error** · status 409
 
-Another agent or session has the port passed through, or waiting for approval.
+Another agent or session already has the port passed through, or has a request for it waiting for approval.
 
 <h3 id="agent.refused"><code>agent.refused</code></h3>
 
@@ -1263,19 +1263,19 @@ The token an agent sent was revoked or never existed.
 
 **Error** · status 429
 
-The agent's server has as many passthroughs open as it may.
+The agent's server has reached its limit of open passthroughs.
 
 <h3 id="agent.too-many-waiting"><code>agent.too-many-waiting</code></h3>
 
 **Error** · status 429
 
-The agent's machine has as many requests waiting for the user as it may.
+The agent's machine has reached its limit of requests waiting for the user.
 
 <h3 id="agents.allow-not-saved"><code>agents.allow-not-saved</code></h3>
 
 **Error** · status 500
 
-A request was answered, but its Always allow could not be saved, so the agent is asked again next time.
+A request was answered, but Nearhost could not save its Always allow, so it asks again next time.
 
 <h3 id="agents.approval-waiting"><code>agents.approval-waiting</code></h3>
 
@@ -1287,13 +1287,13 @@ A coding agent asks for something that waits for approval in the interface.
 
 **Error** · status 503
 
-Grants cannot be read or changed, as the grants file cannot be read or Nearhost does not serve coding agents in this run.
+Nearhost cannot read or change grants, because the grants file cannot be read or Nearhost does not serve coding agents in this run.
 
 <h3 id="agents.grants-pruned"><code>agents.grants-pruned</code></h3>
 
 **Note**
 
-Grants of projects that are gone were removed.
+Nearhost removed grants for projects that are gone.
 
 <h3 id="agents.not-ready"><code>agents.not-ready</code></h3>
 
@@ -1339,7 +1339,7 @@ The document's folder kept changing while Nearhost checked it.
 
 **Error** · status 405
 
-The document server was asked with a method it does not take.
+A request used a method the document server does not take.
 
 <h3 id="documents.missing"><code>documents.missing</code></h3>
 
@@ -1385,7 +1385,7 @@ See [Show Nearhost in Herdr](/docs/guides/show-nearhost-in-herdr/).
 
 **Error** · status 409
 
-Files in the Herdr panel were changed by hand since Nearhost installed it.
+Someone changed files in the Herdr panel by hand after Nearhost installed it.
 
 <h3 id="herdr.check-failed"><code>herdr.check-failed</code></h3>
 
@@ -1437,19 +1437,19 @@ See [Nearhost's page](/docs/guides/run-in-the-background/#nearhosts-page).
 
 **Error** · status 500
 
-Nearhost's page could not be drawn.
+Nearhost could not draw its page.
 
 <h3 id="proxy.api-sign-in"><code>proxy.api-sign-in</code></h3>
 
 **Error** · status 401
 
-Nearhost's API was asked for by a browser with neither the page's cookie nor a paired device's.
+A browser asked for Nearhost's API without the page's cookie or a paired device's.
 
 <h3 id="proxy.api-write-refused"><code>proxy.api-write-refused</code></h3>
 
 **Error** · status 403
 
-A change through Nearhost's API lacked the page's origin, its token or a JSON body, so it was refused.
+Nearhost's API refused a change that lacked the page's origin, its token or a JSON body.
 
 <h3 id="proxy.app-not-answering"><code>proxy.app-not-answering</code></h3>
 
@@ -1461,7 +1461,7 @@ Nothing answered on the port a project's app listens on.
 
 **Error** · status 403
 
-A request to Nearhost's page was refused.
+Nearhost's page refused a request.
 
 <h3 id="proxy.forward-reconnecting"><code>proxy.forward-reconnecting</code></h3>
 
@@ -1479,7 +1479,7 @@ Nearhost's page must be opened from this machine first, to get its cookie.
 
 **Error** · status 405
 
-A path of Nearhost's page was asked with a method it does not take.
+A request used a method that path of Nearhost's page does not take.
 
 <h3 id="proxy.not-found"><code>proxy.not-found</code></h3>
 
@@ -1553,7 +1553,7 @@ Networked mode is on, but Nearhost does not serve to the network yet, so no devi
 
 **Error** · status 409
 
-Something was asked that needs networked mode, and the config does not turn it on.
+A request needs networked mode, and the config does not turn it on.
 
 <h3 id="pair.bad-target"><code>pair.bad-target</code></h3>
 
@@ -1583,7 +1583,7 @@ The link that signs a paired device in to a site has been used or has expired.
 
 **Error** · status 401
 
-A site on the network domain was asked for by a device that is not paired.
+A device that is not paired asked for a site on the network domain.
 
 <h3 id="pair.too-many-tries"><code>pair.too-many-tries</code></h3>
 
@@ -1621,7 +1621,7 @@ A folder to list or to work out a project from cannot be read, for instance beca
 
 **Error** · status 409
 
-A project was to be saved serving a host another enabled project serves.
+A project to save would serve a host that another enabled project serves.
 
 <h3 id="setup.invalid"><code>setup.invalid</code></h3>
 
@@ -1633,7 +1633,7 @@ A server or project to save has a value the config does not take.
 
 **Error** · status 409
 
-An SSH key was to be made where a key file already is.
+Nearhost was asked to make an SSH key where a key file already exists.
 
 <h3 id="setup.key-has-passphrase"><code>setup.key-has-passphrase</code></h3>
 
@@ -1651,7 +1651,7 @@ The machine Nearhost runs on, local, cannot be removed as a server.
 
 **Error** · status 409
 
-A server or project was to be saved with a name another already has.
+Another server or project already has the name to save under.
 
 <h3 id="setup.needs-approval"><code>setup.needs-approval</code></h3>
 
@@ -1669,13 +1669,13 @@ A server is reached through a jump host or a proxy command, so Nearhost cannot c
 
 **Error** · status 409
 
-A project was to be saved forwarding a loopback port another enabled project forwards.
+A project to save would forward a loopback port that another enabled project forwards.
 
 <h3 id="setup.proposal-ended"><code>setup.proposal-ended</code></h3>
 
 **Warning**
 
-A project was saved for an agent's proposal that was no longer waiting, so the agent was not told.
+Nearhost saved a project for an agent's proposal that had stopped waiting, so the agent never heard back.
 
 <h3 id="setup.rate-limited"><code>setup.rate-limited</code></h3>
 
@@ -1695,7 +1695,7 @@ A request to the control API is not what the route takes.
 
 **Error** · status 405
 
-A route of the control API was asked with a method it does not take.
+A request used a method its control API route does not take.
 
 <h3 id="control.no-route"><code>control.no-route</code></h3>
 
