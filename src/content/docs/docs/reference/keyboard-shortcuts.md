@@ -7,17 +7,27 @@ sidebar:
 
 The footer always shows the keys that work where you are. When the window is narrow it leaves some out and shows `? more`, and `?` lists them all.
 
-Mouse and keyboard both work. Click a sidebar row to select it, click a footer action to run it, and scroll the log with the wheel.
+Mouse and keyboard both work. Anything you can do with a key you can also do with a click.
 
 ## Mouse
 
-Nearhost takes the mouse for those clicks, so it selects text and opens links itself:
+| Action               | Effect                                                                                                                                                                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Click a key          | Runs it, as pressing it would. That works for any key shown in a footer, a box or the `?` help. In a pair such as `↑↓`, each key can be clicked on its own.                                                                                                                                        |
+| Click a row          | Selects it. That works for sidebar rows, a project's routes, the passthroughs and documents rows, a server's always allowed rows, the entries of the full-screen log and every list in a form. Clicking a route, passthrough, document or always allowed row moves into those rows, as `tab` does. |
+| Click `‹` or `›`     | On the selected route of a form, changes its role, as `←` and `→` do.                                                                                                                                                                                                                              |
+| Click a text field   | Puts the cursor where you click. That includes the filter.                                                                                                                                                                                                                                         |
+| Double-click a row   | Opens it: collapses or expands a server, opens a passthrough or a document, opens a request in the full-screen log, or picks an item in a form's list. Rows that have nothing to open are just selected.                                                                                           |
+| Wheel                | Over the sidebar or a form's list, moves the selection. Over a log, scrolls it.                                                                                                                                                                                                                    |
+| Drag                 | Selects text within the panel or box where the drag starts, and copies it when you let go. A toast at the bottom right says what was copied.                                                                                                                                                       |
+| Double-click on text | Copies the word under the pointer.                                                                                                                                                                                                                                                                 |
+| Click an address     | Opens an `http` or `https` address in your browser, whether it is a link or written in a log line.                                                                                                                                                                                                 |
 
-| Action           | Effect                                                                                                                                       |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Drag             | Selects text within the panel or box where the drag starts, and copies it when you let go. A toast at the bottom right says what was copied. |
-| Double-click     | Copies the word under the pointer.                                                                                                           |
-| Click an address | Opens an `http` or `https` address in your browser, whether it is a link or written in a log line.                                           |
+A double-click never starts or stops a project, changes a route or saves anything, so a stray one is safe. Those happen only when you click their key, such as `enter start` in the footer. Clicking a key twice in quick succession presses it once.
+
+While a box or form is open, only its own keys, rows and fields answer the mouse. Clicks behind it do nothing. Clicks on an alert's text do nothing either, so a stray click cannot close it, but its keys can be clicked.
+
+Clicks on keys, rows and fields everywhere need Nearhost 0.18.0 or later. Earlier versions answer a click only on sidebar rows, the main screen's footer keys and the quit box's buttons.
 
 Copies made with a key or the mouse, adds, saves and removals are confirmed in a toast for two seconds and written to the log too, and so are warnings and notes. An action of yours that fails opens an alert box instead, with what went wrong, why and how to fix it, and writes it to the log as well. A problem that arrives on its own, such as a project failing in the background, never opens the alert: it shows in a toast and stays under problems on Home. Copies go to the clipboard through the terminal, over OSC 52, and through `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, or the Windows clipboard on Windows, so they work in terminals without OSC 52 too. In most terminals, holding Shift hands the mouse back to the terminal for its own selection and links. In Ghostty, Shift+Cmd+click opens a link the terminal's way. Needs Nearhost 0.8.0 or later.
 
