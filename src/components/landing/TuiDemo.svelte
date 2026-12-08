@@ -812,7 +812,20 @@
         ['esc', 'clear filter'],
         ['drag', 'copy text'],
         ['2click', 'copy a word'],
+        ['2click', 'open a row'],
         ['click', 'open an address'],
+        ['wheel', 'scroll or move'],
+      ],
+    },
+    {
+      title: 'nearhost',
+      keys: [
+        ['n', 'add project'],
+        ['p', 'review request'],
+        ['A', 'always allow'],
+        ['l', 'full-screen log'],
+        ['?', 'close help'],
+        ['q', 'quit'],
       ],
     },
     {
@@ -841,18 +854,19 @@
         ['x', 'revoke or remove'],
       ],
     },
-    {
-      title: 'nearhost',
-      keys: [
-        ['n', 'add project'],
-        ['p', 'review request'],
-        ['A', 'always allow'],
-        ['l', 'full-screen log'],
-        ['?', 'close help'],
-        ['q', 'quit'],
-      ],
-    },
   ];
+
+  // The help's lines that say what the mouse does: they are not keys, so a
+  // click on one does nothing.
+  const MOUSE = new Set(['drag', '2click', 'click', 'wheel']);
+
+  // keyParts splits a key as drawn into the keys a click can press: each
+  // glyph of ↑↓ and ←→, and each side of a slash, which stays unclickable.
+  function keyParts(k: string): string[] {
+    if (k === '↑↓' || k === '←→') return [...k];
+    if (k.length > 1 && k.includes('/')) return k.split(/(\/)/);
+    return [k];
+  }
 
   // Actions.
 
@@ -1777,17 +1791,64 @@
       enter: 'Enter',
       esc: 'Escape',
       tab: 'Tab',
+      'shift+tab': 'Tab',
       space: ' ',
-      '↑↓': 'ArrowDown',
-      'j/k': 'ArrowDown',
+      '↑': 'ArrowUp',
+      '↓': 'ArrowDown',
+      '←': 'ArrowLeft',
+      '→': 'ArrowRight',
+      pgup: 'PageUp',
+      pgdn: 'PageDown',
     };
-    key(new KeyboardEvent('keydown', { key: keys[k] ?? k }));
+    key(new KeyboardEvent('keydown', { key: keys[k] ?? k, shiftKey: k === 'shift+tab' }));
+  }
+
+  // The wheel over the sidebar moves the selection a row a notch, as ↑ and
+  // ↓ would, while the terminal has the keys. A trackpad sends many small
+  // steps, so they add up to a notch first, and an event moves one row at most.
+  let wheelSum = 0;
+  function sideWheel(node: HTMLElement) {
+    const on = (ev: WheelEvent) => {
+      if (!focused || form || logView || quitBox || confirmBox || filtering) return;
+      ev.preventDefault();
+      wheelSum += ev.deltaY;
+      if (Math.abs(wheelSum) < 30) return;
+      footerClick(wheelSum > 0 ? '↓' : '↑');
+      wheelSum = 0;
+    };
+    node.addEventListener('wheel', on, { passive: false });
+    return () => node.removeEventListener('wheel', on);
   }
 
   function clickRow(r: Row) {
     if (form || logView || quitBox || confirmBox) return;
     term?.focus();
     selectRow(r.key);
+  }
+
+  function dblclickRow(r: Row) {
+    if (form || logView || quitBox || confirmBox || r.kind !== 'server') return;
+    collapsed[r.name] = !collapsed[r.name];
+  }
+
+  // A click on a project's route moves into its routes with that one
+  // selected, as tab and the arrows would. It never changes the route.
+  function clickRoute(i: number) {
+    if (form || logView || quitBox || confirmBox || filtering || !selProject) return;
+    term?.focus();
+    routeFocus = true;
+    routeRow = i;
+  }
+
+  // A click on a passthrough or document moves into those rows with it
+  // selected. A second click on the selected one opens it, as o does.
+  function clickAgentRow(i: number, double: boolean) {
+    if (form || logView || quitBox || confirmBox || filtering) return;
+    term?.focus();
+    const again = passFocus && passRow === i;
+    passFocus = true;
+    passRow = i;
+    if (double && again) passKey('o');
   }
 
   // Traffic: running projects get requests now and then.
@@ -2076,7 +2137,7 @@
           <div class="hr row"></div>
 
           <div class="body">
-            <nav class="side" aria-label="Projects and servers">
+            <nav class="side" aria-label="Projects and servers" {@attach sideWheel}>
               {#if filtering || query}
                 <div class="l">
                   {' '}<span class="b">/</span>
@@ -2088,7 +2149,13 @@
               {/if}
               {#each rows.filter((x) => x.kind !== 'passthroughs' && x.kind !== 'documents') as r (r.key)}
                 {@const on = r.key === sel}
-                <button type="button" class="f rowbtn" class:sel={on} onclick={() => clickRow(r)}>
+                <button
+                  type="button"
+                  class="f rowbtn"
+                  class:sel={on}
+                  onclick={() => clickRow(r)}
+                  ondblclick={() => dblclickRow(r)}
+                >
                   {#if r.kind === 'home'}
                     <span
                       ><span class="b">{on ? '▌' : ' '}</span><span class:s={on}>home</span></span
@@ -2197,10 +2264,12 @@
                 {#each p.routes as r, i (r.port)}
                   {#if !(fold && r.role === 'ignore')}
                     {@const [dot, tone] = routeDot(p, r)}
+                    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (the keys are the terminal's) -->
                     <div
-                      class="l routes"
+                      class="l routes clickable"
                       class:d={r.role === 'ignore'}
                       class:sel={routeFocus && i === routeRow}
+                      onclick={() => clickRoute(i)}
                     >
                       <span class="b">{routeFocus && i === routeRow ? '▌' : ' '}</span><span
                         class="c8">{r.port}</span
@@ -2288,10 +2357,19 @@
                 {#each agentRows as r, i (r.id)}
                   {@const on = passFocus && i === passRow}
                   {#if i}<div class="l"></div>{/if}
-                  <div class="l">
-                    <span class="b">{on ? '▌' : ' '}</span> <span class:sel={on}>{r.first}</span>
+                  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (the keys are the terminal's) -->
+                  <div
+                    class="clickable"
+                    onclick={() => clickAgentRow(i, false)}
+                    ondblclick={() => clickAgentRow(i, true)}
+                  >
+                    <div class="l">
+                      <span class="b">{on ? '▌' : ' '}</span> <span class:sel={on}>{r.first}</span>
+                    </div>
+                    <div class="l">
+                      {'  '}<span class="d" class:sel={on}>{'  '}{r.detail}</span>
+                    </div>
                   </div>
-                  <div class="l">{'  '}<span class="d" class:sel={on}>{'  '}{r.detail}</span></div>
                 {/each}
                 {@render panelLog('log', sel, true)}
               {:else}
@@ -2368,9 +2446,13 @@
                 <div class="l s">{g.title}</div>
                 {#each g.keys as [k, label] (k + label)}
                   <div class="l">
-                    <span class="b k" class:kw={k.length > 6}>{k}</span><span class="d"
-                      >{label}</span
-                    >
+                    <span class="b k" class:kw={k.length > 6}
+                      >{#if MOUSE.has(k)}{k}{:else}{#each keyParts(k) as part, j (j)}{#if part === '/'}/{:else}<button
+                              type="button"
+                              class="keybtn"
+                              onclick={() => footerClick(part)}>{part}</button
+                            >{/if}{/each}{/if}</span
+                    ><span class="d">{label}</span>
                   </div>
                 {/each}
               </div>
@@ -2386,11 +2468,17 @@
               {:else}
                 {#each footer as it, i (it.key + it.label)}{#if it.key === '…'}<span class="d"
                       >{' '}…</span
-                    >{:else}{#if i}<span class="d sep">{' · '}</span>{/if}<button
-                      type="button"
-                      onclick={() => footerClick(it.key)}
-                      ><span class="b">{it.key}</span> <span class="d">{it.label}</span></button
-                    >{/if}{/each}
+                    >{:else}{#if i}<span class="d sep">{' · '}</span
+                      >{/if}{#if keyParts(it.key).length > 1}<span
+                        >{#each keyParts(it.key) as part, j (j)}{#if part === '/'}<span class="b"
+                              >/</span
+                            >{:else}<button type="button" onclick={() => footerClick(part)}
+                              ><span class="b">{part}</span></button
+                            >{/if}{/each}
+                        <span class="d">{it.label}</span></span
+                      >{:else}<button type="button" onclick={() => footerClick(it.key)}
+                        ><span class="b">{it.key}</span> <span class="d">{it.label}</span></button
+                      >{/if}{/if}{/each}
               {/if}
             </span>
             <span class="d ctx">{footerContext}{' '}</span>
@@ -2877,6 +2965,16 @@
   }
   .rowbtn:hover:not(.sel) {
     background: #19171c;
+  }
+  /* Rows in the panel that a click selects, as the sidebar's rows. */
+  .clickable {
+    cursor: pointer;
+  }
+  .clickable:hover:not(.sel) {
+    background: #19171c;
+  }
+  .keybtn:hover {
+    color: var(--text);
   }
   .advice {
     display: flex;
