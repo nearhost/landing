@@ -81,7 +81,7 @@ With Go:
 go install github.com/nearhost/nearhost/cmd/nearhost@latest
 ```
 
-Nearhost needs Go 1.27.4 or later, the version the release binaries are built with. Go 1.21 to 1.27.3 downloads it first, unless `GOTOOLCHAIN` forbids it (some distributions' Go packages set it to `local`). Then install Go 1.27.4 or later yourself.
+Nearhost needs Go 1.27.4 or later, the version the release binaries are built with. Go 1.21 to 1.27.3 downloads 1.27.4 first. If `GOTOOLCHAIN` forbids that (some distributions' Go packages set it to `local`), install Go 1.27.4 or later yourself.
 
 A copy built this way reports its release version, rather than `dev`, so `nearhost update` can tell whether it updated.
 
@@ -103,11 +103,11 @@ The shell and PowerShell installers check the archive against the release's `che
 gh attestation verify <file> --repo nearhost/nearhost
 ```
 
-Each archive comes with a software bill of materials, `<archive>.sbom.json`, listing the modules it was built from. The attestation covers the archives, their SBOMs and `checksums.txt`. From Nearhost 0.8.0.
+From Nearhost 0.8.0, each archive comes with a software bill of materials, `<archive>.sbom.json`, listing the modules it was built from. The attestation covers the archives, their SBOMs and `checksums.txt`.
 
-The macOS binaries are signed with a Developer ID certificate and notarised by Apple, so Gatekeeper runs them however you download them. A copy downloaded in a browser may need an internet connection the first time it runs, while macOS checks the notarisation with Apple. From Nearhost 0.9.0.
+From Nearhost 0.9.0, the macOS binaries are signed with a Developer ID certificate and notarised by Apple, so Gatekeeper runs them however you download them. A copy downloaded in a browser may need an internet connection the first time it runs, while macOS checks the notarisation with Apple.
 
-The Windows binaries are code signed, with ECS Software Consulting Ltd. as the publisher, so Smart App Control runs them. From Nearhost 0.16.0. See [Code signing](#code-signing) below.
+From Nearhost 0.16.0, the Windows binaries are code signed, with ECS Software Consulting Ltd. as the publisher, so Smart App Control runs them. See [Code signing](#code-signing) below.
 
 ## Updating
 
@@ -133,7 +133,9 @@ Nearhost serves HTTPS on 443 and redirects 80. A normal user cannot bind those p
 sudo setcap cap_net_bind_service=+ep "$(command -v nearhost)"
 ```
 
-Run it again after each upgrade, because replacing the binary clears the capability. After any update, `nearhost update` prints the command, naming the real binary file, even for Homebrew, npm, pnpm and bun installs. It prints nothing when the binary still has the capability, or when the system lets any user bind port 80. The shell installer prints it as it installs, also when `nearhost update` runs it. Run from a downloaded copy at a terminal, rather than through `curl | sh`, the installer asks whether to run it, and only uses `sudo` if you say yes.
+Run it again after each upgrade, because replacing the binary clears the capability.
+
+After any update, `nearhost update` prints the command, naming the real binary file, even for Homebrew, npm, pnpm and bun installs. It prints nothing when the binary still has the capability, or when the system lets any user bind port 80. The shell installer prints it as it installs, also when `nearhost update` runs it. If you run a downloaded copy of the installer at a terminal, rather than through `curl | sh`, it asks whether to run it, and only uses `sudo` if you say yes.
 
 `nearhost up` stops with the same command when it cannot bind port 80 or 443 for want of the capability, and says `Do not run nearhost with sudo.` So does `nearhost service install`, which refuses a copy without the capability. See [nearhost up](/docs/reference/cli/#nearhost-up). Running Nearhost with `sudo` leaves files owned by root in your config and data folders.
 
@@ -145,7 +147,7 @@ Installed from npm, `command -v nearhost` finds the Node launcher rather than th
 nearhost trust
 ```
 
-This adds the Nearhost Local CA to the system trust store and asks for your password through `sudo`, which must be in `/usr/bin`, `/bin`, `/usr/local/bin` or `/run/wrappers/bin` and owned by root, from Nearhost 0.8.0. It uses your distribution's own tool:
+This adds the Nearhost Local CA to the system trust store and asks for your password through `sudo`. From Nearhost 0.8.0, that `sudo` must be owned by root and in `/usr/bin`, `/bin`, `/usr/local/bin` or `/run/wrappers/bin`. It uses your distribution's own tool:
 
 | Distribution   | Command it runs           |
 | -------------- | ------------------------- |
@@ -198,7 +200,7 @@ Earlier releases are not signed. Where Smart App Control is on, Windows blocks t
 
 Nearhost uses the OpenSSH client that ships with Windows 11, `ssh.exe`, and your `~/.ssh/config`, as on macOS and Linux. If `ssh` is missing, add OpenSSH Client in Settings > System > Optional features. `nearhost doctor` reports the version, and warns about one older than the 9.5 that Windows 11 ships.
 
-Nearhost runs the first `ssh` on your `PATH`. Git for Windows puts its own ssh there, which reads another config and agent, so forwards can fail in ways that are hard to follow. `nearhost doctor` warns, under `ssh vendor`, when the `ssh` it finds is not in `%SystemRoot%\System32\OpenSSH` or `%ProgramFiles%\OpenSSH`, and gives its path. Put `%SystemRoot%\System32\OpenSSH` first on your `PATH`.
+Nearhost runs the first `ssh` on your `PATH`. Git for Windows puts its own ssh there, which reads another config and agent, so forwards can fail with keys or hosts that work in Windows' own ssh. `nearhost doctor` warns, under `ssh vendor`, when the `ssh` it finds is not in `%SystemRoot%\System32\OpenSSH` or `%ProgramFiles%\OpenSSH`, and gives its path. Put `%SystemRoot%\System32\OpenSSH` first on your `PATH`.
 
 Windows' `ssh.exe` cannot share one connection, so Nearhost logs in once for the server, once for each forward and once for each file it reads over SFTP. A key that needs a touch or an approval at each login asks once for each forward, and again for each forward every time the server reconnects. See [SSH transport](/docs/concepts/ssh-transport/#on-windows).
 
