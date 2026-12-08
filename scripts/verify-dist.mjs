@@ -252,7 +252,7 @@ if (existsSync(index)) {
     'scene selectors must not name an agent',
   );
   check(
-    decode(agents).includes('Nothing is added, forwarded or opened until you say yes in Nearhost.'),
+    decode(agents).includes('Nearhost adds, forwards and opens nothing until you say yes.'),
     'agents facts copy changed',
   );
   check(
@@ -265,7 +265,7 @@ if (existsSync(index)) {
   const tabCount = [...agents.matchAll(/role="tab"/g)].length;
   check(tabCount === 4, `the agent gallery must have exactly 4 scene tabs, found ${tabCount}`);
   check(
-    ['Preview another machine', 'New in 0.16', '--on apollo'].every((text) =>
+    ['Preview another machine', '--on <host>', '--on apollo'].every((text) =>
       decode(agents).includes(text),
     ),
     'the previews-from-another-machine scene is missing',
