@@ -95,6 +95,7 @@ Start with [Introduction](https://nearhost.dev/docs/getting-started/introduction
 - [Review Claude Code's plans in your browser](https://nearhost.dev/docs/guides/review-claude-code-plans.md): Have Claude Code on a server show a plan or spec it wrote as a page in your laptop's browser, after you allow it in Nearhost.
 - [Open a coding agent's localhost preview in your browser](https://nearhost.dev/docs/guides/agent-browser-previews.md): Open the dev server or page a coding agent on a server is running in your own browser while it works, after you allow it in Nearhost.
 - [Claude Code shows a localhost URL you can't open](https://nearhost.dev/docs/guides/claude-code-localhost-url.md): Why the localhost address Claude Code prints shows nothing on your laptop when it runs on a server over SSH, and how to open that port with ssh -L or with Nearhost.
+- [Show Nearhost in Herdr](https://nearhost.dev/docs/guides/show-nearhost-in-herdr.md): Install Nearhost's panel for the Herdr desktop app, to see your servers, projects, documents and log beside your terminals, and answer agents' requests from there.
 
 ## Changelog
 
