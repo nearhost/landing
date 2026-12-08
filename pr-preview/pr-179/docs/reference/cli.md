@@ -331,6 +331,43 @@ Stops the Nearhost that the service started, and removes the service. A Nearhost
 | `No Nearhost service is installed.`                                                                      | There was none. It exits 0.                                    |
 | `Warning: The Nearhost service cannot be read, so it is removed as it is.`, on stderr, with why under it | The definition was edited by hand. It is removed all the same. |
 
+## nearhost herdr
+
+`nearhost herdr install`, `nearhost herdr status` and `nearhost herdr uninstall` manage Nearhost's panel for the [Herdr](https://herdr.dev) desktop app, in Herdr's mods folder: `$HERDR_APP_HOME/mods/nearhost` when `HERDR_APP_HOME` is an absolute path, else `~/.config/herdr-app/mods/nearhost`. See [Show Nearhost in Herdr](https://nearhost.dev/pr-preview/pr-179/docs/guides/show-nearhost-in-herdr.md). Nearhost records the Herdr folder it installed into in `herdr.json`, beside `config.yaml`, and `status`, `uninstall` and the update when Nearhost starts use that folder. On Windows each of them exits 1 with `The Herdr panel isn't supported on Windows yet.` and changes nothing.
+
+### nearhost herdr install
+
+Writes the panel that comes with this copy of `nearhost`, or brings an installed one up to date. Each file is replaced whole, and a file an older panel had and this one doesn't is removed; any other file in the folder is left alone.
+
+| Flag      | Effect                                                                                         |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| `--force` | Replace a panel whose files were changed by hand, or a `nearhost` mod Nearhost didn't install. |
+
+| It prints                                                                     | When                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Installed the Herdr panel <version> in <folder>.`, then how to open it       | It wrote the panel. When `herdr-app` is on `PATH` and its check of the panel fails, `Warning: Herdr's check of the panel failed, so Herdr may not show it.` follows on stderr, with the check's output. It still exits 0. |
+| `Error: Herdr's folder <path> isn't there.`                                   | Herdr isn't installed, or hasn't been opened yet. It exits 1.                                                                                                                                                             |
+| `Error: The Herdr panel was changed by hand: <files>.`                        | Files differ from what Nearhost wrote. It exits 1; `--force` replaces them.                                                                                                                                               |
+| `Error: <folder> wasn't installed by Nearhost.`                               | The folder has no record of a Nearhost install. It exits 1; `--force` writes the panel into it.                                                                                                                           |
+| `The Herdr panel at <folder> is a linked clone, so Nearhost leaves it alone.` | The folder is a link, such as a clone of nearhost/herdr. It exits 0, with or without `--force`.                                                                                                                           |
+
+### nearhost herdr status
+
+Prints one line, `Herdr panel:` and then one of:
+
+| It says                                                                   | When                                                       |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `not installed: run nearhost herdr install`                               | There is no panel.                                         |
+| `<version>, up to date, in <folder>`                                      | The installed panel is the one this `nearhost` comes with. |
+| `<version>, <newer> comes with this Nearhost: run nearhost herdr install` | The installed panel is another version.                    |
+| `<version>, changed by hand: <files>`                                     | Files differ from what Nearhost wrote.                     |
+| `a linked clone at <target>`                                              | The folder is a link.                                      |
+| `not installed by Nearhost, in <folder>`                                  | The folder has no record of a Nearhost install.            |
+
+### nearhost herdr uninstall
+
+Removes the panel's folder and `herdr.json`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn't install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
+
 ## nearhost pair
 
 Pairs a device, such as a tablet, with the running Nearhost, which must have [networked mode](https://nearhost.dev/pr-preview/pr-179/docs/other-devices/turn-it-on.md) on. With `certificates: ca`, it first prints the address of the certificate profile (plain HTTP, because the device doesn't trust the certificate yet), a QR code for it and the fingerprint to check. It then prints the address to open on the device and a code to type on the page, then waits until a device uses one of them. See [Pair a device](https://nearhost.dev/pr-preview/pr-179/docs/other-devices/pairing.md).

@@ -4,10 +4,11 @@
 
 ## 0.18.0 (8 December 2026)
 
-Nearhost's terminal app now works fully with the mouse. You can click every key, row, button and text field, and scroll lists with the wheel.
+Nearhost now has a panel for the Herdr desktop app, and its terminal app works fully with the mouse: you can click every key, row, button and text field, and scroll lists with the wheel.
 
 ### New
 
+- `nearhost herdr install` adds Nearhost's panel to the Herdr desktop app. The panel shows your projects, servers and agent requests beside your terminals, with the log docked at the bottom, and you can start, stop, reconnect and open things from it. Nearhost brings the panel up to date when it starts, and `nearhost herdr status` and `nearhost herdr uninstall` check and remove it. See [Show Nearhost in Herdr](https://nearhost.dev/docs/guides/show-nearhost-in-herdr/).
 - Click any key shown in a footer, a box, the help sheet or the log view to press it. A double-click or a quick run of clicks presses it only once, so you can't stop a project and start it again by accident.
 - Click a server, project or pinned row in the sidebar to select it. Double-click a server to collapse or expand it. The wheel over the sidebar moves the selection a row at a time.
 - The add-server and add-project forms work with the mouse. Click to select a host, server, suggestion or route, and double-click to choose where that's safe. Answers that save config still need their key.

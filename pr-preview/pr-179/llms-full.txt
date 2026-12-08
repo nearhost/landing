@@ -2155,6 +2155,43 @@ Stops the Nearhost that the service started, and removes the service. A Nearhost
 | `No Nearhost service is installed.`                                                                      | There was none. It exits 0.                                    |
 | `Warning: The Nearhost service cannot be read, so it is removed as it is.`, on stderr, with why under it | The definition was edited by hand. It is removed all the same. |
 
+## nearhost herdr
+
+`nearhost herdr install`, `nearhost herdr status` and `nearhost herdr uninstall` manage Nearhost’s panel for the [Herdr](https://herdr.dev) desktop app, in Herdr’s mods folder: `$HERDR_APP_HOME/mods/nearhost` when `HERDR_APP_HOME` is an absolute path, else `~/.config/herdr-app/mods/nearhost`. See [Show Nearhost in Herdr](/pr-preview/pr-179/docs/guides/show-nearhost-in-herdr/). Nearhost records the Herdr folder it installed into in `herdr.json`, beside `config.yaml`, and `status`, `uninstall` and the update when Nearhost starts use that folder. On Windows each of them exits 1 with `The Herdr panel isn't supported on Windows yet.` and changes nothing.
+
+### nearhost herdr install
+
+Writes the panel that comes with this copy of `nearhost`, or brings an installed one up to date. Each file is replaced whole, and a file an older panel had and this one doesn’t is removed; any other file in the folder is left alone.
+
+| Flag      | Effect                                                                                         |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| `--force` | Replace a panel whose files were changed by hand, or a `nearhost` mod Nearhost didn’t install. |
+
+| It prints                                                                     | When                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Installed the Herdr panel <version> in <folder>.`, then how to open it       | It wrote the panel. When `herdr-app` is on `PATH` and its check of the panel fails, `Warning: Herdr's check of the panel failed, so Herdr may not show it.` follows on stderr, with the check’s output. It still exits 0. |
+| `Error: Herdr's folder <path> isn't there.`                                   | Herdr isn’t installed, or hasn’t been opened yet. It exits 1.                                                                                                                                                             |
+| `Error: The Herdr panel was changed by hand: <files>.`                        | Files differ from what Nearhost wrote. It exits 1; `--force` replaces them.                                                                                                                                               |
+| `Error: <folder> wasn't installed by Nearhost.`                               | The folder has no record of a Nearhost install. It exits 1; `--force` writes the panel into it.                                                                                                                           |
+| `The Herdr panel at <folder> is a linked clone, so Nearhost leaves it alone.` | The folder is a link, such as a clone of nearhost/herdr. It exits 0, with or without `--force`.                                                                                                                           |
+
+### nearhost herdr status
+
+Prints one line, `Herdr panel:` and then one of:
+
+| It says                                                                   | When                                                       |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `not installed: run nearhost herdr install`                               | There is no panel.                                         |
+| `<version>, up to date, in <folder>`                                      | The installed panel is the one this `nearhost` comes with. |
+| `<version>, <newer> comes with this Nearhost: run nearhost herdr install` | The installed panel is another version.                    |
+| `<version>, changed by hand: <files>`                                     | Files differ from what Nearhost wrote.                     |
+| `a linked clone at <target>`                                              | The folder is a link.                                      |
+| `not installed by Nearhost, in <folder>`                                  | The folder has no record of a Nearhost install.            |
+
+### nearhost herdr uninstall
+
+Removes the panel’s folder and `herdr.json`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn’t install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
+
 ## nearhost pair
 
 Pairs a device, such as a tablet, with the running Nearhost, which must have [networked mode](/pr-preview/pr-179/docs/other-devices/turn-it-on/) on. With `certificates: ca`, it first prints the address of the certificate profile (plain HTTP, because the device doesn’t trust the certificate yet), a QR code for it and the fingerprint to check. It then prints the address to open on the device and a code to type on the page, then waits until a device uses one of them. See [Pair a device](/pr-preview/pr-179/docs/other-devices/pairing/).
@@ -4158,6 +4195,58 @@ The core is networked, so it opens nothing in a browser on its own machine.
 
 The document could not be read.
 
+## The Herdr panel
+
+See [Show Nearhost in Herdr](/pr-preview/pr-179/docs/guides/show-nearhost-in-herdr/).
+
+### `herdr.changed`
+
+**Error** · status 409
+
+Files in the Herdr panel were changed by hand since Nearhost installed it.
+
+### `herdr.check-failed`
+
+**Warning**
+
+Herdr’s own check of the installed panel failed, so Herdr may not show it.
+
+### `herdr.foreign`
+
+**Error** · status 409
+
+Herdr already has a nearhost panel that Nearhost didn’t install.
+
+### `herdr.linked`
+
+**Note**
+
+The Herdr panel’s folder is a link, such as a clone for development, so Nearhost leaves it alone.
+
+### `herdr.no-home`
+
+**Error** · status 404
+
+Herdr’s folder isn’t there, so Nearhost has nowhere to put its panel.
+
+### `herdr.unsupported`
+
+**Error** · status 501
+
+The Herdr panel isn’t supported on this system yet.
+
+### `herdr.updated`
+
+**Note**
+
+Nearhost brought the Herdr panel up to date when it started after an update.
+
+### `herdr.write-failed`
+
+**Error** · status 500
+
+Nearhost couldn’t write the Herdr panel’s files.
+
 ## Nearhost’s page
 
 See [Nearhost’s page](/pr-preview/pr-179/docs/guides/run-in-the-background/#nearhosts-page).
@@ -4456,17 +4545,27 @@ The running Nearhost cannot do what was asked yet.
 
 The footer always shows the keys that work where you are. When the window is narrow it leaves some out and shows `? more`, and `?` lists them all.
 
-Mouse and keyboard both work. Click a sidebar row to select it, click a footer action to run it, and scroll the log with the wheel.
+Mouse and keyboard both work. Anything you can do with a key you can also do with a click.
 
 ## Mouse
 
-Nearhost takes the mouse for those clicks, so it selects text and opens links itself:
+| Action               | Effect                                                                                                                                                                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Click a key          | Runs it, as pressing it would. That works for any key shown in a footer, a box or the `?` help. In a pair such as `↑↓`, each key can be clicked on its own.                                                                                                                                        |
+| Click a row          | Selects it. That works for sidebar rows, a project’s routes, the passthroughs and documents rows, a server’s always allowed rows, the entries of the full-screen log and every list in a form. Clicking a route, passthrough, document or always allowed row moves into those rows, as `tab` does. |
+| Click `‹` or `›`     | On the selected route of a form, changes its role, as `←` and `→` do.                                                                                                                                                                                                                              |
+| Click a text field   | Puts the cursor where you click. That includes the filter.                                                                                                                                                                                                                                         |
+| Double-click a row   | Opens it: collapses or expands a server, opens a passthrough or a document, opens a request in the full-screen log, or picks an item in a form’s list. Rows that have nothing to open are just selected.                                                                                           |
+| Wheel                | Over the sidebar or a form’s list, moves the selection. Over a log, scrolls it.                                                                                                                                                                                                                    |
+| Drag                 | Selects text within the panel or box where the drag starts, and copies it when you let go. A toast at the bottom right says what was copied.                                                                                                                                                       |
+| Double-click on text | Copies the word under the pointer.                                                                                                                                                                                                                                                                 |
+| Click an address     | Opens an `http` or `https` address in your browser, whether it is a link or written in a log line.                                                                                                                                                                                                 |
 
-| Action           | Effect                                                                                                                                       |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Drag             | Selects text within the panel or box where the drag starts, and copies it when you let go. A toast at the bottom right says what was copied. |
-| Double-click     | Copies the word under the pointer.                                                                                                           |
-| Click an address | Opens an `http` or `https` address in your browser, whether it is a link or written in a log line.                                           |
+A double-click never starts or stops a project, changes a route or saves anything, so a stray one is safe. Those happen only when you click their key, such as `enter start` in the footer. Clicking a key twice in quick succession presses it once.
+
+While a box or form is open, only its own keys, rows and fields answer the mouse. Clicks behind it do nothing. Clicks on an alert’s text do nothing either, so a stray click cannot close it, but its keys can be clicked.
+
+Clicks on keys, rows and fields everywhere need Nearhost 0.18.0 or later. Earlier versions answer a click only on sidebar rows, the main screen’s footer keys and the quit box’s buttons.
 
 Copies made with a key or the mouse, adds, saves and removals are confirmed in a toast for two seconds and written to the log too, and so are warnings and notes. An action of yours that fails opens an alert box instead, with what went wrong, why and how to fix it, and writes it to the log as well. A problem that arrives on its own, such as a project failing in the background, never opens the alert: it shows in a toast and stays under problems on Home. Copies go to the clipboard through the terminal, over OSC 52, and through `pbcopy` on macOS, `wl-copy`, `xclip` or `xsel` on Linux, or the Windows clipboard on Windows, so they work in terminals without OSC 52 too. In most terminals, holding Shift hands the mouse back to the terminal for its own selection and links. In Ghostty, Shift+Cmd+click opens a link the terminal’s way. Needs Nearhost 0.8.0 or later.
 
@@ -6256,6 +6355,73 @@ Each warning has a fix beside it. Most come to running `nearhost service install
 ## On Windows
 
 Windows 11 has all of this: `nearhost -d`, `nearhost stop`, `nearhost status` and the logon task. From Nearhost 0.16.0 the Windows binaries are code signed, so it all runs where Smart App Control is on. Windows blocks an earlier, unsigned release there outright, so update first. See [Code signing](/pr-preview/pr-179/docs/getting-started/install/#code-signing).
+
+# Show Nearhost in Herdr
+
+> Install Nearhost's panel for the Herdr desktop app, to see your servers, projects, documents and log beside your terminals, and answer agents' requests from there.
+
+[Herdr](https://herdr.dev) is a desktop terminal app for working with coding agents. Nearhost comes with a panel for it: a sidebar that shows the Nearhost running on the same computer, in Herdr’s own look, and keeps it up to date as things change.
+
+![The Nearhost panel in Herdr, with a request waiting, the servers, the projects and the docked log](/docs/herdr-panel-dark.png)
+
+## What it shows
+
+* **Requests waiting for you.** When an agent asks Nearhost for a passthrough, a document or a new project, a card at the top says what it asks, and **Answer** opens [Nearhost’s page](/pr-preview/pr-179/docs/coding-agents/prompts-and-always-allow/) to reply. Herdr also shows a notification and plays its attention sound.
+* **The core.** The proxy’s ports, the page’s address, whether Nearhost manages the hosts file, and which version runs. When a newer release is out, clicking the version row runs `nearhost update` in a new tab.
+* **Servers and projects.** Each with its state. Hover a row to connect or disconnect a server, or to start or stop a project, and click a project’s address to open it. A project in trouble shows Nearhost’s message under it.
+* **Documents.** The [documents agents have opened](/pr-preview/pr-179/docs/coding-agents/documents/) through Nearhost, newest first.
+* **The log.** Docked at the bottom like a terminal: the five newest events, with warnings and errors counted in its header. Click the header to open it to half the panel, where lines wrap and you can show only problems or only what agents did.
+
+When Nearhost isn’t running, the panel says so and offers to start it with `nearhost -d`, or to open the terminal interface in a tab.
+
+## Install it
+
+You need Herdr 0.1.19 or later on macOS or Linux, on the same computer as Nearhost. Then:
+
+```sh
+nearhost herdr install
+```
+
+```plaintext
+Installed the Herdr panel 0.1.0 in /Users/you/.config/herdr-app/mods/nearhost.
+Open it in Herdr from the command palette: Nearhost.
+To keep it in a layout, see https://github.com/nearhost/herdr#show-it
+```
+
+Nearhost writes the panel into Herdr’s mods folder, `~/.config/herdr-app/mods/nearhost`, or under `$HERDR_APP_HOME` when that is set, and Herdr loads it straight away. The panel comes inside Nearhost, so there is nothing to download. When `herdr-app` is on your `PATH`, Nearhost also runs Herdr’s own check on the panel. If that check fails, it warns that Herdr may be older than the panel expects; updating Herdr fixes it.
+
+## Show it
+
+The panel doesn’t add itself to your layout. Either:
+
+* **Open it as a window.** Open Herdr’s command palette (`⌘``⇧``P`, or `Ctrl``Shift``P`) and run **Nearhost**. It floats over your terminals until you close it.
+* **Keep it in a layout.** Add a column for it to one of your Herdr layouts. The panel’s [README](https://github.com/nearhost/herdr#show-it) has the column to paste.
+
+## Updates
+
+The panel always matches the Nearhost it talks to. When [`nearhost update`](/pr-preview/pr-179/docs/reference/cli/#nearhost-update) brings a newer panel, Nearhost updates the installed one the next time it starts, including when the [service](/pr-preview/pr-179/docs/guides/run-in-the-background/) starts it at login. Its log says `Updated the Herdr panel to 0.2.0.` Nearhost never puts an older panel in place of a newer one.
+
+`nearhost herdr status` says which version is installed and whether it is up to date.
+
+## Your own changes
+
+Nearhost records what it wrote, so it can tell its own panel from one you’ve changed:
+
+* **You edited the panel’s files.** `nearhost herdr install` refuses and names the files, and Nearhost doesn’t update the panel when it starts. Its log says `The Herdr panel was changed by hand, so it wasn't updated.` Run `nearhost herdr install --force` to replace your changes.
+* **You linked in a clone of [nearhost/herdr](https://github.com/nearhost/herdr)** to work on the panel. Nearhost leaves a linked folder alone, even with `--force`.
+* **A `nearhost` mod that Nearhost didn’t install** is replaced only with `--force`.
+
+## Remove it
+
+```sh
+nearhost herdr uninstall
+```
+
+removes the panel from Herdr’s mods folder. Like `install`, it leaves a linked clone alone and needs `--force` for files you’ve changed.
+
+## Windows
+
+The panel isn’t supported on Windows yet: each `nearhost herdr` command there stops with `herdr.unsupported` and changes nothing.
 
 # SSO callback fails on a remote dev server
 
