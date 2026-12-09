@@ -47,7 +47,7 @@ While Nearhost runs, it listens on:
 - **80**, only to redirect to HTTPS
 - **6327** for [Nearhost's page](/docs/concepts/tls-and-the-proxy/)
 - one port on `127.0.0.1` per forwarded route, and for a `loopback` route the same port on `::1` too, when the machine has IPv6 loopback
-- on a Windows laptop, one more port on `127.0.0.1` per connected server, which coding agents on that server reach Nearhost through; for a Windows server, a port on the server's own `127.0.0.1`. It answers only requests that carry that server's token.
+- on a Windows laptop, one more port on `127.0.0.1` per connected server, which coding agents on that server reach Nearhost through; it answers only requests that carry that server's token.
 
 443 and 80 listen on every interface, because macOS lets a program that is not root bind a low port only that way. On Windows they listen on loopback addresses only, so Windows Firewall does not ask about them. 6327 listens on `127.0.0.1` and `::1` only, on every system, unless you give a page port below 1024 on macOS without root, which listens on every interface. They answer only this machine: another computer's connection is closed before it gets a certificate or a response. A project with `docker_clients` in its [`.nearhostrc`](/docs/reference/nearhostrc/) is also answered for your Docker networks. Until Docker first reports them, Nearhost uses Docker's default range, `172.16.0.0/12`, which some home and office networks share.
 
@@ -70,7 +70,7 @@ To show request bodies and send requests again, Nearhost keeps recent requests a
 
 ## On your servers
 
-Nearhost installs nothing on a server and opens no ports there. It runs your `ssh`, and through that connection it:
+Nearhost installs nothing on a server. It opens no ports there either, except that a Windows server's agent forward listens on the server's own `127.0.0.1`. It runs your `ssh`, and through that connection it:
 
 - runs `true` once to check that the connection works
 - forwards each route's port to your laptop

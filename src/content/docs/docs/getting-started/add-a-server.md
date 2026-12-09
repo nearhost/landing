@@ -21,7 +21,7 @@ If it exits 0, Nearhost can connect. If it asks about a host key or a passphrase
 
 A server can run macOS, Linux or Windows 11. For a Windows server, write a project's path as it is on that machine: `C:\Users\you\app`, or `~\app` for a folder in your home folder. Nearhost shows it the same way.
 
-When you add a Windows server with a password, Nearhost installs your key with PowerShell. For an administrator account, when `sshd_config` has Windows' stock `Match Group administrators` block, which is the default, Windows' SSH server reads keys from one shared file, `C:\ProgramData\ssh\administrators_authorized_keys`, so a key added there signs in as any administrator on that machine. This is Windows' default, not Nearhost's choice. Nearhost leaves that file owned by Administrators and readable only by SYSTEM and Administrators, as Windows' SSH server requires. On a shared machine, add the server with a non-administrator account, whose key goes in `%USERPROFILE%\.ssh\authorized_keys`.
+When you add a Windows server with a password, Nearhost installs your key with PowerShell. For an administrator account, when `sshd_config` has Windows' stock `Match Group administrators` block, Windows' SSH server reads keys from one shared file, `C:\ProgramData\ssh\administrators_authorized_keys`, so a key added there signs in as any administrator on that machine. This is Windows' default, not Nearhost's choice. Nearhost leaves that file owned by Administrators and readable only by SYSTEM and Administrators, as Windows' SSH server requires. On a shared machine, add the server with a non-administrator account, whose key goes in `%USERPROFILE%\.ssh\authorized_keys`.
 
 ## From the interface
 
