@@ -6475,6 +6475,30 @@ The panel doesn’t add itself to your layout. Either:
 * **Open it as a window.** Open Herdr’s command palette (`⌘``⇧``P`, or `Ctrl``Shift``P`) and run **Nearhost**. It floats over your terminals until you close it.
 * **Keep it in a layout.** Add a column for it to one of your Herdr layouts. The panel’s [README](https://github.com/nearhost/herdr#show-it) has the column to paste.
 
+## When Nearhost runs on another machine
+
+The panel can show a Nearhost core on a different machine, such as a server you reach over your network. That machine needs Nearhost 0.19 or later. An older core gives “Nearhost on *leto* needs version 0.19 or later.” The other machine’s name replaces *leto*.
+
+1. On the other machine, [turn on networked mode](/docs/other-devices/turn-it-on/).
+2. Run `nearhost pair` there. It prints a link.
+3. In the panel, open the **⋯** menu and choose **Connect to another machine…**. When Nearhost isn’t running on this computer, the same form sits under “Nearhost isn’t running”. Paste the link and the code fills in. Keep the suggested name, “Herdr on” followed by this computer’s short host name, or change it, then press **Pair**.
+
+The panel is a [paired device](/docs/other-devices/pairing/#pair-the-herdr-panel) on that machine, and `nearhost devices` there lists it by that name.
+
+With a local core and a paired one, the header shows **This Mac** (**This computer** on Linux) and the other machine’s name. The panel remembers your choice. If the core you chose doesn’t answer, the panel uses the other.
+
+Opening a project, the page or a document from the other machine’s view signs your browser in to Nearhost on that machine as the same device, with a one-time link. You don’t pair twice.
+
+### Certificates
+
+The panel trusts what your system trusts. A core with `certificates: ca`, the default, makes its own certificates, so this computer has to trust its CA first. Until then the panel says “This Mac doesn’t trust Nearhost’s certificate yet.” and links to [how to trust it](/docs/other-devices/certificates/).
+
+### Removed or forgotten
+
+If someone revokes the panel on the other machine, the panel says “This Mac was removed from Nearhost on *leto*.” and offers **Pair again**.
+
+To leave on purpose, choose **Forget leto** (with the other machine’s name) in the **⋯** menu. The menu offers it while that machine’s view is shown. It removes the device on that core and the saved files here, and the panel switches to this computer’s core. When the core can’t be reached, the panel tells you to run `nearhost devices revoke "<name>"` on it.
+
 ## Updates
 
 The panel always matches the Nearhost it talks to. When [`nearhost update`](/docs/reference/cli/#nearhost-update) brings a newer panel, Nearhost updates the installed one the next time it starts, including when the [service](/docs/guides/run-in-the-background/) starts it at login. Its log says `Updated the Herdr panel to 0.2.0.` Nearhost never puts an older panel in place of a newer one.
@@ -7131,6 +7155,14 @@ A name that isn’t paired gives `No paired device is called "iPad".` and [`devi
 A revoked device’s next request is refused and sent back to the pair page. It stays out until you pair it again.
 
 You can also do it in the web app. Open “Paired devices” on any paired device. Every other device has a Revoke button, and a confirmation says it “will need to pair again”. The device you hold has an Unpair button, which signs it out. Revoking in the app needs the app to be connected to the core.
+
+## Pair the Herdr panel
+
+The [Herdr panel](/docs/guides/show-nearhost-in-herdr/#when-nearhost-runs-on-another-machine) pairs with a core on another machine the way a browser does. Run `nearhost pair` there, paste the link into the panel’s **Connect to another machine…** form and press **Pair**.
+
+`nearhost devices` lists the panel by the name you gave it, “Herdr on” followed by the computer’s short host name unless you changed it.
+
+When you open a project, the page or a document from the panel, it signs the browser on the panel’s computer in as the same device, with a one-time link. So revoking the panel with `nearhost devices revoke` signs out the panel and every browser it signed in. A browser you paired on its own keeps its own device and stays paired.
 
 ## Sites behind pairing
 

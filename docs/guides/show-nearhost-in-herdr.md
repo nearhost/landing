@@ -41,6 +41,30 @@ The panel doesn't add itself to your layout. Either:
 - **Open it as a window.** Open Herdr's command palette (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>P</kbd>, or <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd>) and run **Nearhost**. It floats over your terminals until you close it.
 - **Keep it in a layout.** Add a column for it to one of your Herdr layouts. The panel's [README](https://github.com/nearhost/herdr#show-it) has the column to paste.
 
+## When Nearhost runs on another machine
+
+The panel can show a Nearhost core on a different machine, such as a server you reach over your network. That machine needs Nearhost 0.19 or later. An older core gives "Nearhost on _leto_ needs version 0.19 or later." The other machine's name replaces _leto_.
+
+1. On the other machine, [turn on networked mode](https://nearhost.dev/docs/other-devices/turn-it-on.md).
+2. Run `nearhost pair` there. It prints a link.
+3. In the panel, open the **⋯** menu and choose **Connect to another machine…**. When Nearhost isn't running on this computer, the same form sits under "Nearhost isn't running". Paste the link and the code fills in. Keep the suggested name, "Herdr on" followed by this computer's short host name, or change it, then press **Pair**.
+
+The panel is a [paired device](https://nearhost.dev/docs/other-devices/pairing.md#pair-the-herdr-panel) on that machine, and `nearhost devices` there lists it by that name.
+
+With a local core and a paired one, the header shows **This Mac** (**This computer** on Linux) and the other machine's name. The panel remembers your choice. If the core you chose doesn't answer, the panel uses the other.
+
+Opening a project, the page or a document from the other machine's view signs your browser in to Nearhost on that machine as the same device, with a one-time link. You don't pair twice.
+
+### Certificates
+
+The panel trusts what your system trusts. A core with `certificates: ca`, the default, makes its own certificates, so this computer has to trust its CA first. Until then the panel says "This Mac doesn't trust Nearhost's certificate yet." and links to [how to trust it](https://nearhost.dev/docs/other-devices/certificates.md).
+
+### Removed or forgotten
+
+If someone revokes the panel on the other machine, the panel says "This Mac was removed from Nearhost on _leto_." and offers **Pair again**.
+
+To leave on purpose, choose **Forget leto** (with the other machine's name) in the **⋯** menu. The menu offers it while that machine's view is shown. It removes the device on that core and the saved files here, and the panel switches to this computer's core. When the core can't be reached, the panel tells you to run `nearhost devices revoke "<name>"` on it.
+
 ## Updates
 
 The panel always matches the Nearhost it talks to. When [`nearhost update`](https://nearhost.dev/docs/reference/cli.md#nearhost-update) brings a newer panel, Nearhost updates the installed one the next time it starts, including when the [service](https://nearhost.dev/docs/guides/run-in-the-background.md) starts it at login. Its log says `Updated the Herdr panel to 0.2.0.` Nearhost never puts an older panel in place of a newer one.
