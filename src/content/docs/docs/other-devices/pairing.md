@@ -99,6 +99,14 @@ A revoked device's next request is refused and sent back to the pair page. It st
 
 You can also do it in the web app. Open "Paired devices" on any paired device. Every other device has a Revoke button, and a confirmation says it "will need to pair again". The device you hold has an Unpair button, which signs it out. Revoking in the app needs the app to be connected to the core.
 
+## Pair the Herdr panel
+
+The [Herdr panel](/docs/guides/show-nearhost-in-herdr/#when-nearhost-runs-on-another-machine) pairs with a core on another machine the way a browser does. Run `nearhost pair` there, paste the link into the panel's **Connect to another machine…** form and press **Pair**.
+
+`nearhost devices` lists the panel by the name you gave it, "Herdr on" followed by the computer's short host name unless you changed it.
+
+When you open a project, the page or a document from the panel, it signs the browser on that computer in as the same device, with a one-time link. So revoking the panel with `nearhost devices revoke` signs out the panel and every browser it signed in. A browser you paired on its own keeps its own device and stays paired.
+
 ## Sites behind pairing
 
 Your projects at names under the domain are open to paired devices only. A device doesn't pair separately for each site.
