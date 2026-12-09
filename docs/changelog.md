@@ -2,6 +2,28 @@
 
 > For AI agents: the full Nearhost documentation index is at https://nearhost.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://nearhost.dev/docs/getting-started/install/ becomes https://nearhost.dev/docs/getting-started/install.md.
 
+## 0.19.0 (9 December 2026)
+
+Apps other than a browser can now pair with a networked Nearhost and sign their own machine's browser in as the same device. This release also keeps sign-in secrets out of your logs.
+
+### New
+
+- Apps can pair with a networked Nearhost using a pairing code, then call its API with the device token they get back. Your browser's existing cookie sign-in works as before.
+- A paired app can open its own browser already signed in, using a one-time link. The link works once and expires after sixty seconds.
+- A browser you paired on its own stays signed in if you later remove the app.
+
+### Improved
+
+- The web app now shows proxy log lines as short, readable text such as `GET / 502 in 0s`, instead of raw JSON.
+- Many of the one-line summaries on the error reference page are clearer and easier to read.
+
+### Fixed
+
+- On a networked setup, a paired device opening a site whose app was stopped kept being sent back to sign in. It now sees the "isn't running" page.
+- One-time sign-in links, page keys and pairing codes no longer appear in logs, the event stream or the terminal app. They show as `REDACTED`, and the rest of each address is kept.
+
+[Full changelog on GitHub](https://github.com/nearhost/nearhost/releases/tag/v0.19.0)
+
 ## 0.18.0 (8 December 2026)
 
 Nearhost now has a panel for the Herdr desktop app, and its terminal app works fully with the mouse: you can click every key, row, button and text field, and scroll lists with the wheel.
