@@ -44,7 +44,7 @@ The panel doesn't add itself to your layout. Either:
 
 ## When Nearhost runs on another machine
 
-The panel can show a Nearhost core on a different machine, such as a server you reach over your network. That machine needs Nearhost 0.19 or later. An older core gives "Nearhost on _leto_ needs version 0.19 or later." Your machine's name replaces _leto_.
+The panel can show a Nearhost core on a different machine, such as a server you reach over your network. That machine needs Nearhost 0.19 or later. An older core gives "Nearhost on _leto_ needs version 0.19 or later." The other machine's name replaces _leto_.
 
 1. On the other machine, [turn on networked mode](/docs/other-devices/turn-it-on/).
 2. Run `nearhost pair` there. It prints a link.
@@ -54,7 +54,7 @@ The panel is a [paired device](/docs/other-devices/pairing/#pair-the-herdr-panel
 
 With a local core and a paired one, the header shows **This Mac** (**This computer** on Linux) and the other machine's name. The panel remembers your choice. If the core you chose doesn't answer, the panel uses the other.
 
-Opening a project, the page or a document from the other machine's view signs your browser in on that machine as the same device, with a one-time link. You don't pair twice.
+Opening a project, the page or a document from the other machine's view signs your browser in to Nearhost on that machine as the same device, with a one-time link. You don't pair twice.
 
 ### Certificates
 
@@ -64,7 +64,7 @@ The panel trusts what your system trusts. A core with `certificates: ca`, the de
 
 If someone revokes the panel on the other machine, the panel says "This Mac was removed from Nearhost on _leto_." and offers **Pair again**.
 
-To leave on purpose, choose **Forget leto** (with your machine's name) in the **⋯** menu. The menu offers it while that machine's view is shown. It removes the device on that core and the saved files here, and the panel switches to this computer's core. When the core can't be reached, the panel tells you to run `nearhost devices revoke "<name>"` on it.
+To leave on purpose, choose **Forget leto** (with the other machine's name) in the **⋯** menu. The menu offers it while that machine's view is shown. It removes the device on that core and the saved files here, and the panel switches to this computer's core. When the core can't be reached, the panel tells you to run `nearhost devices revoke "<name>"` on it.
 
 ## Updates
 

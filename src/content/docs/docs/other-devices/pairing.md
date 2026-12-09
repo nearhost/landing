@@ -105,7 +105,7 @@ The [Herdr panel](/docs/guides/show-nearhost-in-herdr/#when-nearhost-runs-on-ano
 
 `nearhost devices` lists the panel by the name you gave it, "Herdr on" followed by the computer's short host name unless you changed it.
 
-When you open a project, the page or a document from the panel, it signs the browser on that computer in as the same device, with a one-time link. So revoking the panel with `nearhost devices revoke` signs out the panel and every browser it signed in. A browser you paired on its own keeps its own device and stays paired.
+When you open a project, the page or a document from the panel, it signs the browser on the panel's computer in as the same device, with a one-time link. So revoking the panel with `nearhost devices revoke` signs out the panel and every browser it signed in. A browser you paired on its own keeps its own device and stays paired.
 
 ## Sites behind pairing
 
