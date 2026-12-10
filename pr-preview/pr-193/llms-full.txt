@@ -2248,7 +2248,7 @@ Prints one line, `Herdr panel:` and then one of:
 
 ### nearhost herdr uninstall
 
-Removes the panel’s folder and `herdr.json`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn’t install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
+Removes the panel’s folder, `herdr.json` and the recorded `nearhost-path`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn’t install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
 
 ## nearhost pair
 
@@ -6515,13 +6515,13 @@ Nearhost records what it wrote, so it can tell its own panel from one you’ve c
 nearhost herdr uninstall
 ```
 
-removes the panel from Herdr’s mods folder. Like `install`, it leaves a linked clone alone and needs `--force` for files you’ve changed.
+removes the panel from Herdr’s mods folder, along with the path Nearhost recorded for it. Like `install`, it leaves a linked clone alone and needs `--force` for files you’ve changed.
 
 ## Windows
 
 The panel runs on Windows 11 with Herdr 0.1.21 or later and Nearhost 0.21.0 or later. It talks to Nearhost through `curl.exe`, which Windows ships, so there is nothing more to install.
 
-Herdr on Windows may not have `nearhost` on its `PATH`, as when you installed it with npm under fnm. To cover that, `nearhost herdr install` and each start of Nearhost write the program’s path to `data\nearhost\nearhost-path` in Herdr’s folder (`%USERPROFILE%\.config\herdr-app`, or `HERDR_APP_HOME` when that is an absolute path). The panel’s **Start Nearhost** button reads it.
+Herdr on Windows may not have `nearhost` on its `PATH`, as when you installed it with npm under fnm. To cover that, `nearhost herdr install` and each start of Nearhost write the program’s path to `data\nearhost\nearhost-path` in Herdr’s folder (`%USERPROFILE%\.config\herdr-app`, or `HERDR_APP_HOME` when that is an absolute path). The panel’s **Start Nearhost** button reads it. If the program it names is gone, the panel runs `nearhost` from `PATH` instead.
 
 The panel’s saved token and the remote address of a paired core sit in that folder too. The files inherit the access list of your user folder, which allows you, administrators and SYSTEM, in place of Unix file modes.
 
