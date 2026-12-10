@@ -79,7 +79,7 @@ The app never asks for a `sudo` password. On a networked core, names under your 
 
 ## Add a server
 
-Add a server opens a form with Name, Host, User and Port. Hosts in the SSH config on the core's machine are listed too, and tapping one fills the fields. Nothing is installed on your device. The core's machine connects to the server over SSH. The server must run macOS or Linux. A Windows server shows [`agents.windows-server`](https://nearhost.dev/docs/reference/errors.md#agents.windows-server).
+Add a server opens a form with Name, Host, User and Port. Hosts in the SSH config on the core's machine are listed too, and tapping one fills the fields. Nothing is installed on your device. The core's machine connects to the server over SSH. The server can run macOS, Linux or Windows 11. For a Windows server, type the project path as it is on that machine, such as `C:\Users\you\app`.
 
 Under "Sign in with", choose a key on the core's machine or Password. The panel beside the form, "Connecting from" the machine, checks each step before the server is saved:
 

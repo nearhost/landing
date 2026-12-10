@@ -231,7 +231,7 @@ On Windows only, Nearhost stops trying to connect to the server, which shows `au
 
 ## Agents unavailable on a server
 
-The server's sshd refuses the socket coding agents reach Nearhost on, usually because `sshd_config` sets `AllowStreamLocalForwarding no`. Set it to `yes`, reload sshd and press `r` on the server. `nearhost doctor` shows the same check. See [When agents cannot reach Nearhost](https://nearhost.dev/docs/coding-agents/troubleshooting.md).
+The server's sshd refuses the socket coding agents reach Nearhost on, usually because `sshd_config` sets `AllowStreamLocalForwarding no`. Set it to `yes`, reload sshd and press `r` on the server. A Windows server forwards a loopback port instead of a socket, so there the setting is `AllowTcpForwarding yes`. `nearhost doctor` shows the same check. See [When agents cannot reach Nearhost](https://nearhost.dev/docs/coding-agents/troubleshooting.md).
 
 ## Agents on a server cannot reach a Windows laptop
 
