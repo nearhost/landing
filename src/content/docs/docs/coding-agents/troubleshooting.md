@@ -7,7 +7,7 @@ sidebar:
 
 Three things can stop an agent reaching Nearhost: the server's sshd, the agent's own sandbox, or Nearhost having nowhere to ask you.
 
-**The server refuses the forward.** Its sshd has `AllowStreamLocalForwarding no`. The server's panel shows `agents unavailable` with sshd's message, and so does `nearhost doctor`. Set `AllowStreamLocalForwarding yes` in the server's `sshd_config`, reload sshd and press `r` on the server to reconnect. Projects serve either way, and `r` on Home leaves such a server connected.
+**The server refuses the forward.** Its sshd has `AllowStreamLocalForwarding no`. The server's panel shows `agents unavailable` with sshd's message, and so does `nearhost doctor`. Set `AllowStreamLocalForwarding yes` in the server's `sshd_config`, reload sshd and press `r` on the server to reconnect. A Windows server forwards a loopback port, not a socket, so there the setting is `AllowTcpForwarding yes`. Projects serve either way, and `r` on Home leaves such a server connected.
 
 **The agent's sandbox blocks the socket.** Agents that run commands in a sandbox block Unix sockets by default, so the skill's script cannot reach `~/.nearhost`. Allow only what Nearhost needs.
 

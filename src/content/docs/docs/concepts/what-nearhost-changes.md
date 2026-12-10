@@ -47,7 +47,7 @@ While Nearhost runs, it listens on:
 - **80**, only to redirect to HTTPS
 - **6327** for [Nearhost's page](/docs/concepts/tls-and-the-proxy/)
 - one port on `127.0.0.1` per forwarded route, and for a `loopback` route the same port on `::1` too, when the machine has IPv6 loopback
-- on Windows, one more port on `127.0.0.1` per connected server, which coding agents on that server reach Nearhost through. It answers only requests that carry that server's token.
+- on a Windows laptop, one more port on `127.0.0.1` per connected server, which coding agents on that server reach Nearhost through; it answers only requests that carry that server's token.
 
 443 and 80 listen on every interface, because macOS lets a program that is not root bind a low port only that way. On Windows they listen on loopback addresses only, so Windows Firewall does not ask about them. 6327 listens on `127.0.0.1` and `::1` only, on every system, unless you give a page port below 1024 on macOS without root, which listens on every interface. They answer only this machine: another computer's connection is closed before it gets a certificate or a response. A project with `docker_clients` in its [`.nearhostrc`](/docs/reference/nearhostrc/) is also answered for your Docker networks. Until Docker first reports them, Nearhost uses Docker's default range, `172.16.0.0/12`, which some home and office networks share.
 
@@ -70,14 +70,14 @@ To show request bodies and send requests again, Nearhost keeps recent requests a
 
 ## On your servers
 
-Nearhost installs nothing on a server and opens no ports there. It runs your `ssh`, and through that connection it:
+Nearhost installs nothing on a server. It opens no ports there either, except that a Windows server's agent forward listens on the server's own `127.0.0.1`. It runs your `ssh`, and through that connection it:
 
 - runs `true` once to check that the connection works
 - forwards each route's port to your laptop
 - reads files over SFTP: `.env`, `.env.local`, `.nearhostrc`, Compose files and any files an enabled preset names
-- creates `~/.nearhost`, readable only by you, with a socket for coding agents on the server
+- creates `~/.nearhost`, readable only by you, with a socket for coding agents on the server (on a Windows server, `<id>.addr`, which holds the loopback port instead)
 - from Nearhost 0.12.0, on a server with a private runtime folder (`/run/user/<uid>`, as systemd makes), creates `nearhost` in it, readable only by you, keeps the socket there, and links to it from `~/.nearhost`, because SELinux on Fedora and its relatives stops sshd making a socket in a home folder
-- when the laptop runs Windows, writes the token for that socket beside it, as `~/.nearhost/<id>.token`, readable only by you
+- when the laptop runs Windows, or the server does, writes the token for that socket or port beside it, as `~/.nearhost/<id>.token`, readable only by you
 
 When Nearhost quits, the forwards and the connection close. `~/.nearhost` stays, and may hold a stale socket or link that the next connection replaces. The system clears the runtime folder when your last session on the server ends. A `.nearhostrc` written by `nearhost export` stays in the project. See [SSH transport](/docs/concepts/ssh-transport/).
 
