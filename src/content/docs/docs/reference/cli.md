@@ -386,7 +386,7 @@ Prints one line, `Herdr panel:` and then one of:
 
 ### nearhost herdr uninstall
 
-Removes the panel's folder and `herdr.json`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn't install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
+Removes the panel's folder, `herdr.json` and the recorded `nearhost-path`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn't install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
 
 ## nearhost pair
 
