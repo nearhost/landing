@@ -353,7 +353,7 @@ Stops the Nearhost that the service started, and removes the service. A Nearhost
 
 ## nearhost herdr
 
-`nearhost herdr install`, `nearhost herdr status` and `nearhost herdr uninstall` manage Nearhost's panel for the [Herdr](https://herdr.dev) desktop app, in Herdr's mods folder: `$HERDR_APP_HOME/mods/nearhost` when `HERDR_APP_HOME` is an absolute path, else `~/.config/herdr-app/mods/nearhost`. See [Show Nearhost in Herdr](/docs/guides/show-nearhost-in-herdr/). Nearhost records the Herdr folder it installed into in `herdr.json`, beside `config.yaml`, and `status`, `uninstall` and the update when Nearhost starts use that folder. On Windows each of them exits 1 with `The Herdr panel isn't supported on Windows yet.` and changes nothing.
+`nearhost herdr install`, `nearhost herdr status` and `nearhost herdr uninstall` manage Nearhost's panel for the [Herdr](https://herdr.dev) desktop app, in Herdr's mods folder: `$HERDR_APP_HOME/mods/nearhost` when `HERDR_APP_HOME` is an absolute path, else `~/.config/herdr-app/mods/nearhost`. See [Show Nearhost in Herdr](/docs/guides/show-nearhost-in-herdr/). Nearhost records the Herdr folder it installed into in `herdr.json`, beside `config.yaml`, and `status`, `uninstall` and the update when Nearhost starts use that folder. `install`, and Nearhost each time it starts with the panel installed, record the path of the `nearhost` program in `data/nearhost/nearhost-path` in that folder, for the panel to start Nearhost with. A temporary copy, such as one npx fetched, and on Windows a program that isn't an `.exe`, aren't recorded, and an old record is removed, so the panel runs `nearhost` from `PATH`.
 
 ### nearhost herdr install
 
@@ -386,7 +386,7 @@ Prints one line, `Herdr panel:` and then one of:
 
 ### nearhost herdr uninstall
 
-Removes the panel's folder and `herdr.json`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn't install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
+Removes the panel's folder, `herdr.json` and the recorded `nearhost-path`. Like `install`, it leaves a linked clone alone and exits 0, and needs `--force` for a panel changed by hand or one Nearhost didn't install. It prints `Removed the Herdr panel from <folder>.`, or `The Herdr panel isn't installed.` when there was none.
 
 ## nearhost pair
 

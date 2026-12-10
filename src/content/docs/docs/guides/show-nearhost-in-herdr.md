@@ -21,7 +21,7 @@ When Nearhost isn't running, the panel says so and offers to start it with `near
 
 ## Install it
 
-You need Herdr 0.1.19 or later on macOS or Linux, on the same computer as Nearhost. Then:
+You need Herdr 0.1.19 or later on macOS or Linux, on the same computer as Nearhost. On Windows 11 you need Herdr 0.1.21 or later and Nearhost 0.21.0 or later. Then:
 
 ```sh
 nearhost herdr install
@@ -33,7 +33,9 @@ Open it in Herdr from the command palette: Nearhost.
 To keep it in a layout, see https://github.com/nearhost/herdr#show-it
 ```
 
-Nearhost writes the panel into Herdr's mods folder, `~/.config/herdr-app/mods/nearhost`, or under `$HERDR_APP_HOME` when that is set, and Herdr loads it straight away. The panel comes inside Nearhost, so there is nothing to download. When `herdr-app` is on your `PATH`, Nearhost also runs Herdr's own check on the panel. If that check fails, it warns that Herdr may be older than the panel expects; updating Herdr fixes it.
+Nearhost writes the panel into Herdr's mods folder, `~/.config/herdr-app/mods/nearhost` (`%USERPROFILE%\.config\herdr-app\mods\nearhost` on Windows), or under `$HERDR_APP_HOME` when that is set, and Herdr loads it straight away. The panel comes inside Nearhost, so there is nothing to download. When `herdr-app` is on your `PATH`, Nearhost also runs Herdr's own check on the panel. If that check fails, it warns that Herdr may be older than the panel expects; updating Herdr fixes it.
+
+Install also records where the `nearhost` program lives, and so does every start of Nearhost while the panel is installed (except when Nearhost runs from a temporary copy, such as one npx fetched), so the panel's **Start Nearhost** button can start Nearhost even when Herdr's `PATH` doesn't include it.
 
 ## Show it
 
@@ -52,17 +54,17 @@ The panel can show a Nearhost core on a different machine, such as a server you 
 
 The panel is a [paired device](/docs/other-devices/pairing/#pair-the-herdr-panel) on that machine, and `nearhost devices` there lists it by that name.
 
-With a local core and a paired one, the header shows **This Mac** (**This computer** on Linux) and the other machine's name. The panel remembers your choice. If the core you chose doesn't answer, the panel uses the other.
+With a local core and a paired one, the header shows **This Mac** (**This computer** on Linux and Windows) and the other machine's name. The panel remembers your choice. If the core you chose doesn't answer, the panel uses the other.
 
 Opening a project, the page or a document from the other machine's view signs your browser in to Nearhost on that machine as the same device, with a one-time link. You don't pair twice.
 
 ### Certificates
 
-The panel trusts what your system trusts. A core with `certificates: ca`, the default, makes its own certificates, so this computer has to trust its CA first. Until then the panel says "This Mac doesn't trust Nearhost's certificate yet." and links to [how to trust it](/docs/other-devices/certificates/).
+The panel trusts what your system trusts. A core with `certificates: ca`, the default, makes its own certificates, so this computer has to trust its CA first. Until then the panel says "This Mac doesn't trust Nearhost's certificate yet." ("This computer" on Linux and Windows) and links to [how to trust it](/docs/other-devices/certificates/).
 
 ### Removed or forgotten
 
-If someone revokes the panel on the other machine, the panel says "This Mac was removed from Nearhost on _leto_." and offers **Pair again**.
+If someone revokes the panel on the other machine, the panel says "This Mac was removed from Nearhost on _leto_." ("This computer" on Linux and Windows) and offers **Pair again**.
 
 To leave on purpose, choose **Forget leto** (with the other machine's name) in the **⋯** menu. The menu offers it while that machine's view is shown. It removes the device on that core and the saved files here, and the panel switches to this computer's core. When the core can't be reached, the panel tells you to run `nearhost devices revoke "<name>"` on it.
 
@@ -86,8 +88,12 @@ Nearhost records what it wrote, so it can tell its own panel from one you've cha
 nearhost herdr uninstall
 ```
 
-removes the panel from Herdr's mods folder. Like `install`, it leaves a linked clone alone and needs `--force` for files you've changed.
+removes the panel from Herdr's mods folder, along with the path Nearhost recorded for it. Like `install`, it leaves a linked clone alone and needs `--force` for files you've changed.
 
 ## Windows
 
-The panel isn't supported on Windows yet: each `nearhost herdr` command there stops with `herdr.unsupported` and changes nothing.
+The panel runs on Windows 11 with Herdr 0.1.21 or later and Nearhost 0.21.0 or later. It talks to Nearhost through `curl.exe`, which Windows ships, so there is nothing more to install.
+
+Herdr on Windows may not have `nearhost` on its `PATH`, as when you installed it with npm under fnm. To cover that, `nearhost herdr install` and each start of Nearhost write the program's path to `data\nearhost\nearhost-path` in Herdr's folder (`%USERPROFILE%\.config\herdr-app`, or `HERDR_APP_HOME` when that is an absolute path). The panel's **Start Nearhost** button reads it. If the program it names is gone, the panel runs `nearhost` from `PATH` instead. It does the same when nothing is recorded: Nearhost doesn't record a temporary copy, or pnpm's `nearhost.cmd`, which Herdr may not be able to start.
+
+The panel's saved token and the remote address of a paired core sit in that folder too. The files inherit the access list of your user folder, which allows you, administrators and SYSTEM, in place of Unix file modes.
