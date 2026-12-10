@@ -353,7 +353,7 @@ Stops the Nearhost that the service started, and removes the service. A Nearhost
 
 ## nearhost herdr
 
-`nearhost herdr install`, `nearhost herdr status` and `nearhost herdr uninstall` manage Nearhost's panel for the [Herdr](https://herdr.dev) desktop app, in Herdr's mods folder: `$HERDR_APP_HOME/mods/nearhost` when `HERDR_APP_HOME` is an absolute path, else `~/.config/herdr-app/mods/nearhost`. See [Show Nearhost in Herdr](/docs/guides/show-nearhost-in-herdr/). Nearhost records the Herdr folder it installed into in `herdr.json`, beside `config.yaml`, and `status`, `uninstall` and the update when Nearhost starts use that folder. On Windows each of them exits 1 with `The Herdr panel isn't supported on Windows yet.` and changes nothing.
+`nearhost herdr install`, `nearhost herdr status` and `nearhost herdr uninstall` manage Nearhost's panel for the [Herdr](https://herdr.dev) desktop app, in Herdr's mods folder: `$HERDR_APP_HOME/mods/nearhost` when `HERDR_APP_HOME` is an absolute path, else `~/.config/herdr-app/mods/nearhost`. See [Show Nearhost in Herdr](/docs/guides/show-nearhost-in-herdr/). Nearhost records the Herdr folder it installed into in `herdr.json`, beside `config.yaml`, and `status`, `uninstall` and the update when Nearhost starts use that folder. `install`, and Nearhost each time it starts with the panel installed, record the path of the `nearhost` program in `data/nearhost/nearhost-path` in that folder, for the panel to start Nearhost with.
 
 ### nearhost herdr install
 
