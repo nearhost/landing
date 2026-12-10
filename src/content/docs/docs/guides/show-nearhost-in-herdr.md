@@ -35,7 +35,7 @@ To keep it in a layout, see https://github.com/nearhost/herdr#show-it
 
 Nearhost writes the panel into Herdr's mods folder, `~/.config/herdr-app/mods/nearhost`, or under `$HERDR_APP_HOME` when that is set, and Herdr loads it straight away. The panel comes inside Nearhost, so there is nothing to download. When `herdr-app` is on your `PATH`, Nearhost also runs Herdr's own check on the panel. If that check fails, it warns that Herdr may be older than the panel expects; updating Herdr fixes it.
 
-Install also records where the `nearhost` program lives, and so does every start of Nearhost after it, so the panel's **Start** button can start Nearhost even when Herdr's `PATH` doesn't include it.
+Install also records where the `nearhost` program lives, and so does every start of Nearhost after it, so the panel's **Start Nearhost** button can start Nearhost even when Herdr's `PATH` doesn't include it.
 
 ## Show it
 
@@ -94,6 +94,6 @@ removes the panel from Herdr's mods folder. Like `install`, it leaves a linked c
 
 The panel runs on Windows 11 with Herdr 0.1.21 or later and Nearhost 0.21.0 or later. It talks to Nearhost through `curl.exe`, which Windows ships, so there is nothing more to install.
 
-Herdr on Windows may not have `nearhost` on its `PATH`, as when you installed it with npm under fnm. To cover that, `nearhost herdr install` and each start of Nearhost write the program's path to `data\nearhost\nearhost-path` in Herdr's folder (`%USERPROFILE%\.config\herdr-app`, or `HERDR_APP_HOME` when that is an absolute path). The panel's **Start** button reads it.
+Herdr on Windows may not have `nearhost` on its `PATH`, as when you installed it with npm under fnm. To cover that, `nearhost herdr install` and each start of Nearhost write the program's path to `data\nearhost\nearhost-path` in Herdr's folder (`%USERPROFILE%\.config\herdr-app`, or `HERDR_APP_HOME` when that is an absolute path). The panel's **Start Nearhost** button reads it.
 
 The panel's saved token and the remote address of a paired core sit in that folder too. Windows protects them with the folder's access list, which allows you, administrators and SYSTEM, in place of Unix file modes.
