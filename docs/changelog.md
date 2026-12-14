@@ -2,6 +2,17 @@
 
 > For AI agents: the full Nearhost documentation index is at https://nearhost.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://nearhost.dev/docs/getting-started/install/ becomes https://nearhost.dev/docs/getting-started/install.md.
 
+## 0.21.1 (14 December 2026)
+
+### Fixed
+
+- Running Nearhost once from a temporary copy (through npx, bunx, dlx, `go run`, or on Windows a `.cmd` shim) no longer forgets where your installed Nearhost lives. The Herdr panel keeps working with your real install.
+- A broad temp folder setting, such as one pointing at your home folder or a drive root, no longer makes every Nearhost install look temporary.
+- When Herdr's check can't run because there is no desktop, such as over SSH on Windows, `nearhost herdr install` now says the check was skipped instead of warning that the panel failed.
+- Updated Go and its networking library to pick up the latest security fixes.
+
+[Full changelog on GitHub](https://github.com/nearhost/nearhost/releases/tag/v0.21.1)
+
 ## 0.21.0 (10 December 2026)
 
 The Herdr panel now works on Windows 11, so you can start, manage and pair Nearhost from Herdr there just as on macOS and Linux.
