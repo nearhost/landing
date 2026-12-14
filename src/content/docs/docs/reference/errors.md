@@ -1405,12 +1405,6 @@ The Herdr panel's folder is a link, such as a clone for development, so Nearhost
 
 Herdr's folder isn't there, so Nearhost has nowhere to put its panel.
 
-<h3 id="herdr.unsupported"><code>herdr.unsupported</code></h3>
-
-**Error** · status 501
-
-The Herdr panel isn't supported on this system yet.
-
 <h3 id="herdr.updated"><code>herdr.updated</code></h3>
 
 **Note**
