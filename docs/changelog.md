@@ -2,6 +2,24 @@
 
 > For AI agents: the full Nearhost documentation index is at https://nearhost.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://nearhost.dev/docs/getting-started/install/ becomes https://nearhost.dev/docs/getting-started/install.md.
 
+## 0.21.0 (10 December 2026)
+
+The Herdr panel now works on Windows 11, so you can start, manage and pair Nearhost from Herdr there just as on macOS and Linux.
+
+### New
+
+- `nearhost herdr install`, `nearhost herdr status` and `nearhost herdr uninstall` now run on Windows instead of stopping with an unsupported message.
+
+### Improved
+
+- The Herdr panel now finds Nearhost even when it isn't on Herdr's PATH, for example when installed with npm under fnm on Windows. Nearhost remembers where it is installed and the panel starts it from there.
+- The remembered location survives upgrades, so the panel keeps working after you update Nearhost with Homebrew, pnpm or npm.
+- If Nearhost has moved and the remembered location is gone, the panel falls back to looking on your PATH.
+- Temporary copies, such as those run through npx or bunx, are no longer remembered, so the panel doesn't point at a copy that disappears.
+- `XDG_CONFIG_HOME` is now respected on Windows.
+
+[Full changelog on GitHub](https://github.com/nearhost/nearhost/releases/tag/v0.21.0)
+
 ## 0.20.0 (10 December 2026)
 
 Windows 11 machines can now be Nearhost servers. Add a project at its `C:\` path, open its dev server on your laptop or tablet, and let coding agents there talk to Nearhost, just as with macOS and Linux servers.
