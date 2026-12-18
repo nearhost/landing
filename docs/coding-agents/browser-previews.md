@@ -60,7 +60,7 @@ A [networked core](https://nearhost.dev/docs/other-devices.md) allows passthroug
 https://p5173-core.lab.example.com
 ```
 
-The name is `p<port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a passthrough of the core's own port. See [Passthrough names](https://nearhost.dev/docs/other-devices/names.md#passthrough-names). The agent gives you this link as well as the laptop URL. A paired device opens it from the web app's Opened list with Open in browser. See [On a networked core](https://nearhost.dev/docs/other-devices/the-web-app.md#on-a-networked-core).
+The name is `p<port>-<origin>.<domain>`. The origin is the server's name, or the machine's hostname for a passthrough of the core's own port. See [Passthrough names](https://nearhost.dev/docs/other-devices/names.md#passthrough-names). The agent gives you this link in place of the `localhost` URL. A paired device opens it from the web app's Opened list with Open in browser. See [On a networked core](https://nearhost.dev/docs/other-devices/the-web-app.md#on-a-networked-core).
 
 Two kinds of request are answered at once, with no prompt. If a running project covers the port, the answer is `via: project`, whichever machine the request is for. If the request is for the core's own port and an open passthrough from a server already forwards it there, the answer is `via: passthrough`. Neither answer has an `id`, so there is nothing to wait for or close. The skill tells the agent that a `via: passthrough` link lasts only as long as that other passthrough, so the agent asks again before giving it again.
 

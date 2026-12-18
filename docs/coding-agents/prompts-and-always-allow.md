@@ -28,7 +28,7 @@ For a proposal, it says to run `nearhost` on the laptop to review it, and gives 
 
 With no interface attached and the page off, because you gave `--web-port 0` or its port was taken, there is nowhere to ask, and Nearhost tells the agent so. See [Nearhost has no page or window to ask you in](https://nearhost.dev/docs/coding-agents/troubleshooting.md#nearhost-has-no-page-or-window-to-ask-you-in).
 
-On a [networked core](https://nearhost.dev/docs/other-devices.md), the approve link works on a paired device: open it in the web app or the browser there and answer. The web app also shows the request in its approvals. See [Approvals](https://nearhost.dev/docs/other-devices/the-web-app.md#approvals).
+On a [networked core](https://nearhost.dev/docs/other-devices.md), the skill prints the link at the core's network address, such as `https://nearhost.lab.example.com:6327/approve/k3f9q2`, so it opens on a paired device: open it in the web app or the browser there and answer. For a document, Show opens it in the reader. The web app also shows the request in its approvals. See [Approvals](https://nearhost.dev/docs/other-devices/the-web-app.md#approvals).
 
 ## Always allow
 

@@ -724,7 +724,7 @@ A [networked core](/docs/other-devices/) allows passthroughs of its own ports as
 https://p5173-core.lab.example.com
 ```
 
-The name is `p<port>-<origin>.<domain>`. The origin is the server’s name, or the machine’s hostname for a passthrough of the core’s own port. See [Passthrough names](/docs/other-devices/names/#passthrough-names). The agent gives you this link as well as the laptop URL. A paired device opens it from the web app’s Opened list with Open in browser. See [On a networked core](/docs/other-devices/the-web-app/#on-a-networked-core).
+The name is `p<port>-<origin>.<domain>`. The origin is the server’s name, or the machine’s hostname for a passthrough of the core’s own port. See [Passthrough names](/docs/other-devices/names/#passthrough-names). The agent gives you this link in place of the `localhost` URL. A paired device opens it from the web app’s Opened list with Open in browser. See [On a networked core](/docs/other-devices/the-web-app/#on-a-networked-core).
 
 Two kinds of request are answered at once, with no prompt. If a running project covers the port, the answer is `via: project`, whichever machine the request is for. If the request is for the core’s own port and an open passthrough from a server already forwards it there, the answer is `via: passthrough`. Neither answer has an `id`, so there is nothing to wait for or close. The skill tells the agent that a `via: passthrough` link lasts only as long as that other passthrough, so the agent asks again before giving it again.
 
@@ -776,7 +776,7 @@ With Always allow, the document opens in your browser at once, and Nearhost show
 
 ## On a networked core
 
-A [networked core](/docs/other-devices/) opens nothing in a browser on its own machine. What it would open shows in the web app’s Opened list on a paired device, and in the app’s Documents. Asking Nearhost to open one on that machine is refused with `documents.open-in-app`: `Nearhost on <machine> doesn't open a browser.` The message also gives the page’s address to open on a paired device. The document’s address works on a paired device. See [Documents in the web app](/docs/other-devices/the-web-app/#documents), and [Links on the core’s machine](/docs/other-devices/turn-it-on/#links-on-the-cores-machine) to open links on the machine too.
+A [networked core](/docs/other-devices/) opens nothing in a browser on its own machine. What it would open shows in the web app’s Opened list on a paired device, and in the app’s Documents. Asking Nearhost to open one on that machine is refused with `documents.open-in-app`: `Nearhost on <machine> doesn't open a browser.` The message also gives the page’s address to open on a paired device. The agent gives you the document’s address on the network, which opens on a paired device. See [Documents in the web app](/docs/other-devices/the-web-app/#documents), and [Links on the core’s machine](/docs/other-devices/turn-it-on/#links-on-the-cores-machine) to open links on the machine too.
 
 ## What is served
 
@@ -928,7 +928,7 @@ The skill’s script talks to Nearhost over that socket, with `curl --unix-socke
 * `GET /v1` says which API this is. Its `capabilities` list names the calls added since the first release of API 1: `doctor`, `reload`, `passthrough` and `documents`. An older Nearhost leaves them out, and the skill tells you to update it. When passthroughs are available it also gives `id`, the laptop’s install id, which the skill uses to keep a token per laptop.
 * `GET /v1/doctor?path=…` returns `project` and `findings` for the project holding the absolute path, in the shape that [`nearhost doctor --json`](/docs/reference/cli/#json-output) gives its findings. For a project already in Nearhost, it first reads the project’s `.nearhostrc` again, as a reload does: a change that needs no approval is applied, restarting the project if it runs under `nearhost up`, and one that needs approval waits in Nearhost. For a directory that is not in Nearhost yet, `project` is `null`, each finding’s `project` is empty, and the findings are for the project as it would be added.
 * `POST /v1/projects/reload`, with `{"path": "/abs/dir"}`, asks Nearhost to read the `.nearhostrc` of the project holding the path again. The project must be added first. It answers `applied` when nothing needs approval, or `pending` with an `id` the agent waits on, as it does for a proposal, while you decide. A change you declined stays declined until the file changes or Nearhost restarts.
-* A request that waits for your answer replies `202` with an `id` and, when Nearhost’s page is served, an `approve_url` for it. A proposal also carries `advice`, because the page can only decline it. `GET /v1` reports `interface`, whether anyone can answer right now.
+* A request that waits for your answer replies `202` with an `id` and, when Nearhost’s page is served, an `approve_url` for it. On a networked core, `approve_url` and an open document’s or passthrough’s `url` are the core’s network address, with the address on the machine itself in `local_approve_url` or `local_url`. An older core gives the network address in `network_approve_url` or `network_url` instead. A proposal also carries `advice`, because the page can only decline it. `GET /v1` reports `interface`, whether anyone can answer right now.
 
 ### Errors and warnings
 
@@ -977,7 +977,7 @@ For a proposal, it says to run `nearhost` on the laptop to review it, and gives 
 
 With no interface attached and the page off, because you gave `--web-port 0` or its port was taken, there is nowhere to ask, and Nearhost tells the agent so. See [Nearhost has no page or window to ask you in](/docs/coding-agents/troubleshooting/#nearhost-has-no-page-or-window-to-ask-you-in).
 
-On a [networked core](/docs/other-devices/), the approve link works on a paired device: open it in the web app or the browser there and answer. The web app also shows the request in its approvals. See [Approvals](/docs/other-devices/the-web-app/#approvals).
+On a [networked core](/docs/other-devices/), the skill prints the link at the core’s network address, such as `https://nearhost.lab.example.com:6327/approve/k3f9q2`, so it opens on a paired device: open it in the web app or the browser there and answer. For a document, Show opens it in the reader. The web app also shows the request in its approvals. See [Approvals](/docs/other-devices/the-web-app/#approvals).
 
 ## Always allow
 
@@ -7245,7 +7245,7 @@ A request that waits for you opens on its own screen. It says who asks, from whi
 
 * **Adding a project:** an agent’s proposal. Review and add opens the project form, filled in from the proposal. Decline tells the agent no, with an optional reason under “Reason to tell the agent, if you decline”.
 * **A passthrough:** `Open port <port>` or Decline. Where it’s offered, `Always allow <agent> to open ports on <machine>` answers this one and the ones after it.
-* **A document:** Show the document or Decline. Where it’s offered, `Always allow <agent> to show documents on <machine>` does the same for documents.
+* **A document:** Show the document or Decline. On a networked core, Show opens the document in the reader. If the document hasn’t arrived a few seconds later, the page says it is in Documents, with a link there. Where it’s offered, `Always allow <agent> to show documents on <machine>` does the same for documents, and opens this one too.
 * **A change to a project:** what its `.nearhostrc` now asks for under “Needs your approval”, and the routes before and after under “What it serves after the change”. Approve the change, or Decline to keep serving what was approved before.
 
 A request answered elsewhere, or one that expired, says “This request is no longer waiting”.
