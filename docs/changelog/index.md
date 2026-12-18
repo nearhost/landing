@@ -2,6 +2,18 @@
 
 > For AI agents: the full Nearhost documentation index is at https://nearhost.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://nearhost.dev/docs/getting-started/install/ becomes https://nearhost.dev/docs/getting-started/install.md.
 
+## 0.22.0 (18 December 2026)
+
+On a networked core, coding agents now give you links that open on your other devices, instead of a local address that only works on the core's own machine. This helps most when the core runs on a headless box.
+
+### Improved
+
+- When your core is networked, the links coding agents share for approvals, documents and passthroughs now use the network address. You get one link that opens on your laptop, tablet or phone, not the same address twice.
+- The skill now prints a single link: the network one when there is one, otherwise the local one. This works with older cores too.
+- In the web app, tapping Show on a document request from a networked core now opens the document straight in the reader.
+
+[Full changelog on GitHub](https://github.com/nearhost/nearhost/releases/tag/v0.22.0)
+
 ## 0.21.1 (14 December 2026)
 
 ### Fixed
