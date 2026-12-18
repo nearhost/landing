@@ -60,7 +60,7 @@ A request that waits for you opens on its own screen. It says who asks, from whi
 
 - **Adding a project:** an agent's proposal. Review and add opens the project form, filled in from the proposal. Decline tells the agent no, with an optional reason under "Reason to tell the agent, if you decline".
 - **A passthrough:** `Open port <port>` or Decline. Where it's offered, `Always allow <agent> to open ports on <machine>` answers this one and the ones after it.
-- **A document:** Show the document or Decline. Where it's offered, `Always allow <agent> to show documents on <machine>` does the same for documents.
+- **A document:** Show the document or Decline. Show opens the document in the reader. Where it's offered, `Always allow <agent> to show documents on <machine>` does the same for documents, and opens this one too.
 - **A change to a project:** what its `.nearhostrc` now asks for under "Needs your approval", and the routes before and after under "What it serves after the change". Approve the change, or Decline to keep serving what was approved before.
 
 A request answered elsewhere, or one that expired, says "This request is no longer waiting".
