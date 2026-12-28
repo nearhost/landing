@@ -153,3 +153,18 @@ jobs:
           umbrella-dir: pr-preview
           pages-base-url: nearhost.dev
           qr-code: false
+
+  # Logs the deploy of the live site, so an incident shows what changed before it. A job of its own,
+  # so that previews never get id-token, which proves to DomainDash which repo this is.
+  log-deploy:
+    needs: [deploy]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: domaindash/deploy-action@de588a74235dc4b648794d75deec13912a9115f1 # 1.0.0
+        with:
+          team: team_8IRaJHkVDS
+          sites: nearhost.dev
+          status: ${{ needs.deploy.result }}
