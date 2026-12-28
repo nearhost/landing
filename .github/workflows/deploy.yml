@@ -118,6 +118,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      # Lets the DomainDash step prove which repo it runs in.
+      id-token: write
     # Every deploy pushes to gh-pages, so deploys queue rather than race. Without queue: max the
     # group holds one waiting job, and a newer one cancels it.
     concurrency:
@@ -132,7 +134,8 @@ jobs:
           name: site
           path: site
 
-      - if: github.event_name != 'pull_request'
+      - id: deploy
+        if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           folder: site
@@ -144,6 +147,14 @@ jobs:
           clean-exclude: |
             pr-preview/
             stats/
+
+      # Logs the deploy of the live site, so an incident shows what changed before it.
+      - if: always() && github.event_name != 'pull_request'
+        uses: domaindash/deploy-action@de588a74235dc4b648794d75deec13912a9115f1 # 1.0.0
+        with:
+          team: team_8IRaJHkVDS
+          sites: nearhost.dev
+          status: ${{ steps.deploy.outcome }}
 
       - if: github.event_name == 'pull_request'
         uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
