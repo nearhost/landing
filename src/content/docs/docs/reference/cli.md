@@ -468,7 +468,8 @@ Until the rule exists, a networked core waits, shows `waiting for the firewall r
 
 ```sh
 nearhost notify "Backup failed" "Exit status 1" --priority high --app backup
-make >build.log 2>&1 || tail -n 20 build.log | nearhost notify "Build failed" -
+log=$(make 2>&1) || printf '%s\n' "$log" | tail -n 20 |
+  nearhost notify "Build failed" -
 ```
 
 | Flag               | Effect                                                                                                                                                       |
