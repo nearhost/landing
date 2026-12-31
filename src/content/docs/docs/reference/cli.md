@@ -18,6 +18,8 @@ nearhost devices               List the devices paired with this Nearhost
 nearhost devices revoke <name> Unpair a device
 nearhost network token         Save the DNS provider's API token for the network's certificate
 nearhost network firewall      Let other devices reach Nearhost through Windows Firewall
+nearhost notify <title> [body] send a notification to your devices
+nearhost notify token ...      the tokens that send notifications over HTTPS
 nearhost up [project...]       start projects without the interface, until Ctrl-C
 nearhost add [path]            add a project, discovering its ports
 nearhost export [project]      write a project's setup to its .nearhostrc
@@ -51,7 +53,7 @@ With no subcommand, each of them prints its help and exits 0.
 
 Errors, warnings and notes go to stderr, so stdout holds only what the command prints when it works, for a pipe or `--json`. A blank line separates one from the next. An error starts with `Error:` and what happened. Under it come the reason in plain words, the steps to fix it (each command on its own line, so you can copy it) and a pointer to `nearhost doctor` when it checks the cause. A warning starts with `Warning:`, and a note, which needs nothing done, with `Note:`. At a terminal the label is in colour, unless `NO_COLOR` is set. The text wraps to the terminal's width, but a command never does. A mistyped command, an unknown flag or an argument a command does not take is an error too, which says how to see what the command takes, as `nearhost <command> --help`.
 
-With `--json`, which `nearhost status` and `nearhost doctor` take, each error, warning and note goes to stderr as one JSON object per line instead, with its `code`, `level`, `title` and, when it has them, `detail` and `fix`:
+With `--json`, which `nearhost status`, `nearhost doctor` and `nearhost notify` take, each error, warning and note goes to stderr as one JSON object per line instead, with its `code`, `level`, `title` and, when it has them, `detail` and `fix`:
 
 ```json
 {
@@ -104,6 +106,8 @@ These are the exit statuses a script can rely on:
 | `nearhost status`           | 3      | Nearhost is not running.                                                                                                   |
 | `nearhost service`          | 1      | `install` or `uninstall` failed, or this system has no service manager to use.                                             |
 | `nearhost up`               | 1      | Nothing can be served once every project has tried to start.                                                               |
+| `nearhost notify`           | 0      | A Nearhost listed the notification, pushed or not.                                                                         |
+|                             | 1      | No Nearhost took it, or with `--require-push`, nothing was pushed.                                                         |
 | `nearhost add`              | 130    | Ctrl-C or another stop signal interrupted it, and nothing was added.                                                       |
 | `nearhost untrust`          | not 0  | While trust remains: a system or browser store still trusts the CA, or could not be reached.                               |
 | `nearhost doctor`           | 1      | A check failed, or a project has an error. Warnings leave it at 0.                                                         |
@@ -458,6 +462,44 @@ Adds a Windows Firewall rule called `Nearhost` that lets other devices on privat
 
 Until the rule exists, a networked core waits, shows `waiting for the firewall rule` in `nearhost status`, and looks again every 30 seconds. See [On Windows: the firewall](/docs/other-devices/turn-it-on/#on-windows-the-firewall).
 
+## nearhost notify
+
+`nearhost notify <title> [body]` sends a notification to your paired devices and to Nearhost's list of notifications. From Nearhost 0.23.0. [Send notifications](/docs/guides/send-notifications/) has examples, and [Notifications](/docs/other-devices/notifications/) covers the devices.
+
+```sh
+nearhost notify "Backup failed" "Exit status 1" --priority high --app backup
+log=$(make 2>&1) || printf '%s\n' "$log" | tail -n 20 |
+  nearhost notify "Build failed" -
+```
+
+| Flag               | Effect                                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--app <name>`     | The app or script it is about. `Nearhost` is refused.                                                                                                        |
+| `--priority <p>`   | `low`, `normal` or `high`. The default is `normal`. A `low` one is listed without a push, unless it is the first with its `--key` since one that was pushed. |
+| `--link <address>` | An `http` or `https` address to open from it.                                                                                                                |
+| `--key <key>`      | A newer notification with the same key, from the same app and machine, replaces the older one in the list.                                                   |
+| `--id <id>`        | Send this ID only once, however often the command runs. 1 to 64 letters, digits, dots, underscores, colons or hyphens.                                       |
+| `--require-push`   | Exit 1 when nothing was pushed. It can't go with `--priority low`.                                                                                           |
+| `--json`           | Print the result as JSON: `id`, `duplicate`, `delivered`, any `reason`, and `core`, the Nearhost that took it.                                               |
+
+A title over 200 characters or a body over 4,000 is cut.
+
+Without a second argument, the body is what you pipe or redirect in. Piped input that hasn't started at once is left out, and input that has is read for up to 5 seconds. With `-` as the body, it waits for all of the input. In a loop that reads its own standard input, add `</dev/null` to the command, or it takes the loop's lines.
+
+It sends to a Nearhost this machine can reach on a socket in `~/.nearhost`: its own, or one connected to it over SSH. One that can push comes first, and its own comes first among those. If that one can't push, it tries the next, with the same ID. `NEARHOST_SOCKET` names the only one to use.
+
+It exits 0 once a Nearhost has listed the notification. If nothing was pushed, it warns with the reason ([`notify.not-pushed`](/docs/reference/errors/#notify.not-pushed)), except for a `low` one. With `--require-push` that is an error ([`notify.push-required`](/docs/reference/errors/#notify.push-required)). At a terminal it says how many devices it went to. Elsewhere it prints nothing when it works, so cron sends no mail.
+
+### nearhost notify token
+
+Manages the tokens that let a script or an app elsewhere on your network send notifications to this machine's Nearhost over HTTPS. A token can do nothing else.
+
+- `nearhost notify token add <name>` makes a token and prints it, alone, on stdout, so `TOKEN=$(nearhost notify token add ci)` holds it. A note on stderr says to keep it, because it isn't shown again ([`notify.token-made`](/docs/reference/errors/#notify.token-made)). The name is up to 32 letters, digits, dots, underscores or hyphens, and shows with the notifications it sends.
+- `nearhost notify token list` lists each token's name, when it was made and when it was last used.
+- `nearhost notify token remove <name>` ends a token. It is refused from then on.
+
+See [Over HTTPS, with a token](/docs/guides/send-notifications/#over-https-with-a-token).
+
 ## nearhost add
 
 Adds a project. It discovers the routes from the project's files, prints them and saves the project. At a terminal it asks when it needs to: whether to trust the official presets, which suggested presets to enable, which port is the web app, whether to add a server it does not know, and whether to approve hosts, a main name or Docker access that the project's `.nearhostrc` or presets ask for, and loopback ports that its `.nearhostrc` adds. Without a terminal it stops rather than approve them. It starts nothing and changes no file in the project.
@@ -660,6 +702,10 @@ Each line prints as soon as its check finishes, so a slow server does not hold b
 | `Network page`                     | Whether the core serves its page, which devices pair on. It fails when the core runs with `--web-port 0`. ([`network.no-page`](/docs/reference/errors/#network.no-page))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `Network certificate`              | Where the page's certificate comes from: `Let's Encrypt, expires YYYY-MM-DD`, or `local CA (install the profile on each device from http://<address>/profile.mobileconfig)`. It fails when the core cannot read or load the certificate. ([`network.cert`](/docs/reference/errors/#network.cert))                                                                                                                                                                                                                                                                                                                                                        |
 | `Network firewall`                 | On Windows, whether the firewall rule is in place. The fix is to run `nearhost network firewall` in a terminal. ([`network.firewall`](/docs/reference/errors/#network.firewall))                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `Push to <device>`                 | Only for a device with [notifications](/docs/other-devices/notifications/) on, or whose subscription ended: when its app last confirmed them, and when a push service last accepted a push. It warns when the latest push failed. ([`notify.push-failed`](/docs/reference/errors/#notify.push-failed))                                                                                                                                                                                                                                                                                                                                                   |
+| `Push`                             | Only shown when a device has notifications on and networked mode is off, so none is pushed to it ([`notify.push-off`](/docs/reference/errors/#notify.push-off)), or when pushes could not be checked. It warns.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `Push file`                        | Only shown when Nearhost cannot use `push.json`. It fails. Repair the file, or delete it: every device then has to turn notifications on again. ([`notify.push-file`](/docs/reference/errors/#notify.push-file))                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `Token file`                       | Only shown when Nearhost cannot use `notify-tokens.json`. It fails, and no sender's token works. Repair the file, or delete it and make each sender a new token. ([`notify.token-file`](/docs/reference/errors/#notify.token-file))                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ### Project checks
 
@@ -891,4 +937,4 @@ These change what Nearhost does. Set them in the shell that runs it. On macOS an
 | `NEARHOST_NO_UPDATE_CHECK` | `1` turns off the daily check for a new release. See [nearhost update](#nearhost-update).                                                                                                                                                                                                                                                      |
 | `NEARHOST_TRANSPORT`       | `per-process` makes Nearhost on macOS and Linux reach servers the way it does on Windows: one `ssh` process per forward instead of one shared ControlMaster connection per server. Use it to rule the ControlMaster out when a server's connection misbehaves. Any other value is ignored. See [SSH transport](/docs/concepts/ssh-transport/). |
 
-The installers take `NEARHOST_VERSION`, `NEARHOST_INSTALL_DIR`, `NEARHOST_NO_PATH` and `NEARHOST_SKIP_SETCAP`: see [Install](/docs/getting-started/install/). The coding agent skill takes `NEARHOST_SOCKET`: see [How it works](/docs/coding-agents/how-it-works/). Projects that call back into Nearhost from a container use `NEARHOST_CA_CERT`: see [Container callbacks](/docs/guides/container-callbacks/).
+The installers take `NEARHOST_VERSION`, `NEARHOST_INSTALL_DIR`, `NEARHOST_NO_PATH` and `NEARHOST_SKIP_SETCAP`: see [Install](/docs/getting-started/install/). The coding agent skill and `nearhost notify` take `NEARHOST_SOCKET`: see [How it works](/docs/coding-agents/how-it-works/). Projects that call back into Nearhost from a container use `NEARHOST_CA_CERT`: see [Container callbacks](/docs/guides/container-callbacks/).

@@ -17,9 +17,9 @@ On an iPhone or iPad, pair in the browser first and add it to the Home Screen af
 
 ## Finding your way
 
-On a wide screen a sidebar lists the sections: Overview, Waiting for you, Documents and This machine. Below them, Machines lists this machine and each server, with a button to add a server. The foot says which name this device is paired as.
+On a wide screen a sidebar lists the sections: Overview, Waiting for you, Notifications, Documents and This machine. Below them, Machines lists this machine and each server, with a button to add a server. The foot says which name this device is paired as.
 
-On a phone the sections are a bar at the bottom: Overview, Waiting, Documents and Machine.
+On a phone the sections are a bar at the bottom: Overview, Waiting, Alerts, Documents and Machine. Alerts is the notifications.
 
 The header names the machine and the connection's state: Live, Connecting…, `Can't reach <machine>` or Not paired. While it isn't live, buttons that change things are off, and a note says why and how old what you see is.
 
@@ -103,6 +103,10 @@ The Aa button in the reader picks the document style:
 
 The style you pick is kept on this device for every document.
 
+## Notifications
+
+Notifications lists what Nearhost, your scripts and your agents have sent you, newest first. **Enable notifications** has them pushed to this device with the app closed. On an iPhone or iPad, add the app to the Home Screen first. See [Notifications](/docs/other-devices/notifications/). Needs Nearhost 0.23.0 or later.
+
 ## This machine and devices
 
 This machine shows how the core serves: its status, its page address, and on a networked core the projects' domain and where its certificates come from. It also shows the core's version and the app's.
@@ -114,6 +118,7 @@ On this device holds settings kept on the device you're using:
 - **Open projects in:** The app or Browser. Browser makes Preview open projects in the browser.
 - **Document style:** Paper, Match app or As written.
 - **Appearance:** System, Light or Dark. System follows the device's own setting.
+- **Notifications:** Notification settings opens [what this device is notified about](/docs/other-devices/notifications/#what-nearhost-tells-you).
 
 ## On a networked core
 
@@ -125,7 +130,7 @@ When something is opened while the app is in front, a bar below the header says 
 
 ## Offline
 
-The app keeps its own files on the device, so it opens even when it can't reach the core. A short drop keeps the screen you're on. After 10 seconds without an answer, or at once when the core hasn't answered since the app opened, every screen shows "Can't reach" the machine instead.
+The app keeps its own files on the device, so it opens even when it can't reach the core. A short drop keeps the screen you're on. After 10 seconds without an answer, or at once when the core hasn't answered since the app opened, every screen but Notifications shows "Can't reach" the machine instead. Notifications shows the ones kept on this device.
 
 It lists what to check:
 

@@ -49,6 +49,7 @@ Copies go to the clipboard through the terminal, over OSC 52, and through `pbcop
 | `n`      | Add a project, on the selected server or the selected project's server.                                                                                                                                      |
 | `s`      | Add a server.                                                                                                                                                                                                |
 | `p`      | Review the next request a coding agent is waiting on.                                                                                                                                                        |
+| `N`      | List the [notifications](/docs/other-devices/notifications/). `enter` opens one's link, `space` shows all of it, `r` marks all read. Needs Nearhost 0.23.0 or later.                                         |
 | `?`      | Show or hide every key.                                                                                                                                                                                      |
 | `q`      | Quit. When this interface started Nearhost and no other interface is open on it, asks whether to stop it or leave it running, unless `keep_running` in the config answers. Otherwise Nearhost keeps running. |
 

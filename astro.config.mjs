@@ -76,6 +76,7 @@ export default defineConfig({
             `- [Review Claude Code's plans in your browser](${twin('docs/guides/review-claude-code-plans')})`,
             `- [Open a coding agent's localhost preview in your browser](${twin('docs/guides/agent-browser-previews')})`,
             `- [Claude Code shows a localhost URL you can't open](${twin('docs/guides/claude-code-localhost-url')})`,
+            `- [Send notifications to your phone from a script](${twin('docs/guides/send-notifications')})`,
             '',
             docsIndex(fileURLToPath(new URL('./src/content/docs/', import.meta.url)), site),
             // Last, as in the sidebar.

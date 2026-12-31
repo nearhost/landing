@@ -25,6 +25,7 @@ If you leave it off, nothing changes. Projects keep their `.test` names, and the
 3. [Choose a certificate](/docs/other-devices/certificates/): Let's Encrypt, or the local CA and its profile.
 4. [Pair each device](/docs/other-devices/pairing/) with `nearhost pair`.
 5. [Install the web app](/docs/other-devices/the-web-app/) on the device.
+6. [Turn on notifications](/docs/other-devices/notifications/), if you want the device to tell you when something needs you.
 
 ## One name everywhere
 
