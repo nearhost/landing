@@ -23,7 +23,7 @@ A script can put a notification on your phone, tablet and browser through Nearho
 ```sh
 nearhost notify "Build done"
 nearhost notify "Backup failed" "Exit status 1" --app backup --priority high
-make 2>&1 | tail -n 20 | nearhost notify "Build failed" - --link https://example.com/builds
+make >build.log 2>&1 || tail -n 20 build.log | nearhost notify "Build failed" - --link https://example.com/builds
 ```
 
 The first argument is the title and the second the text. With `-`, the text comes from standard input.
@@ -41,9 +41,9 @@ nearhost notify "Disk nearly full" "leto: 96%" --app disk --key leto-root --prio
 nearhost notify "Disk is fine again" "leto: 71%" --app disk --key leto-root --priority low
 ```
 
-Nearhost pushes that `low` one, because it pushed the alert before it. The next `low` one with the same key stays quiet, so a check can report "fine" on each run.
+Nearhost pushes that `low` one, because it pushed the alert before it. A key doesn't stop repeats: each `high` or `normal` one is pushed again. So send when the state changes, not on each run. Frequent reports also push older notifications out of the 500 that Nearhost keeps.
 
-The command also works on a server that has `nearhost` installed and no core of its own: it sends to the Nearhost connected to that server over SSH. When it can reach several, it picks one that can push. The [CLI reference](/docs/reference/cli/#nearhost-notify) has the order and all the flags.
+The command also works on a server that has `nearhost` installed and no core of its own: it sends to the Nearhost connected to that server over SSH. The [CLI reference](/docs/reference/cli/#nearhost-notify) says which it picks when there are several.
 
 ### Have a fallback
 
@@ -70,7 +70,13 @@ curl --fail --silent --show-error --max-time 12 \
   http://nearhost/v1/notifications
 ```
 
-`ls ~/.nearhost/*.sock` shows the name to use in place of `k3f9q2`. Yours stays the same across restarts. The socket answers while Nearhost is connected to the server.
+`ls ~/.nearhost/*.sock` shows the name to use in place of `k3f9q2`. Yours stays the same across restarts. If there are several, ask each whose it is: `machine` in the answer names the core's machine.
+
+```sh
+curl --unix-socket ~/.nearhost/k3f9q2.sock http://nearhost/v1
+```
+
+The socket answers while Nearhost is connected to the server.
 
 Nearhost on macOS or Linux asks for no token here. If yours runs on a Windows laptop, add `-H @"$HOME/.nearhost/k3f9q2.token"`, which sends the token that Nearhost keeps beside the socket. A [Windows server](/docs/coding-agents/how-it-works/#windows-servers) has a port in place of the socket.
 
@@ -91,6 +97,17 @@ The body takes `title`, `body`, `link`, `priority`, `app`, `key` and `id`, with 
 | `push-failed`   | The push services didn't take it.                       |
 | `pending`       | Nearhost is still trying, for up to 10 minutes.         |
 
+The status is 200 even when `delivered` is 0, so `curl --fail` succeeds with nothing pushed. A script with a fallback has to check `delivered`. With the request's JSON in `backup.json` and [jq](https://jqlang.org) installed:
+
+```sh
+curl --fail --silent --show-error --max-time 12 \
+  --unix-socket ~/.nearhost/k3f9q2.sock \
+  -H 'Content-Type: application/json' -d @backup.json \
+  http://nearhost/v1/notifications |
+  jq -e '.delivered > 0' >/dev/null ||
+  echo "Backup failed" | mail -s "Backup failed" you@example.com
+```
+
 ## Over HTTPS, with a token
 
 For a container, a NAS or anything else on your network, make a token on the core's machine:
@@ -99,32 +116,34 @@ For a container, a NAS or anything else on your network, make a token on the cor
 nearhost notify token add ci
 ```
 
-It prints the token once. The token can send notifications and do nothing else, and Nearhost keeps only its hash. Send to the page's address on your domain:
+It prints the token once. The token can send notifications and do nothing else, and Nearhost keeps only its hash. Where the script runs, put the token in the environment variable `NEARHOST_TOKEN`. Then send to the page's address on your domain:
 
 ```sh
-curl --fail --silent --show-error --max-time 12 \
+curl --fail --silent --show-error --max-time 12 --cacert root.crt \
   -H "Authorization: Bearer $NEARHOST_TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"title": "Deploy finished", "app": "deploy"}' \
   https://nearhost.lab.example.com:6327/api/v1/notifications
 ```
 
-The body and the answer are the same as on the socket. The app shows the token's name beside the app's, as "deploy via ci".
+The body and the answer are the same as on the socket, so check `delivered` here too. The app shows the token's name beside the app's, as "deploy via ci".
 
 - The core has to be in [networked mode](/docs/other-devices/turn-it-on/), and the sender's address in one of its [`allow` ranges](/docs/other-devices/turn-it-on/#who-may-connect).
-- With `certificates: ca`, the sender has to trust Nearhost's [local CA](/docs/other-devices/certificates/).
+- The sender has to [resolve `nearhost.<domain>`](/docs/other-devices/names/) to the core's machine.
+- With `certificates: ca`, the default, the sender has to trust Nearhost's local CA. Copy `root.crt` to it from [the folder on the core's machine](/docs/guides/container-callbacks/#trusting-the-local-ca), and name it with `--cacert`, as above. Copy only that file: the CA's private key is beside it.
+- With `certificates: acme`, leave `--cacert` out. A sender that can't be given a CA file needs this setting, which gets [Let's Encrypt certificates](/docs/other-devices/certificates/#acme-lets-encrypt).
 
 `nearhost notify token list` shows when each token was last used, and `nearhost notify token remove ci` ends one.
 
 ## From a tool that sends to ntfy
 
-[ntfy](https://ntfy.sh) is a notification service that many tools can send to. Nearhost takes ntfy's basic publish requests, so for a tool that uses only the fields below you change the address and the token:
+[ntfy](https://ntfy.sh) is a notification service that many tools can send to. Nearhost takes ntfy's basic publish requests, so for a tool that uses only the fields below you change the address and the token. What the HTTPS address needs, this one needs too, the certificate included.
 
 - **Server address:** `https://nearhost.lab.example.com:6327/ntfy`
 - **Token:** one from `nearhost notify token add`, as a bearer token, or as the password with any user name
 
 ```sh
-curl -H "Authorization: Bearer $NEARHOST_TOKEN" \
+curl --cacert root.crt -H "Authorization: Bearer $NEARHOST_TOKEN" \
   -H 'Title: Backup failed' -H 'Priority: high' \
   -d 'Exit status 1' \
   https://nearhost.lab.example.com:6327/ntfy/backup
@@ -132,20 +151,20 @@ curl -H "Authorization: Bearer $NEARHOST_TOKEN" \
 
 A `POST` or `PUT` of text to `/ntfy/<topic>` works, and so does JSON sent to `/ntfy`. Nearhost reads these fields:
 
-| ntfy                                       | In Nearhost                                                              |
-| ------------------------------------------ | ------------------------------------------------------------------------ |
-| Topic                                      | The app's name. You don't create or subscribe to topics.                 |
-| Title                                      | The title. Without one, the topic is the title.                          |
-| Message                                    | The text, cut at 4,000 characters                                        |
-| Priority 1 or 2, `min` or `low`            | `low`: listed, not pushed                                                |
-| Priority 3, `default` or none              | `normal`                                                                 |
-| Priority 4 or 5, `high`, `max` or `urgent` | `high`                                                                   |
-| Click                                      | The link. Nearhost drops one it can't open, such as a `mailto:` address. |
+| ntfy                                       | In Nearhost                                                                 |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| Topic                                      | The app's name. You don't create or subscribe to topics.                    |
+| Title                                      | The title. Without one, the topic is the title.                             |
+| Message                                    | The text, cut at 4,000 characters. An empty one becomes `triggered`.        |
+| Priority 1 or 2, `min` or `low`            | `low`: listed, not pushed                                                   |
+| Priority 3, `default` or none              | `normal`                                                                    |
+| Priority 4 or 5, `high`, `max` or `urgent` | `high`                                                                      |
+| Click                                      | The link. Nearhost drops one [it doesn't take](#limits) and sends the rest. |
 
 It handles the rest of ntfy like this:
 
 - **Ignored:** tags, action buttons, icons, attached URLs, email and Markdown. The notification goes without them.
-- **Refused:** a delayed message, because sending it at once would be wrong. Also a send without a token, a send with `GET`, a message over 128 KiB, and a topic called `nearhost`.
+- **Refused:** a delayed message, because sending it at once would be wrong. Also a send with `GET`, a message over 128 KiB, a topic called `nearhost`, and an address with anything after the topic. A token given in the address doesn't count, so that send is refused too.
 - **Not there:** files, and ntfy's subscribing side. Nearhost reads an uploaded file as text, and ntfy's apps can't read from Nearhost.
 
 The reply looks like ntfy's and comes as soon as Nearhost has listed the notification. It doesn't say whether a push went out. A script that needs to know should use `nearhost notify --require-push`, or the HTTPS address above.
@@ -154,7 +173,7 @@ The reply looks like ntfy's and comes as soon as Nearhost has listed the notific
 
 - An app can send 30 notifications in 5 minutes. All the apps of one machine or token can send 100 between them. Past that, Nearhost answers 429 with a `Retry-After` header.
 - Nearhost cuts a title at 200 characters and a text at 4,000. The push may carry less of a long text, and the app shows the rest.
-- A link is an `http` or `https` address without a user name, or a path in Nearhost's app that starts with one `/`.
+- A link is an `http` or `https` address without a user name, or a path in Nearhost's app that starts with one `/`. Nearhost refuses a notification with any other kind, with a link over 2,048 characters, or with a host that isn't ASCII: write that host in its `xn--` form. The ntfy address drops the link instead.
 - You can't call your app Nearhost. Nearhost keeps that name for its own notifications.
 
 A notification can show on a locked screen, so keep passwords and tokens out of it.

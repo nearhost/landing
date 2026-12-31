@@ -1,6 +1,6 @@
 ---
-title: Notifications on your phone or tablet
-description: Turn on push notifications in Nearhost's web app on an iPhone, iPad or Android device, choose what it tells you about, mute a sender, and see what the push services can read.
+title: Notifications on your phone, tablet or computer
+description: Turn on push notifications in Nearhost's web app on an iPhone, iPad, Android device or computer, choose what it tells you about, mute a sender, and see what the push services can read.
 sidebar:
   label: Notifications
   order: 7
@@ -16,17 +16,19 @@ You need a core in [networked mode](/docs/other-devices/turn-it-on/) and a [pair
 
 ## Turn them on
 
-On an iPhone or iPad, the app has to be on the Home Screen first. iOS gives push notifications to Home Screen apps only, so a Safari tab can't take them.
+On an iPhone or iPad, the app has to be on the Home Screen first, as a Safari tab can't take push notifications. You also need iOS or iPadOS 16.4 or later: on an older one, **Enable notifications** never appears.
 
 1. Pair in Safari, then tap Share and Add to Home Screen. [Pairing](/docs/other-devices/pairing/#on-an-iphone-or-ipad) has the steps.
 2. Open Nearhost from the Home Screen.
 3. Tap **Enable notifications**, on the overview or the notifications page, and allow them when iOS asks.
 
-On Android or a computer, tap **Enable notifications** in the browser or the installed app.
+On Android or a computer, tap **Enable notifications** in the browser or the installed app. On a computer, the browser may have to be running for a push to arrive.
+
+To notify the core's own machine, open the network address there, such as `https://nearhost.lab.example.com:6327`, and [pair that browser](/docs/other-devices/pairing/#on-android-and-computers) first.
 
 To check, open **Notification settings** with the gear on the notifications page, and tap **Send a test**. "Test from Nearhost" should arrive in a few seconds.
 
-Turn them on for each device you want to notify. If you once blocked them, the app says "Notifications are blocked for Nearhost in this device's settings." Allow them there, then come back.
+Turn them on for each device you want to notify. If the app says "Notifications are blocked for Nearhost in this device's settings.", allow them in those settings, come back to the app and tap **Enable notifications**.
 
 ## What Nearhost tells you
 
@@ -40,13 +42,13 @@ Each device has a switch for each of these, under "From Nearhost" in Notificatio
 | Projects and servers with problems        | A project fails, or Nearhost has tried to reach a server for 2 minutes. You hear once for each problem, and once more when it is over.   |
 | New devices                               | Another device is paired with this core.                                                                                                 |
 
-Tap a request and its page opens, with the answer buttons. Nearhost stops trying to push a request once somebody has answered it or it has expired.
+Tap a request and its page opens, where you can answer it. Nearhost stops trying to push a request once somebody has answered it or it has expired.
 
 Scripts and agents send notifications too. [Send notifications](/docs/guides/send-notifications/) covers scripts, and [How agents reach Nearhost](/docs/coding-agents/how-it-works/#when-an-agent-notifies-you) says when an agent sends one.
 
 ## Mute a sender
 
-Open the **⋯** menu beside a notification. For one that a script or an agent sent, it offers to mute that app on that machine, such as "Mute backup on mini", or "Mute everything from mini". For one of Nearhost's own, it has the switch from the table above.
+On a device with notifications on, each one in the list has a **⋯** menu. For one that a script or an agent sent, it offers "Mute backup on mini" and "Mute everything from mini". If the sender gave no app name, the first reads "Mute what mini sends without an app". For one of Nearhost's own, the menu has the switch from the table above.
 
 A mute applies to the device you set it on. Muted notifications stay in the list; Nearhost doesn't push them to that device. Notification settings lists what you muted, with **Unmute**.
 
@@ -56,7 +58,7 @@ A device needs the internet to be notified. It doesn't need the network Nearhost
 
 Opening Nearhost's own pages still needs that network. Away from it, a tap on a request reaches the app but not the core, so connect your VPN to answer. You can read the text: each device keeps the last 100 notifications pushed to it, and the notifications page shows them when it can't reach the core. Unpair or revoke the device, and the app deletes them when it next finds out.
 
-If a device is off or has no connection, the push service holds a notification for up to 24 hours. A request it holds only until the request expires.
+If a device is off or has no connection, the push service holds a notification for up to 24 hours. It drops an agent's request sooner, when the request expires. A `.nearhostrc` change doesn't expire, so it is held like the rest.
 
 ## Read them
 
@@ -76,7 +78,7 @@ While the app is open on a device, new ones show as a banner in the app and aren
 
 Nearhost encrypts the title, text, link and sender on the core's machine, with a key that the device's browser made, and only that browser can decrypt them. The encryption is Web Push's own ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291)).
 
-The push service still sees that your core sent a push, when, from which internet address and for which device. It also sees whether the push is urgent and how long to hold it. Nearhost pads each push to the same size, so its length says nothing about the text.
+The push service still sees that your core sent a push, when, from which internet address and for which device. Your core signs each push with a key of its own, the same for all your devices, so the service can tell that they belong to one core. It also sees whether the push is urgent and how long to hold it. Nearhost pads each push to the same size, so its length says nothing about the text.
 
 Your lock screen shows the text as your device's settings allow. Nearhost shortens home folder paths to `~` in its own notifications. It sends what a script wrote as it is, so don't put a secret in one.
 
