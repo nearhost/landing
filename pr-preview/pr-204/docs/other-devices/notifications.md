@@ -24,7 +24,7 @@ To notify the core's own machine, open the network address there, such as `https
 
 To check, open **Notification settings** with the gear on the notifications page, and tap **Send a test**. "Test from Nearhost" should arrive in a few seconds.
 
-Turn them on for each device you want to notify. If the app says "Notifications are blocked for Nearhost in this device's settings.", allow them in those settings, come back to the app and tap **Enable notifications**.
+Turn them on for each device you want to notify. If the app says "Notifications are blocked for Nearhost in this device's settings.", allow them in those settings, come back to the app and tap **Enable notifications** or **Turn on again**.
 
 ## What Nearhost tells you
 

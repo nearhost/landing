@@ -20,7 +20,8 @@ A script can put a notification on your phone, tablet and browser through Nearho
 ```sh
 nearhost notify "Build done"
 nearhost notify "Backup failed" "Exit status 1" --app backup --priority high
-make >build.log 2>&1 || tail -n 20 build.log | nearhost notify "Build failed" - --link https://example.com/builds
+log=$(make 2>&1) || printf '%s\n' "$log" | tail -n 20 |
+  nearhost notify "Build failed" - --link https://example.com/builds
 ```
 
 The first argument is the title and the second the text. With `-`, the text comes from standard input.
@@ -161,7 +162,7 @@ A `POST` or `PUT` of text to `/ntfy/<topic>` works, and so does JSON sent to `/n
 It handles the rest of ntfy like this:
 
 - **Ignored:** tags, action buttons, icons, attached URLs, email and Markdown. The notification goes without them.
-- **Refused:** a delayed message, because sending it at once would be wrong. Also a send with `GET`, a message over 128 KiB, a topic called `nearhost`, and an address with anything after the topic. A token given in the address doesn't count, so that send is refused too.
+- **Refused:** a delayed message, because sending it at once would be wrong. Also a send with `GET`, a message over 128 KiB, a topic called `nearhost`, and an address with anything after the topic. Nearhost doesn't read ntfy's `?auth=` in the address, so a send with its token only there is refused too.
 - **Not there:** files, and ntfy's subscribing side. Nearhost reads an uploaded file as text, and ntfy's apps can't read from Nearhost.
 
 The reply looks like ntfy's and comes as soon as Nearhost has listed the notification. It doesn't say whether a push went out. A script that needs to know should use `nearhost notify --require-push`, or the HTTPS address above.
