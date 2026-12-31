@@ -2,6 +2,25 @@
 
 > For AI agents: the full Nearhost documentation index is at https://nearhost.dev/llms.txt. Every docs page is also available as Markdown: replace the trailing slash with `.md`, so https://nearhost.dev/docs/getting-started/install/ becomes https://nearhost.dev/docs/getting-started/install.md.
 
+## 0.23.0 (31 December 2026)
+
+Nearhost can now notify your phone, tablet or browser with the app closed. You hear when a coding agent waits for your answer or a project fails, and your own scripts can send notifications too.
+
+### New
+
+- Turn on notifications in the web app on a paired device, with your core in networked mode. On an iPhone or iPad, add the app to the Home Screen first.
+- Nearhost tells you about requests waiting for you, documents and ports opened without asking, new projects, projects and servers with problems, and new devices. Each device has a switch for each of these.
+- `nearhost notify "Backup failed"` sends a notification from a script. With `--require-push` it fails when nothing was pushed, so the script can reach you another way.
+- `nearhost notify token add` makes a token for anything else on your network to send with over HTTPS.
+- Tools that can send to ntfy can send to Nearhost with a new address and token, if they use only a topic, title, message, priority and link.
+- Coding agents can notify you when you asked them to, or when long work has finished or is stuck. Update the skill to get this.
+- The web app lists your notifications, and you can mute a sender on each device. In the terminal app, press `N`.
+- `nearhost doctor` checks how pushes to each device are going.
+
+If you go back to an older version, turn notifications off on each device first.
+
+[Full changelog on GitHub](https://github.com/nearhost/nearhost/releases/tag/v0.23.0)
+
 ## 0.22.0 (18 December 2026)
 
 On a networked core, coding agents now give you links that open on your other devices, instead of a local address that only works on the core's own machine. This helps most when the core runs on a headless box.

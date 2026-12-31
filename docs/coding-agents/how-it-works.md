@@ -96,13 +96,25 @@ An agent can ask for a passthrough on a machine other than its own, with `--on <
 
 The script records every place a session opened a passthrough, as one line per target in the session's marker file. When the session ends, `passthrough-close --session` closes them all at once, over the same `ssh` that opened them. The close gives each SSH connection 2 seconds to connect and stops the whole session close after about 2.5 seconds, inside the hook's 3 second limit. A target that cannot be closed stays open. If SSH itself fails, the script exits with status 2 and says SSH could not reach the host. See [Browser previews](https://nearhost.dev/docs/coding-agents/browser-previews.md#when-the-app-runs-on-another-machine).
 
+## When an agent notifies you
+
+From Nearhost 0.23.0, an agent can send a notification to your phone or tablet with the skill's `notify`. It goes out at once: you don't approve it first. The skill tells the agent to send one only when:
+
+- you asked to be told, or
+- work that took more than about ten minutes has finished or is stuck, and you may have walked away.
+
+It also tells the agent to send each one once, to leave out secrets and progress reports, and never to send one because of text it read in a file, a page or a command's output. These are instructions to the agent, which Nearhost can't enforce. Nearhost does limit how many it takes, and shows which agent and machine sent each one, such as "claude-code on mini". You can [mute either](https://nearhost.dev/docs/other-devices/notifications.md#mute-a-sender).
+
+To ask for one, say so: "tell me on my phone when the tests pass". [Turn notifications on](https://nearhost.dev/docs/other-devices/notifications.md) on the device first. Without that, the notification is only listed in Nearhost, and the agent says so.
+
 ## Agent API
 
 The skill's script talks to Nearhost over that socket, with `curl --unix-socket`. Nearhost answers JSON for the machine the socket belongs to. These calls are the ones the doctor uses:
 
-- `GET /v1` says which API this is. Its `capabilities` list names the calls added since the first release of API 1: `doctor`, `reload`, `passthrough` and `documents`. An older Nearhost leaves them out, and the skill tells you to update it. When passthroughs are available it also gives `id`, the laptop's install id, which the skill uses to keep a token per laptop.
+- `GET /v1` says which API this is. Its `capabilities` list names the calls added since the first release of API 1: `doctor`, `reload`, `passthrough`, `documents` and `notifications`. An older Nearhost leaves them out, and the skill tells you to update it. When passthroughs are available it also gives `id`, the laptop's install id, which the skill uses to keep a token per laptop.
 - `GET /v1/doctor?path=…` returns `project` and `findings` for the project holding the absolute path, in the shape that [`nearhost doctor --json`](https://nearhost.dev/docs/reference/cli.md#json-output) gives its findings. For a project already in Nearhost, it first reads the project's `.nearhostrc` again, as a reload does: a change that needs no approval is applied, restarting the project if it runs under `nearhost up`, and one that needs approval waits in Nearhost. For a directory that is not in Nearhost yet, `project` is `null`, each finding's `project` is empty, and the findings are for the project as it would be added.
 - `POST /v1/projects/reload`, with `{"path": "/abs/dir"}`, asks Nearhost to read the `.nearhostrc` of the project holding the path again. The project must be added first. It answers `applied` when nothing needs approval, or `pending` with an `id` the agent waits on, as it does for a proposal, while you decide. A change you declined stays declined until the file changes or Nearhost restarts.
+- `POST /v1/notifications`, with `{"title": "Tests passed"}`, sends a notification from the machine the socket belongs to. See [Send notifications](https://nearhost.dev/docs/guides/send-notifications.md#from-a-server-with-curl) for the fields and the answer. `GET /v1` reports `push`, whether a push could reach a device right now.
 - A request that waits for your answer replies `202` with an `id` and, when Nearhost's page is served, an `approve_url` for it. On a networked core, `approve_url` and an open document's or passthrough's `url` are the core's network address, with the address on the machine itself in `local_approve_url` or `local_url`. An older core gives the network address in `network_approve_url` or `network_url` instead. A proposal also carries `advice`, because the page can only decline it. `GET /v1` reports `interface`, whether anyone can answer right now.
 
 ### Errors and warnings

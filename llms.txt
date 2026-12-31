@@ -23,6 +23,7 @@ Start with [Introduction](https://nearhost.dev/docs/getting-started/introduction
 - [Review Claude Code's plans in your browser](https://nearhost.dev/docs/guides/review-claude-code-plans.md)
 - [Open a coding agent's localhost preview in your browser](https://nearhost.dev/docs/guides/agent-browser-previews.md)
 - [Claude Code shows a localhost URL you can't open](https://nearhost.dev/docs/guides/claude-code-localhost-url.md)
+- [Send notifications to your phone from a script](https://nearhost.dev/docs/guides/send-notifications.md)
 
 ## Getting started
 
@@ -51,6 +52,7 @@ Start with [Introduction](https://nearhost.dev/docs/getting-started/introduction
 - [Certificates for other devices](https://nearhost.dev/docs/other-devices/certificates.md): Choose Let's Encrypt through Cloudflare DNS, or the local CA and its profile, so each device trusts nearhost.<domain> and your project names over HTTPS.
 - [Pairing devices and signing in to sites](https://nearhost.dev/docs/other-devices/pairing.md): Pair a tablet or second computer with nearhost pair, list and revoke devices, and see how a paired device is signed in to your projects.
 - [The web app](https://nearhost.dev/docs/other-devices/the-web-app.md): Use Nearhost's web app on the machine or on a paired tablet or phone to see your projects, preview them, answer agents' requests, add projects and servers, and read documents.
+- [Notifications on your phone, tablet or computer](https://nearhost.dev/docs/other-devices/notifications.md): Turn on push notifications in Nearhost's web app on an iPhone, iPad, Android device or computer, choose what it tells you about, mute a sender, and see what the push services can read.
 
 ## Concepts
 
@@ -96,6 +98,7 @@ Start with [Introduction](https://nearhost.dev/docs/getting-started/introduction
 - [Open a coding agent's localhost preview in your browser](https://nearhost.dev/docs/guides/agent-browser-previews.md): Open the dev server or page a coding agent on a server is running in your own browser while it works, after you allow it in Nearhost.
 - [Claude Code shows a localhost URL you can't open](https://nearhost.dev/docs/guides/claude-code-localhost-url.md): Why the localhost address Claude Code prints shows nothing on your laptop when it runs on a server over SSH, and how to open that port with ssh -L or with Nearhost.
 - [Show Nearhost in Herdr](https://nearhost.dev/docs/guides/show-nearhost-in-herdr.md): Install Nearhost's panel for the Herdr desktop app, to see your servers, projects, documents and log beside your terminals, and answer agents' requests from there.
+- [Send notifications to your phone from a script](https://nearhost.dev/docs/guides/send-notifications.md): Notify your phone or tablet when a build ends or a backup fails, with nearhost notify, with curl from a server or over HTTPS, or from a tool that can already send to ntfy.
 
 ## Changelog
 

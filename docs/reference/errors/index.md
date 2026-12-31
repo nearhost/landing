@@ -1415,7 +1415,7 @@ Nearhost could not draw its page.
 
 **Error** · status 401
 
-A browser asked for Nearhost's API without the page's cookie or a paired device's.
+A request to Nearhost's API had neither the page's cookie nor a paired device's, or one that sends a notification had no valid sender's token.
 
 <h3 id="proxy.api-write-refused"><code>proxy.api-write-refused</code></h3>
 
@@ -1568,6 +1568,94 @@ A device made too many wrong attempts to pair or sign in, so it must wait.
 **Error** · status 503
 
 A site on the network domain needs a paired device, and Nearhost's page, where devices pair, is not served.
+
+## Notifications
+
+See [Notifications](https://nearhost.dev/docs/other-devices/notifications.md) and [Send notifications](https://nearhost.dev/docs/guides/send-notifications.md).
+
+<h3 id="notify.device-needed"><code>notify.device-needed</code></h3>
+
+**Error** · status 409
+
+The request is about one device's notifications, so only a paired device can make it, for itself.
+
+<h3 id="notify.history"><code>notify.history</code></h3>
+
+**Warning**
+
+Nearhost could not use the history of notifications on disk; notifications go on.
+
+<h3 id="notify.invalid"><code>notify.invalid</code></h3>
+
+**Error** · status 400
+
+A notification was refused because one of its fields is missing or not allowed.
+
+<h3 id="notify.not-pushed"><code>notify.not-pushed</code></h3>
+
+**Warning**
+
+A notification was listed, but no push of it reached a device.
+
+<h3 id="notify.push-failed"><code>notify.push-failed</code></h3>
+
+**Warning**
+
+The last push to a paired device failed, or its push service ended its subscription.
+
+<h3 id="notify.push-file"><code>notify.push-file</code></h3>
+
+**Error** · status 500
+
+Nearhost could not read or understand push.json, which holds the push keys and subscriptions, so it left the file as it is.
+
+<h3 id="notify.push-off"><code>notify.push-off</code></h3>
+
+**Warning**
+
+A device has subscribed to notifications, and networked mode is off, so none is pushed to it.
+
+<h3 id="notify.push-required"><code>notify.push-required</code></h3>
+
+**Error** · status 409
+
+A notification sent with --require-push was listed, but no push of it reached a device.
+
+<h3 id="notify.rate-limited"><code>notify.rate-limited</code></h3>
+
+**Error** · status 429
+
+An app, a machine or a token sent too many notifications in a short time, so it must wait.
+
+<h3 id="notify.sockets-unreadable"><code>notify.sockets-unreadable</code></h3>
+
+**Error** · status 500
+
+nearhost notify could not read ~/.nearhost, where the sockets it sends to are.
+
+<h3 id="notify.token-exists"><code>notify.token-exists</code></h3>
+
+**Error** · status 409
+
+A token that sends notifications already has the name asked for.
+
+<h3 id="notify.token-file"><code>notify.token-file</code></h3>
+
+**Error** · status 500
+
+Nearhost could not read or understand notify-tokens.json, which holds the hashes of the tokens that send notifications, so no token works and it left the file as it is.
+
+<h3 id="notify.token-made"><code>notify.token-made</code></h3>
+
+**Note**
+
+A token that sends notifications was made, and is shown only this once.
+
+<h3 id="notify.token-unknown"><code>notify.token-unknown</code></h3>
+
+**Error** · status 404
+
+No token that sends notifications has the name asked for.
 
 ## Setting up servers and projects
 

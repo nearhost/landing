@@ -23,6 +23,7 @@ If you leave it off, nothing changes. Projects keep their `.test` names, and the
 3. [Choose a certificate](https://nearhost.dev/docs/other-devices/certificates.md): Let's Encrypt, or the local CA and its profile.
 4. [Pair each device](https://nearhost.dev/docs/other-devices/pairing.md) with `nearhost pair`.
 5. [Install the web app](https://nearhost.dev/docs/other-devices/the-web-app.md) on the device.
+6. [Turn on notifications](https://nearhost.dev/docs/other-devices/notifications.md), if you want the device to tell you when something needs you.
 
 ## One name everywhere
 

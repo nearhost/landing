@@ -57,3 +57,5 @@ The interface notifies the terminal it runs in when an agent asks to add a proje
 ```yaml
 notifications: false
 ```
+
+This also stops the terminal notification for a high priority alert from a script. It doesn't change what your phone or tablet gets: set that in [Notification settings](https://nearhost.dev/docs/other-devices/notifications.md#what-nearhost-tells-you) on the device.
