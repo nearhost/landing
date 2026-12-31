@@ -793,7 +793,7 @@
       "code": "proxy.api-sign-in",
       "level": "error",
       "status": 401,
-      "summary": "A browser asked for Nearhost's API without the page's cookie or a paired device's."
+      "summary": "A request to Nearhost's API had neither the page's cookie nor a paired device's, or one that sends a notification had no valid sender's token."
     },
     {
       "code": "proxy.api-write-refused",
@@ -1208,6 +1208,85 @@
       "code": "setup.proposal-ended",
       "level": "warning",
       "summary": "Nearhost saved a project for an agent's proposal that had stopped waiting, so the agent never heard back."
+    },
+    {
+      "code": "notify.invalid",
+      "level": "error",
+      "status": 400,
+      "summary": "A notification was refused because one of its fields is missing or not allowed."
+    },
+    {
+      "code": "notify.push-file",
+      "level": "error",
+      "status": 500,
+      "summary": "Nearhost could not read or understand push.json, which holds the push keys and subscriptions, so it left the file as it is."
+    },
+    {
+      "code": "notify.rate-limited",
+      "level": "error",
+      "status": 429,
+      "summary": "An app, a machine or a token sent too many notifications in a short time, so it must wait."
+    },
+    {
+      "code": "notify.history",
+      "level": "warning",
+      "summary": "Nearhost could not use the history of notifications on disk; notifications go on."
+    },
+    {
+      "code": "notify.device-needed",
+      "level": "error",
+      "status": 409,
+      "summary": "The request is about one device's notifications, so only a paired device can make it, for itself."
+    },
+    {
+      "code": "notify.token-exists",
+      "level": "error",
+      "status": 409,
+      "summary": "A token that sends notifications already has the name asked for."
+    },
+    {
+      "code": "notify.token-unknown",
+      "level": "error",
+      "status": 404,
+      "summary": "No token that sends notifications has the name asked for."
+    },
+    {
+      "code": "notify.token-file",
+      "level": "error",
+      "status": 500,
+      "summary": "Nearhost could not read or understand notify-tokens.json, which holds the hashes of the tokens that send notifications, so no token works and it left the file as it is."
+    },
+    {
+      "code": "notify.not-pushed",
+      "level": "warning",
+      "summary": "A notification was listed, but no push of it reached a device."
+    },
+    {
+      "code": "notify.push-required",
+      "level": "error",
+      "status": 409,
+      "summary": "A notification sent with --require-push was listed, but no push of it reached a device."
+    },
+    {
+      "code": "notify.push-failed",
+      "level": "warning",
+      "summary": "The last push to a paired device failed, or its push service ended its subscription."
+    },
+    {
+      "code": "notify.push-off",
+      "level": "warning",
+      "summary": "A device has subscribed to notifications, and networked mode is off, so none is pushed to it."
+    },
+    {
+      "code": "notify.token-made",
+      "level": "info",
+      "summary": "A token that sends notifications was made, and is shown only this once."
+    },
+    {
+      "code": "notify.sockets-unreadable",
+      "level": "error",
+      "status": 500,
+      "summary": "nearhost notify could not read ~/.nearhost, where the sockets it sends to are."
     },
     {
       "code": "doctor.not-checked",
