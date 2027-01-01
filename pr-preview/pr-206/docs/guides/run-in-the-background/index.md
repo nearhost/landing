@@ -75,12 +75,12 @@ After an update, the core may run another release than the `nearhost` you opened
 The core serves [Nearhost's page](https://nearhost.dev/pr-preview/pr-206/docs/concepts/tls-and-the-proxy.md) at `https://nearhost.localhost:6327`, or on the port `--web-port` gives, for as long as it runs. With no interface open, it is the place to look and to answer:
 
 - **Status.** The servers with their health, the projects with their state and address, the open passthroughs, and the core's version and when it started.
-- **Waiting for your answer.** Each request from a coding agent has its own page, with the same choices as the interface's prompt: Yes, No, and Always allow where it applies. Each change to a project's `.nearhostrc` that needs your approval has one too, with Approve and Decline. The first answer wins, whether it comes from the page or the interface.
+- **Waiting for your answer.** Each request from a coding agent has its own page, with a button that says what a yes does, such as **Open port 5173** or **Show the document**, then **Decline**, and **Always allow** where it applies. Each change to a project's `.nearhostrc` that needs your approval has one too, with Approve and Decline. The first answer wins, whether it comes from the page or the interface.
 - **Files.** The [documents](https://nearhost.dev/pr-preview/pr-206/docs/coding-agents/documents.md) and the [images, video and audio](https://nearhost.dev/pr-preview/pr-206/docs/coding-agents/media.md) that agents have shown.
 
 The page shows its project list and approvals only to a browser that holds its cookie. `nearhost status` prints the address that sets it when you run it at a terminal, and the interface opens the page with the same kind of link. An approval link on its own, without the cookie, shows nothing and approves nothing.
 
-A request to add a project is the exception. The page shows what the agent proposes and lets you decline it; to accept it, run `nearhost`, where the add form opens filled in. See [Coding agents](https://nearhost.dev/pr-preview/pr-206/docs/coding-agents.md).
+For a request to add a project, the page shows what the agent proposes. **Review and add** opens the project form filled in, and **Decline** tells the agent no. You can also run `nearhost` and answer in its add form. See [Coding agents](https://nearhost.dev/pr-preview/pr-206/docs/coding-agents.md).
 
 ## Start it at login
 

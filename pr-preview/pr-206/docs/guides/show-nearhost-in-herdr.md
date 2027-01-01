@@ -6,7 +6,7 @@ Install Nearhost's panel for the Herdr desktop app, to see your servers, project
 
 [Herdr](https://herdr.dev) is a desktop terminal app for working with coding agents. Nearhost comes with a panel for it: a sidebar that shows the Nearhost running on the same computer, in Herdr's own look, and keeps it up to date as things change.
 
-![The Nearhost panel in Herdr, with a request waiting, the servers, the projects and the docked log](https://nearhost.dev/pr-preview/pr-206/docs/herdr-panel-dark.png.md)
+![The Nearhost panel in Herdr, with a request waiting, the servers, the projects, the files agents have shown and the docked log](https://nearhost.dev/pr-preview/pr-206/docs/herdr-panel-dark.png.md)
 
 ## What it shows
 
