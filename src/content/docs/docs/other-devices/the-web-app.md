@@ -114,7 +114,7 @@ Notifications lists what Nearhost, your scripts and your agents have sent you, n
 
 ## This machine and devices
 
-This machine shows how the core serves: its status, its page address, and on a networked core the projects' domain and where its certificates come from. It also shows the core's version and the app's.
+This machine shows how the core serves: its status, its page address, and on a networked core the projects' domain and where its certificates come from. It also shows the core's version and the app's, and a [linked machine](/docs/other-devices/link-two-machines/) with when it last answered or what is wrong.
 
 Paired devices lists the devices paired with a networked core. The device you hold is marked "this device" and has Unpair. Every other device has Revoke. [Pairing](/docs/other-devices/pairing/#list-and-revoke-devices) covers what each does. A core that isn't networked says that no devices pair with it.
 

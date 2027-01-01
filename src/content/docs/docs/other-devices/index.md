@@ -26,6 +26,7 @@ If you leave it off, nothing changes. Projects keep their `.test` names, and the
 4. [Pair each device](/docs/other-devices/pairing/) with `nearhost pair`.
 5. [Install the web app](/docs/other-devices/the-web-app/) on the device.
 6. [Turn on notifications](/docs/other-devices/notifications/), if you want the device to tell you when something needs you.
+7. [Link a second machine](/docs/other-devices/link-two-machines/), if you run Nearhost on two and want notifications when one is down.
 
 ## One name everywhere
 

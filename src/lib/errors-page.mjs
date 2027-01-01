@@ -96,6 +96,11 @@ export const sections = [
     areas: ['notify'],
     see: '[Notifications](/docs/other-devices/notifications/) and [Send notifications](/docs/guides/send-notifications/)',
   },
+  {
+    label: 'Linked machines',
+    areas: ['link'],
+    see: '[Link two machines](/docs/other-devices/link-two-machines/)',
+  },
   { label: 'Setting up servers and projects', areas: ['setup'] },
   { label: 'The control API', areas: ['control'] },
 ];

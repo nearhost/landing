@@ -146,7 +146,7 @@ The folder that holds `config.yaml` also holds:
 
 The proxy's storage, including the local certificate authority, is not in this folder. It is the `caddy` folder in Nearhost's data directory: `~/Library/Application Support/nearhost/caddy` on macOS, `~/.local/share/nearhost/caddy` on Linux and `%LOCALAPPDATA%\nearhost\caddy` on Windows, or `$XDG_DATA_HOME/nearhost/caddy` on any of them when that variable is set to an absolute path. Nearhost 0.7 and earlier kept it beside the config. See [The local CA](/docs/concepts/tls-and-the-proxy/#the-local-ca).
 
-The data directory also holds what [notifications](/docs/other-devices/notifications/) need, readable only by you: `notifications.json`, the history; `push.json`, the push keys, and each device's subscription and settings; and `notify-tokens.json`, the hashes of senders' tokens, with `notify-tokens-used.json`, when each was last used.
+The data directory also holds what [notifications](/docs/other-devices/notifications/) need, readable only by you: `notifications.json`, the history; `push.json`, the push keys, and each device's subscription and settings; and `notify-tokens.json`, the hashes of senders' tokens, with `notify-tokens-used.json`, when each was last used. On a [linked machine](/docs/other-devices/link-two-machines/), `link.json` holds the other machine's name and address and the secret for calling it. Don't edit it: `nearhost link` and `nearhost unlink` do.
 
 ## The local server
 

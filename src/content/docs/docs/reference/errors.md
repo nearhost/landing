@@ -1247,12 +1247,6 @@ A file an agent asked to show is not an image, video or audio file Nearhost can 
 
 A passthrough's forward could not be opened or closed.
 
-<h3 id="agent.path-unconfirmed"><code>agent.path-unconfirmed</code></h3>
-
-**Error** · status 400
-
-A document or media file an agent asked to show is there, but the system does not confirm where, so its page would say it is missing.
-
 <h3 id="agent.port-held"><code>agent.port-held</code></h3>
 
 **Error** · status 409
@@ -1601,7 +1595,7 @@ A device that is not paired asked for a site on the network domain.
 
 **Error** · status 429
 
-A device made too many wrong attempts to pair or sign in, so it must wait.
+A device or another core made too many wrong attempts to pair, sign in or link, so it must wait.
 
 <h3 id="pair.unavailable"><code>pair.unavailable</code></h3>
 
@@ -1673,6 +1667,12 @@ An app, a machine or a token sent too many notifications in a short time, so it 
 
 nearhost notify could not read ~/.nearhost, where the sockets it sends to are.
 
+<h3 id="notify.through-link"><code>notify.through-link</code></h3>
+
+**Error** · status 409
+
+This core joined another, so a device's notifications come through that one unless its user asks for them from this one too.
+
 <h3 id="notify.token-exists"><code>notify.token-exists</code></h3>
 
 **Error** · status 409
@@ -1696,6 +1696,136 @@ A token that sends notifications was made, and is shown only this once.
 **Error** · status 404
 
 No token that sends notifications has the name asked for.
+
+## Linked machines
+
+See [Link two machines](/docs/other-devices/link-two-machines/).
+
+<h3 id="link.behind"><code>link.behind</code></h3>
+
+**Warning**
+
+The other core answers, but this one has not taken all that it shares for over a minute.
+
+<h3 id="link.certificate"><code>link.certificate</code></h3>
+
+**Error** · status 502
+
+Nearhost could not verify the other core's certificate, so it sent nothing to it.
+
+<h3 id="link.clocks-differ"><code>link.clocks-differ</code></h3>
+
+**Warning**
+
+The clocks of the two linked cores are over a minute apart, so an older notification can replace a newer one.
+
+<h3 id="link.code-invalid"><code>link.code-invalid</code></h3>
+
+**Error** · status 400
+
+The link code is wrong, has been used or has expired.
+
+Get a new link on the other machine:
+
+```sh
+nearhost link
+```
+
+<h3 id="link.exists"><code>link.exists</code></h3>
+
+**Error** · status 409
+
+This core, or the other one, is already linked, and a core links to one other.
+
+End the link that is there, on the machine that has it:
+
+```sh
+nearhost unlink
+```
+
+<h3 id="link.file"><code>link.file</code></h3>
+
+**Error** · status 500
+
+Nearhost could not read or understand link.json, which holds the link to another core, so it left the file as it is.
+
+End the link, then link the two cores again:
+
+```sh
+nearhost unlink
+```
+
+<h3 id="link.keys-differ"><code>link.keys-differ</code></h3>
+
+**Error** · status 409
+
+The two linked cores have different push keys, so neither can push to the other's devices.
+
+End the link, then link the two cores again:
+
+```sh
+nearhost unlink
+```
+
+<h3 id="link.no-device"><code>link.no-device</code></h3>
+
+**Error** · status 404
+
+The other core asked this one to push to an address that no device here takes pushes at, so it was not called.
+
+<h3 id="link.none"><code>link.none</code></h3>
+
+**Error** · status 404
+
+The request is about the link to another core, and this core has none.
+
+Link this core with another:
+
+```sh
+nearhost link
+```
+
+<h3 id="link.not-linked"><code>link.not-linked</code></h3>
+
+**Error** · status 401
+
+A core that calls another for the link between them is not the one that is linked with it, as the link was ended there.
+
+<h3 id="link.other-left"><code>link.other-left</code></h3>
+
+**Note**
+
+The other core said that it was stopped or is restarting, so it does not answer.
+
+<h3 id="link.other-token"><code>link.other-token</code></h3>
+
+**Error** · status 409
+
+A token that sends notifications was made on the other core, which alone can remove it.
+
+<h3 id="link.refused"><code>link.refused</code></h3>
+
+**Error** · status 502
+
+The other core refused a call, or answered something Nearhost could not use.
+
+<h3 id="link.same-core"><code>link.same-core</code></h3>
+
+**Error** · status 409
+
+The two cores to link are one and the same.
+
+<h3 id="link.too-much"><code>link.too-much</code></h3>
+
+**Error** · status 500
+
+What a core shares with the one it is linked with is more than fits in one answer, even without notifications.
+
+<h3 id="link.unreachable"><code>link.unreachable</code></h3>
+
+**Error** · status 502
+
+Nearhost could not reach the other core over https.
 
 ## Setting up servers and projects
 

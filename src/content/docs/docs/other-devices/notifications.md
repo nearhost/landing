@@ -34,17 +34,23 @@ Turn them on for each device you want to notify. If the app says "Notifications 
 
 Each device has a switch for each of these, under "From Nearhost" in Notification settings. All start on.
 
-| Switch                                           | You hear when                                                                                                                                                       |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Requests waiting for you                         | An agent asks to add a project, open a port, or show a document or media, or a project's `.nearhostrc` asks for a change. These are high priority.                  |
-| Documents, media and ports opened without asking | An agent you [always allow](/docs/coding-agents/prompts-and-always-allow/) shows a document, [images, video or audio](/docs/coding-agents/media/), or opens a port. |
-| New projects                                     | A project appears that you didn't save in the app or the interface, such as one from `nearhost add`.                                                                |
-| Projects and servers with problems               | A project fails, or Nearhost has tried to reach a server for 2 minutes. You hear once for each problem, and once more when it is over.                              |
-| New devices                                      | Another device is paired with this core.                                                                                                                            |
+| Switch                                              | You hear when                                                                                                                                                                                                                       |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Requests waiting for you                            | An agent asks to add a project, open a port, or show a document or media, or a project's `.nearhostrc` asks for a change. These are high priority.                                                                                  |
+| Documents, media and ports opened without asking    | An agent you [always allow](/docs/coding-agents/prompts-and-always-allow/) shows a document, [images, video or audio](/docs/coding-agents/media/), or opens a port.                                                                 |
+| New projects                                        | A project appears that you didn't save in the app or the interface, such as one from `nearhost add`.                                                                                                                                |
+| Projects, servers and linked machines with problems | A project fails, Nearhost has tried to reach a server for 2 minutes, or a [linked machine](/docs/other-devices/link-two-machines/#when-one-is-down) stops answering. You hear once for each problem, and once more when it is over. |
+| New devices and linked machines                     | Another device is paired with this core, or with the machine linked with it.                                                                                                                                                        |
 
 Tap a request and its page opens, where you can answer it. Nearhost stops trying to push a request once somebody has answered it or it has expired.
 
 Scripts and agents send notifications too. [Send notifications](/docs/guides/send-notifications/) covers scripts, and [How agents reach Nearhost](/docs/coding-agents/how-it-works/#when-an-agent-notifies-you) says when an agent sends one.
+
+## When the machine is down
+
+A core that is down can't push. With Nearhost on two machines, [link them](/docs/other-devices/link-two-machines/): either then notifies the same devices, and tells you when the other stops answering.
+
+If the app says "Notifications come through Nearhost on leto.", its machine is linked with leto, and leto's app is the one that gets them. See [On your devices](/docs/other-devices/link-two-machines/#on-your-devices).
 
 ## Mute a sender
 
