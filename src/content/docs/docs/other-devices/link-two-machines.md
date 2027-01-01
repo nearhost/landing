@@ -16,7 +16,9 @@ Linking covers notifications only. Neither machine can open the other's projects
 ## Before you start
 
 - Turn on [networked mode](/docs/other-devices/turn-it-on/) on both machines, each with a domain of its own. Here leto has `lab.example.com` and mini has `mini.example.com`.
-- Each machine must reach the other at its page's address, such as `https://nearhost.mini.example.com:6327`. So each has to [resolve the other's name](/docs/other-devices/names/), be in the other's [`allow` ranges](/docs/other-devices/turn-it-on/#who-may-connect) and get through its firewall.
+- Each machine must reach the other at its page's address, such as `https://nearhost.mini.example.com:6327`. So each has to [resolve the other's name](/docs/other-devices/names/) and be in the other's [`allow` ranges](/docs/other-devices/turn-it-on/#who-may-connect).
+- Each firewall must let the other in on the page's port, 6327 unless you changed it with `--web-port`. On Windows, run [`nearhost network firewall`](/docs/other-devices/turn-it-on/#on-windows-the-firewall).
+- Nearhost must be running on both.
 - With `certificates: ca`, you don't have to install one machine's certificate on the other. The link takes care of it.
 
 ## Link them
@@ -43,7 +45,7 @@ On leto, `nearhost link` prints `Linked with mini.` and ends. Your devices get "
 
 Until it is used or expires, the code in the link lets any machine that can reach leto link with it, so don't share it. If it expires, run `nearhost link` on leto again.
 
-leto calls mini back before it saves the link. If either can't reach the other, they aren't linked, and the command on mini says which one failed and why. A machine links with one other.
+leto calls mini back before it saves the link. If either can't reach the other, they aren't linked, and the command on mini says which one failed and why. Put that right and run the same command again: the link stays good until it expires. A machine links with one other.
 
 To check, send one from mini. It should arrive on the devices that get leto's:
 
@@ -57,7 +59,7 @@ Your devices stay paired with leto, and you change nothing on them. mini sends i
 
 mini's own app says "Notifications come through Nearhost on leto." If a device got notifications from mini's app before, linking turned them off there, so that nothing comes twice. On a device that doesn't have leto's app, tap **Turn on here too** in mini's.
 
-Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, [pair the device](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone.
+Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, the device has to resolve mini's name and trust its [certificate](/docs/other-devices/certificates/), as for leto. [Pair it](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone.
 
 ## What the two share
 
@@ -75,12 +77,11 @@ The other goes on notifying your devices. It also pushes what the first one had 
 
 The machines check each other every 30 seconds. If leto stops answering, you get a high priority "mini can't reach leto", and "mini can reach leto again" when it is back. When the alert comes depends on how leto went:
 
-| On leto                                                       | You hear                                               |
-| ------------------------------------------------------------- | ------------------------------------------------------ |
-| A crash, a power cut, no network, or sleep                    | After 3 minutes without an answer                      |
-| A restart of the machine or of Nearhost, or `nearhost update` | Only if it isn't back within 10 minutes                |
-| `nearhost service uninstall`                                  | After 10 minutes, unless you ran `nearhost stop` first |
-| `nearhost stop`, or Stop when you quit the interface          | Nothing, until you have started it again               |
+| On leto                                                                                                         | You hear                                 |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| A crash, a power cut, no network, or sleep                                                                      | After 3 minutes without an answer        |
+| A restart, a shutdown, signing out, `nearhost update`, `nearhost service uninstall`, or Ctrl-C in `nearhost up` | Only if it isn't back within 10 minutes  |
+| `nearhost stop`, or Stop when you quit the interface                                                            | Nothing, until you have started it again |
 
 Nearhost tells the linked machine before it stops or restarts. If that message doesn't arrive, for example because the network went first, the 3 minutes apply.
 
@@ -106,7 +107,7 @@ The two stay linked, and leto still tells you about mini. `nearhost link --watch
 - Run it as the user who runs Nearhost on leto, because the link is kept in that user's files.
 - Leave `NEARHOST_SOCKET` unset.
 
-A script that uses `curl` has to choose the address itself. Its token works at mini's address too.
+A script that uses `curl` has to choose the address itself. Its token works at mini's address too. With `certificates: ca`, it needs [mini's own `root.crt`](/docs/guides/send-notifications/#over-https-with-a-token) there.
 
 ## What linking doesn't cover
 
@@ -151,17 +152,20 @@ On leto it prints:
 Unlinked from mini. This machine's devices get notifications again once its app is next opened on them.
 ```
 
-So run it on mini if you can: the devices that use leto's app then need nothing. If you run it on leto, open leto's app once on each of them.
+So run it on mini if you can: the devices that use leto's app then go on getting leto's. If you run it on leto, open leto's app once on each of them. Either way, mini's reach only the devices that have notifications on in mini's own app.
 
 Each machine then lists only its own notifications. If the other one can't be reached, the command warns you: run `nearhost unlink` there too.
 
 ## If you lose one of the machines
 
-Whoever has it could still send notifications to your devices. The link doesn't let them open the other machine's projects or answer its requests.
+Whoever has it can read the shared list, gets new notifications until you unlink, and can send to your devices. On the machine you keep:
 
-To shut it out, run `nearhost unlink` on the machine you keep. It warns that it couldn't end the link on the other one, which is expected. Then, on each device:
+1. Run `nearhost unlink`. If the lost machine can't be reached, it warns that it may still have its half, which is expected.
+2. If a browser on the lost machine was paired with the one you keep, whoever has it can also open your projects and answer requests. Find its name with `nearhost devices`, and run [`nearhost devices revoke <name>`](/docs/other-devices/pairing/#list-and-revoke-devices).
 
-- **If it uses the app of the machine you keep,** open that app. It gets a new address for pushes, which the lost machine doesn't know.
-- **If it uses the lost machine's app,** remove that app. [Pair the device](/docs/other-devices/pairing/) with the machine you keep, and [turn notifications on](/docs/other-devices/notifications/#turn-them-on) there.
+Then stop the lost machine's pushes on each device:
+
+- **If it uses the app of the machine you keep,** open that app. It gets a new address for pushes, which the lost machine doesn't know. If notifications are off there, [turn them on](/docs/other-devices/notifications/#turn-them-on).
+- **If it uses the lost machine's app,** remove that app. On Android or a computer, also delete the site data for the lost machine's address in the browser's settings. Then [pair the device](/docs/other-devices/pairing/) with the machine you keep, and turn notifications on there.
 
 Tokens that were made on the lost machine stop working on the one you keep, so give those scripts new ones.
