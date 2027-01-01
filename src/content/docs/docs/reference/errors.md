@@ -1247,6 +1247,12 @@ A file an agent asked to show is not an image, video or audio file Nearhost can 
 
 A passthrough's forward could not be opened or closed.
 
+<h3 id="agent.path-unconfirmed"><code>agent.path-unconfirmed</code></h3>
+
+**Error** · status 400
+
+A document or media file an agent asked to show is there, but the system does not confirm where, so its page would say it is missing.
+
 <h3 id="agent.port-held"><code>agent.port-held</code></h3>
 
 **Error** · status 409
