@@ -59,7 +59,7 @@ Your devices stay paired with leto, and you change nothing on them. mini sends i
 
 mini's own app says "Notifications come through Nearhost on leto." If a device got notifications from mini's app before, linking turned them off there, so that nothing comes twice. On a device that doesn't have leto's app, tap **Turn on here too** in mini's.
 
-Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, the device has to resolve mini's name and trust its [certificate](/docs/other-devices/certificates/), as for leto. [Pair it](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone.
+Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, the device has to resolve mini's name and trust its [certificate](/docs/other-devices/certificates/), as for leto. With `certificates: ca` on both, an iPhone or iPad can't trust the two at once, because one machine's profile replaces the other's. [Pair it](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone.
 
 ## What the two share
 
@@ -83,7 +83,7 @@ The machines check each other every 30 seconds. If leto stops answering, you get
 | A restart, a shutdown, signing out, `nearhost update`, `nearhost service uninstall`, or Ctrl-C in `nearhost up` | Only if it isn't back within 10 minutes  |
 | `nearhost stop`, or Stop when you quit the interface                                                            | Nothing, until you have started it again |
 
-Nearhost tells the linked machine before it stops or restarts. If that message doesn't arrive, for example because the network went first, the 3 minutes apply.
+Nearhost tells the linked machine before it stops or restarts. If that message doesn't arrive, for example because the network went first or Windows ended Nearhost as it shut down, the 3 minutes apply.
 
 ### Turn the alerts off
 
@@ -160,12 +160,16 @@ Each machine then lists only its own notifications. If the other one can't be re
 
 Whoever has it can read the shared list, gets new notifications until you unlink, and can send to your devices. On the machine you keep:
 
-1. Run `nearhost unlink`. If the lost machine can't be reached, it warns that it may still have its half, which is expected.
-2. If a browser on the lost machine was paired with the one you keep, whoever has it can also open your projects and answer requests. Find its name with `nearhost devices`, and run [`nearhost devices revoke <name>`](/docs/other-devices/pairing/#list-and-revoke-devices).
+1. Run `nearhost unlink`. It warns you if it can't reach the lost machine, which is expected.
+2. If a browser on the lost machine was paired with this one, it can still open your projects and answer requests. Find its name with `nearhost devices`, and run [`nearhost devices revoke <name>`](/docs/other-devices/pairing/#list-and-revoke-devices).
+3. If a script on the lost machine had a token made on this one, it can still send. Find the token with `nearhost notify token list`, and run [`nearhost notify token remove <name>`](/docs/reference/cli/#nearhost-notify-token).
 
-Then stop the lost machine's pushes on each device:
+Then, on each device:
 
 - **If it uses the app of the machine you keep,** open that app. It gets a new address for pushes, which the lost machine doesn't know. If notifications are off there, [turn them on](/docs/other-devices/notifications/#turn-them-on).
 - **If it uses the lost machine's app,** remove that app. On Android or a computer, also delete the site data for the lost machine's address in the browser's settings. Then [pair the device](/docs/other-devices/pairing/) with the machine you keep, and turn notifications on there.
+- **If you installed the lost machine's certificate on it,** for `certificates: ca`, remove that. Whoever has the machine [has its key](/docs/concepts/tls-and-the-proxy/#where-its-key-is-kept) and can sign for any site. On an iPhone or iPad, remove the profile under Settings → General → VPN & Device Management. Elsewhere, delete it from the certificate store you added it to.
 
-Tokens that were made on the lost machine stop working on the one you keep, so give those scripts new ones.
+Check the machine you keep for that certificate too. Linking doesn't add it, and `nearhost untrust` removes only the machine's own. Both are called "Nearhost Local CA": the one to keep has the fingerprint that `nearhost pair` prints there.
+
+Scripts that used a token you removed, or one made on the lost machine, need [a new one](/docs/guides/send-notifications/#over-https-with-a-token).
