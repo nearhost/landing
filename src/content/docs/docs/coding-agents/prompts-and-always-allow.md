@@ -15,13 +15,13 @@ For the first 750 ms after a prompt opens, it ignores every key but ctrl+c and h
 
 A prompt for media lists the first four files. Press `m` to list them all, and `↑` and `↓` to scroll when they don't fit. In a window too short to say what Always allow covers, the prompt doesn't offer it.
 
-The names and words in a prompt come from the agent, so Nearhost shows what would otherwise be hidden in them. A character that doesn't show, such as a zero-width space, appears as its code, `<U+200B>`, in names, paths, titles, captions and labels. Check what a name with a code in it is before you say yes.
+The names and paths in a prompt come from the agent, and a character you can't see could make one file look like another. Nearhost shows such a character as a code: a zero-width space in a file's name appears as `<U+200B>`. Check what the file is before you say yes to a name with a code in it.
 
 When you refuse a preview, that server's requests for previews are held back for 30 seconds: a new one is refused at once, with no prompt, and Nearhost tells the agent when it may ask again. Its other waiting requests for previews are dropped. Documents and media count as one kind here, so a No to either holds back both. A request that carries a valid Always allow token still goes through. The prompt queues with proposals and passthroughs, and Home shows the same hint as for a [proposal](/docs/coding-agents/add-a-project/).
 
 ## Answer from the page
 
-Nearhost's page, at `https://nearhost.localhost:6327` or on the port `--web-port` gives, takes answers whenever it is served, so a request does not need the interface open. That covers the background Nearhost, a service and `nearhost up`. The page shows what the prompt shows, with the same choices: Yes, No and, where it applies, Always allow. The first answer wins, from the page or from the interface. A request to add a project is the exception: the page shows it and lets you decline it, and accepting it takes `nearhost`, where the add form opens filled in.
+Nearhost's page, at `https://nearhost.localhost:6327` or on the port `--web-port` gives, takes answers whenever it is served, so a request does not need the interface open. That covers the background Nearhost, a service and `nearhost up`. The page shows what the prompt shows, with a button for each answer. The first says what a yes does: **Open port 5173**, **Show the document** or **Show the files**. The others are **Decline** and, where it applies, **Always allow**, which names the agent and what it may do. For a request to add a project, **Review and add** opens the project form filled in, and you save it there. The first answer wins, from the page or from the interface.
 
 When a request waits and the agent knows the page's address, the skill prints a link to it:
 
@@ -29,7 +29,7 @@ When a request waits and the agent knows the page's address, the skill prints a 
 Answer in Nearhost on dev@laptop, or open https://nearhost.localhost:6327/approve/k3f9q2
 ```
 
-For a proposal, it says to run `nearhost` on the laptop to review it, and gives the link to decline it. Open the link in your browser. The page shows the request only to a browser that holds its cookie, which `nearhost status` and the interface give you with their links, so a link that someone else opens shows nothing and approves nothing. Nearhost prints the same link in its own output, in `nearhost up` and in the core's log, and `nearhost status` lists what waits.
+For a proposal, it says to run `nearhost` on the laptop to review it, and gives the link too. Open the link in your browser. The page shows the request only to a browser that holds its cookie, which `nearhost status` and the interface give you with their links, so a link that someone else opens shows nothing and approves nothing. Nearhost prints the same link in its own output, in `nearhost up` and in the core's log, and `nearhost status` lists what waits.
 
 With no interface attached and the page off, because you gave `--web-port 0` or its port was taken, there is nowhere to ask, and Nearhost tells the agent so. See [Nearhost has no page or window to ask you in](/docs/coding-agents/troubleshooting/#nearhost-has-no-page-or-window-to-ask-you-in).
 
@@ -43,7 +43,7 @@ Previews, documents and media are approved separately, so revoking one leaves th
 
 For documents, Always allow covers the folders you have approved, not every folder on the server. A document in a folder you approved opens without a prompt. One in any other folder prompts, and the prompt names the folder. Always allow there adds that folder to the same approval; Yes opens the document and adds nothing. Approvals saved by an earlier version name no folders, so after you update, each folder prompts once.
 
-Nearhost keeps an approved folder by the system's own name for it. From 0.24.0, a folder on Nearhost's own machine that you approved earlier through a mapped drive letter, or under another spelling, prompts once more.
+Nearhost goes by where an approved folder really is, whatever path the agent gives. From 0.24.0, a folder on Nearhost's own machine that you approved earlier through a mapped drive letter, or under another spelling, prompts once more.
 
 For media, Always allow covers any image, video or audio file the agent lists on that server, whatever folder it is in. The prompt says so: `Always allow lets Claude Code on mini show any image, video or audio file it can read there, without asking.` It doesn't let the agent show documents, and Always allow for documents doesn't let it show media.
 
