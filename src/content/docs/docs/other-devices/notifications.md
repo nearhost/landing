@@ -40,7 +40,7 @@ Each device has a switch for each of these, under "From Nearhost" in Notificatio
 | Documents, media and ports opened without asking    | An agent you [always allow](/docs/coding-agents/prompts-and-always-allow/) shows a document, [images, video or audio](/docs/coding-agents/media/), or opens a port.                                                                 |
 | New projects                                        | A project appears that you didn't save in the app or the interface, such as one from `nearhost add`.                                                                                                                                |
 | Projects, servers and linked machines with problems | A project fails, Nearhost has tried to reach a server for 2 minutes, or a [linked machine](/docs/other-devices/link-two-machines/#when-one-is-down) stops answering. You hear once for each problem, and once more when it is over. |
-| New devices and linked machines                     | Another device is paired with this core, or with the machine linked with it.                                                                                                                                                        |
+| New devices and linked machines                     | Another device is paired with this core or the machine linked with it, or another machine is [linked](/docs/other-devices/link-two-machines/#link-them) with this core.                                                             |
 
 Tap a request and its page opens, where you can answer it. Nearhost stops trying to push a request once somebody has answered it or it has expired.
 

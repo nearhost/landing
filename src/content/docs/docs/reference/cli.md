@@ -452,7 +452,7 @@ A machine links with one other. With a link already there, it exits 1 with [`lin
 
 ## nearhost unlink
 
-Ends the link on both machines. This machine's devices get notifications again once its app is next opened on them. If the other machine can't be reached, it warns with [`link.unreachable`](/docs/reference/errors/#link.unreachable) and exits 0: run `nearhost unlink` there too. With no link, it exits 1 with [`link.none`](/docs/reference/errors/#link.none). See [Unlink them](/docs/other-devices/link-two-machines/#unlink-them).
+Ends the link on both machines. Each then notifies only the devices that use its own app, and those of the machine you run it on get notifications again once its app is next opened on them. What it prints depends on which machine joined. If the other machine can't be reached, it warns with [`link.unreachable`](/docs/reference/errors/#link.unreachable) and exits 0: run `nearhost unlink` there too. With no link, it exits 1 with [`link.none`](/docs/reference/errors/#link.none). See [Unlink them](/docs/other-devices/link-two-machines/#unlink-them).
 
 ## nearhost network
 

@@ -39,7 +39,7 @@ Run the command it prints on mini, with the quotes. With `certificates: ca` the 
 Linked with leto. Devices that get notifications from leto now get them from mini too.
 ```
 
-On leto, `nearhost link` prints `Linked with mini.` and ends.
+On leto, `nearhost link` prints `Linked with mini.` and ends. Your devices get "mini was linked" from leto: if you didn't link it, run `nearhost unlink` on leto, then open leto's app on each device.
 
 Until it is used or expires, the code in the link lets any machine that can reach leto link with it, so don't share it. If it expires, run `nearhost link` on leto again.
 
@@ -133,24 +133,35 @@ The [CLI reference](/docs/reference/cli/#nearhost-doctor) lists the rows.
 
 ## Unlink them
 
+Run this on either machine, and it ends the link on both:
+
 ```sh
 nearhost unlink
 ```
 
+On mini, the one that joined, it prints:
+
 ```text
-Unlinked from leto. This machine's devices get notifications again once its app is next opened on them.
+Unlinked from leto. Devices that use leto's app get only leto's notifications now. For mini's too, open mini's own app on the device, and turn on notifications there if they are off.
 ```
 
-It ends the link on both machines, whichever you run it on. Run it on the one that joined, here mini, and the devices that use leto's app need nothing. Run it on leto, and you have to open leto's app once on each of them.
+On leto it prints:
+
+```text
+Unlinked from mini. This machine's devices get notifications again once its app is next opened on them.
+```
+
+So run it on mini if you can: the devices that use leto's app then need nothing. If you run it on leto, open leto's app once on each of them.
 
 Each machine then lists only its own notifications. If the other one can't be reached, the command warns you: run `nearhost unlink` there too.
 
 ## If you lose one of the machines
 
-Whoever has it could still send notifications to your devices. The link doesn't let them open the other machine's projects or answer its requests. To shut it out:
+Whoever has it could still send notifications to your devices. The link doesn't let them open the other machine's projects or answer its requests.
 
-1. Run `nearhost unlink` on the machine you keep. It warns that it couldn't end the link on the other one, which is expected.
-2. Open the app of the machine you keep on each device. The app then gets a new address for pushes, which the lost machine doesn't know.
-3. If your devices used the lost machine's app, remove that app from each one. Then [pair the device](/docs/other-devices/pairing/) with the machine you keep, and [turn notifications on](/docs/other-devices/notifications/#turn-them-on) there.
+To shut it out, run `nearhost unlink` on the machine you keep. It warns that it couldn't end the link on the other one, which is expected. Then, on each device:
+
+- **If it uses the app of the machine you keep,** open that app. It gets a new address for pushes, which the lost machine doesn't know.
+- **If it uses the lost machine's app,** remove that app. [Pair the device](/docs/other-devices/pairing/) with the machine you keep, and [turn notifications on](/docs/other-devices/notifications/#turn-them-on) there.
 
 Tokens that were made on the lost machine stop working on the one you keep, so give those scripts new ones.
