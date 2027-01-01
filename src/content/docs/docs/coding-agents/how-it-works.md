@@ -2,7 +2,7 @@
 title: How agents reach Nearhost
 description: The socket a coding agent reaches Nearhost on, how Nearhost forwards it to each server, and the agent API.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Nearhost listens on `~/.nearhost/<id>.sock` on your laptop, where `<id>` is six letters and digits made when Nearhost first runs and kept in `~/.config/nearhost/id` (`%APPDATA%\nearhost\id` on Windows) with a fingerprint of the machine. A config directory copied to another machine gets a new id there, so two laptops never share a socket. On each server it is connected to, it forwards a socket of the same name over its own SSH connection:
@@ -112,11 +112,11 @@ To ask for one, say so: "tell me on my phone when the tests pass". [Turn notific
 
 The skill's script talks to Nearhost over that socket, with `curl --unix-socket`. Nearhost answers JSON for the machine the socket belongs to. These calls are the ones the doctor uses:
 
-- `GET /v1` says which API this is. Its `capabilities` list names the calls added since the first release of API 1: `doctor`, `reload`, `passthrough`, `documents` and `notifications`. An older Nearhost leaves them out, and the skill tells you to update it. When passthroughs are available it also gives `id`, the laptop's install id, which the skill uses to keep a token per laptop.
+- `GET /v1` says which API this is. Its `capabilities` list names the calls added since the first release of API 1: `doctor`, `reload`, `passthrough`, `documents`, `media` and `notifications`. An older Nearhost leaves them out, and the skill tells you to update it. When passthroughs are available it also gives `id`, the laptop's install id, which the skill uses to keep a token per laptop.
 - `GET /v1/doctor?path=…` returns `project` and `findings` for the project holding the absolute path, in the shape that [`nearhost doctor --json`](/docs/reference/cli/#json-output) gives its findings. For a project already in Nearhost, it first reads the project's `.nearhostrc` again, as a reload does: a change that needs no approval is applied, restarting the project if it runs under `nearhost up`, and one that needs approval waits in Nearhost. For a directory that is not in Nearhost yet, `project` is `null`, each finding's `project` is empty, and the findings are for the project as it would be added.
 - `POST /v1/projects/reload`, with `{"path": "/abs/dir"}`, asks Nearhost to read the `.nearhostrc` of the project holding the path again. The project must be added first. It answers `applied` when nothing needs approval, or `pending` with an `id` the agent waits on, as it does for a proposal, while you decide. A change you declined stays declined until the file changes or Nearhost restarts.
 - `POST /v1/notifications`, with `{"title": "Tests passed"}`, sends a notification from the machine the socket belongs to. See [Send notifications](/docs/guides/send-notifications/#from-a-server-with-curl) for the fields and the answer. `GET /v1` reports `push`, whether a push could reach a device right now.
-- A request that waits for your answer replies `202` with an `id` and, when Nearhost's page is served, an `approve_url` for it. On a networked core, `approve_url` and an open document's or passthrough's `url` are the core's network address, with the address on the machine itself in `local_approve_url` or `local_url`. An older core gives the network address in `network_approve_url` or `network_url` instead. A proposal also carries `advice`, because the page can only decline it. `GET /v1` reports `interface`, whether anyone can answer right now.
+- A request that waits for your answer replies `202` with an `id` and, when Nearhost's page is served, an `approve_url` for it. On a networked core, `approve_url` and the `url` of an open document, passthrough or set of media are the core's network address, with the address on the machine itself in `local_approve_url` or `local_url`. An older core gives the network address in `network_approve_url` or `network_url` instead. A proposal also carries `advice`, which says to run `nearhost` on the laptop to review it. `GET /v1` reports `interface`, whether anyone can answer right now.
 
 ### Errors and warnings
 

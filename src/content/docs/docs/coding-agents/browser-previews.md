@@ -41,7 +41,7 @@ Press `tab` to move into the rows, then:
 | `x`      | Close it at once.                      |
 | `esc`    | Go back to the sidebar.                |
 
-With none open, the panel says `No ports are open for agents. When an agent asks to open one, Nearhost asks you first.` A server's panel shows only a line such as `open  1 passthrough, 2 documents`, and Home has no line for them. While anything is open, Nearhost shows this layout instead of the first-run screen, so you can find the row.
+With none open, the panel says `No ports are open for agents. When an agent asks to open one, Nearhost asks you first.` A server's panel shows only a line such as `open  1 passthrough, 2 documents, 1 collection`, and Home has no line for them. While anything is open, Nearhost shows this layout instead of the first-run screen, so you can find the row.
 
 Nearhost lists the passthroughs it opened. A tunnel an agent or you made with `ssh -L` is invisible to it.
 
