@@ -52,7 +52,7 @@
   }
   interface Row {
     key: string;
-    kind: 'home' | 'server' | 'project' | 'passthroughs' | 'documents';
+    kind: 'home' | 'server' | 'project' | 'passthroughs' | 'files';
     name: string;
   }
   // A port a coding agent opened on a server, reached at local on this machine.
@@ -187,7 +187,7 @@
     },
   ]);
 
-  // What coding agents have opened: the pinned passthroughs and documents
+  // What coding agents have opened: the pinned passthroughs and files
   // rows list them, and each server's panel counts its own.
   let passes = $state<Passthrough[]>([
     {
@@ -370,7 +370,7 @@
   const project = (name: string) => projects.find((p) => p.name === name);
   const server = (name: string) => servers.find((s) => s.name === name);
   const kindOf = (key: string): Row['kind'] =>
-    key === 'home' || key === 'passthroughs' || key === 'documents'
+    key === 'home' || key === 'passthroughs' || key === 'files'
       ? key
       : key.startsWith('srv:')
         ? 'server'
@@ -443,7 +443,7 @@
     return [name.slice(0, at), name.slice(at, at + query.length), name.slice(at + query.length)];
   }
 
-  // The sidebar's rows, in order, with the pinned passthroughs and documents
+  // The sidebar's rows, in order, with the pinned passthroughs and files
   // rows last; filtered, only the projects that match, under their servers.
   let rows = $derived.by(() => {
     const out: Row[] = [];
@@ -458,7 +458,7 @@
     if (!query)
       out.push(
         { key: 'passthroughs', kind: 'passthroughs', name: 'passthroughs' },
-        { key: 'documents', kind: 'documents', name: 'documents' },
+        { key: 'files', kind: 'files', name: 'files' },
       );
     return out;
   });
@@ -508,7 +508,7 @@
           ),
           pass: p,
         }));
-    if (selKind === 'documents')
+    if (selKind === 'files')
       return [...trees]
         .sort((a, b) => rank(a.server) - rank(b.server) || b.opened - a.opened)
         .map((t) => ({
@@ -2147,7 +2147,7 @@
                   {' '}{projects.filter((p) => matches(p.name)).length} of {projects.length} match
                 </div>
               {/if}
-              {#each rows.filter((x) => x.kind !== 'passthroughs' && x.kind !== 'documents') as r (r.key)}
+              {#each rows.filter((x) => x.kind !== 'passthroughs' && x.kind !== 'files') as r (r.key)}
                 {@const on = r.key === sel}
                 <button
                   type="button"
@@ -2206,7 +2206,7 @@
               {#if !query}
                 <div class="pinned">
                   <div class="l"></div>
-                  {#each rows.filter((x) => x.kind === 'passthroughs' || x.kind === 'documents') as r (r.key)}
+                  {#each rows.filter((x) => x.kind === 'passthroughs' || x.kind === 'files') as r (r.key)}
                     {@const on = r.key === sel}
                     {@const n = r.kind === 'passthroughs' ? passes.length : trees.length}
                     <button
@@ -2339,7 +2339,7 @@
                 )}
                 {#if openCounts(s.name)}{@render field('open', openCounts(s.name))}{/if}
                 {@render panelLog('log', sel, true)}
-              {:else if selKind === 'passthroughs' || selKind === 'documents'}
+              {:else if selKind === 'passthroughs' || selKind === 'files'}
                 <div class="f">
                   <span class="s">{selKind}</span>
                   {#if selKind === 'passthroughs' && agentRows.length}<span class="d"
@@ -2351,7 +2351,7 @@
                   <div class="l wrap">
                     {selKind === 'passthroughs'
                       ? 'No ports are open for agents. When an agent asks to open one, Nearhost asks you first.'
-                      : 'No documents are being served. When an agent writes a plan or report for you, it can ask to open it here.'}
+                      : 'No files are being served. When an agent writes a plan or makes an image for you, it can ask to open it here.'}
                   </div>
                 {/if}
                 {#each agentRows as r, i (r.id)}
@@ -2831,7 +2831,7 @@
     margin-right: 0.5ch;
     overflow: hidden;
   }
-  /* The passthroughs and documents rows stay at the sidebar's foot. */
+  /* The passthroughs and files rows stay at the sidebar's foot. */
   .pinned {
     margin-top: auto;
     display: flex;

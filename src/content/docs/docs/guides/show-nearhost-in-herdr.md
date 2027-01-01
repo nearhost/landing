@@ -1,6 +1,6 @@
 ---
 title: Show Nearhost in Herdr
-description: Install Nearhost's panel for the Herdr desktop app, to see your servers, projects, documents and log beside your terminals, and answer agents' requests from there.
+description: Install Nearhost's panel for the Herdr desktop app, to see your servers, projects, files and log beside your terminals, and answer agents' requests from there.
 sidebar:
   order: 15
 ---
@@ -11,10 +11,10 @@ sidebar:
 
 ## What it shows
 
-- **Requests waiting for you.** When an agent asks Nearhost for a passthrough, a document or a new project, a card at the top says what it asks, and **Answer** opens [Nearhost's page](/docs/coding-agents/prompts-and-always-allow/) to reply. Herdr also shows a notification and plays its attention sound.
+- **Requests waiting for you.** When an agent asks Nearhost for a passthrough, to show a document or media, or for a new project, a card at the top says what it asks, and **Answer** opens [Nearhost's page](/docs/coding-agents/prompts-and-always-allow/) to reply. Herdr also shows a notification and plays its attention sound.
 - **The core.** The proxy's ports, the page's address, whether Nearhost manages the hosts file, and which version runs. When a newer release is out, clicking the version row runs `nearhost update` in a new tab.
 - **Servers and projects.** Each with its state. Hover a row to connect or disconnect a server, or to start or stop a project, and click a project's address to open it. A project in trouble shows Nearhost's message under it.
-- **Documents.** The [documents agents have opened](/docs/coding-agents/documents/) through Nearhost, newest first.
+- **Files.** What agents have shown you through Nearhost, newest first: folders of [documents](/docs/coding-agents/documents/), and sets of [images, video and audio](/docs/coding-agents/media/) with how many files each has. Click a row to open it in your browser. Before Nearhost 0.24.0 this was Documents.
 - **The log.** Docked at the bottom like a terminal: the five newest events, with warnings and errors counted in its header. Click the header to open it to half the panel, where lines wrap and you can show only problems or only what agents did.
 
 When Nearhost isn't running, the panel says so and offers to start it with `nearhost -d`, or to open the terminal interface in a tab.
@@ -56,7 +56,7 @@ The panel is a [paired device](/docs/other-devices/pairing/#pair-the-herdr-panel
 
 With a local core and a paired one, the header shows **This Mac** (**This computer** on Linux and Windows) and the other machine's name. The panel remembers your choice. If the core you chose doesn't answer, the panel uses the other.
 
-Opening a project, the page or a document from the other machine's view signs your browser in to Nearhost on that machine as the same device, with a one-time link. You don't pair twice.
+Opening a project, the page or something in Files from the other machine's view signs your browser in to Nearhost on that machine as the same device, with a one-time link. You don't pair twice.
 
 ### Certificates
 

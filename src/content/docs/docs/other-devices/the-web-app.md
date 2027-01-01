@@ -1,6 +1,6 @@
 ---
 title: The web app
-description: Use Nearhost's web app on the machine or on a paired tablet or phone to see your projects, preview them, answer agents' requests, add projects and servers, and read documents.
+description: Use Nearhost's web app on the machine or on a paired tablet or phone to see your projects, preview them, answer agents' requests, add projects and servers, and see the documents, images, video and audio agents show you.
 sidebar:
   order: 6
 ---
@@ -17,9 +17,9 @@ On an iPhone or iPad, pair in the browser first and add it to the Home Screen af
 
 ## Finding your way
 
-On a wide screen a sidebar lists the sections: Overview, Waiting for you, Notifications, Documents and This machine. Below them, Machines lists this machine and each server, with a button to add a server. The foot says which name this device is paired as.
+On a wide screen a sidebar lists the sections: Overview, Waiting for you, Notifications, Files and This machine. Below them, Machines lists this machine and each server, with a button to add a server. The foot says which name this device is paired as.
 
-On a phone the sections are a bar at the bottom: Overview, Waiting, Alerts, Documents and Machine. Alerts is the notifications.
+On a phone the sections are a bar at the bottom: Overview, Waiting, Alerts, Files and Machine. Alerts is the notifications.
 
 The header names the machine and the connection's state: Live, Connecting…, `Can't reach <machine>` or Not paired. While it isn't live, buttons that change things are off, and a note says why and how old what you see is.
 
@@ -31,7 +31,7 @@ The overview lists your projects by the machine they run on: this machine first,
 - The open-in-browser button beside it opens the project's address in the browser.
 - The start or stop button starts a stopped project, or stops a running one.
 
-Above the projects, requests from agents and changes to projects that wait for you are listed, each with Review. The Waiting for you section lists the same, or "Nothing is waiting for you." Documents has its own section, below.
+Above the projects, requests from agents and changes to projects that wait for you are listed, each with Review. The Waiting for you section lists the same, or "Nothing is waiting for you." What agents have shown you is under [Files](#files).
 
 A server that isn't connected shows Connect, or Reconnect after it dropped or failed. Edit beside a server's name opens its settings. A server with no projects yet offers Add project on it.
 
@@ -60,7 +60,8 @@ A request that waits for you opens on its own screen. It says who asks, from whi
 
 - **Adding a project:** an agent's proposal. Review and add opens the project form, filled in from the proposal. Decline tells the agent no, with an optional reason under "Reason to tell the agent, if you decline".
 - **A passthrough:** `Open port <port>` or Decline. Where it's offered, `Always allow <agent> to open ports on <machine>` answers this one and the ones after it.
-- **A document:** Show the document or Decline. On a networked core, Show opens the document in the reader. If the document hasn't arrived a few seconds later, the page says it is in Documents, with a link there. Where it's offered, `Always allow <agent> to show documents on <machine>` does the same for documents, and opens this one too.
+- **A document:** Show the document or Decline. On a networked core, Show opens the document in the reader. If the document hasn't arrived a few seconds later, the page says it is in Files, with a link there. Where it's offered, `Always allow <agent> to show documents on <machine>` does the same for documents, and opens this one too.
+- **Images, video and audio:** Show the files, or Show the file for a single one, or Decline. The request lists the first four files, with a button for the rest. On a networked core, Show opens the page with the files. Where it's offered, `Always allow <agent> to show media on <machine>` shows these and the ones after them.
 - **A change to a project:** what its `.nearhostrc` now asks for under "Needs your approval", and the routes before and after under "What it serves after the change". Approve the change, or Decline to keep serving what was approved before.
 
 A request answered elsewhere, or one that expired, says "This request is no longer waiting".
@@ -91,11 +92,15 @@ Under "Sign in with", choose a key on the core's machine or Password. The panel 
 
 If the server doesn't take the key yet, the panel asks for the account's password, or offers "Sign in with a password once to install it". The password goes to the core's machine, which uses it once to install its key on the server. Nearhost doesn't keep it. From then on the core signs in with the key. Password needs a direct connection, so it is off for a host reached through another host.
 
-## Documents
+## Files
 
-Documents lists what agents have had Nearhost show you, by folder, newest first. Tap one to read it in the app. Open in browser opens it in the browser instead.
+Files lists what agents have shown you, newest first. It was called Documents before Nearhost 0.24.0. Bookmarks, notifications and links with the old `/documents` addresses still open the right page.
 
-The Aa button in the reader picks the document style:
+Documents are listed by folder. Tap one to read it in the app. Open in browser opens it in the browser instead.
+
+[Images, video and audio](/docs/coding-agents/media/) that an agent showed together are one entry, with a row of small pictures. Tap it to see them on one page, and tap an image or a video there to see it large.
+
+The Aa button in the document reader picks the document style:
 
 - **Paper**, the default, restyles the document for reading.
 - **Match app** restyles it in the app's colours, light or dark.
@@ -124,9 +129,9 @@ On this device holds settings kept on the device you're using:
 
 A networked core opens nothing in a browser on its own machine, unless you set `open_locally`. See [links on the core's machine](/docs/other-devices/turn-it-on/#links-on-the-cores-machine). What it would have opened shows in the app instead.
 
-The overview's Opened list holds each folder's newest document, up to five, with Open to read it in the app. It also holds every passthrough, with Open in browser. Dismiss removes a row from the list on this device. All documents goes to Documents when there are more.
+The overview's Opened list holds each folder's newest document and each set of images, video and audio, up to five in all, with Open to see it in the app. It also holds every passthrough, with Open in browser. Dismiss removes a row from the list on this device. All files goes to Files when there are more.
 
-When something is opened while the app is in front, a bar below the header says so, such as "Claude Code opened plan.md." It has Open, or Open in browser for a passthrough, and Not now. Not now hides the bar, and the row stays in the Opened list.
+When something is opened while the app is in front, a bar below the header says so, such as "Claude Code opened plan.md." or "Claude Code opened Homepage hero options, 6 files." It has Open, or Open in browser for a passthrough, and Not now. Not now hides the bar, and the row stays in the Opened list.
 
 ## Offline
 

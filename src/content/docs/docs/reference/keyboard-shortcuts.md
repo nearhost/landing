@@ -11,17 +11,17 @@ Anything you can do with a key you can also do with a click.
 
 ## Mouse
 
-| Action               | Effect                                                                                                                                                                                                                                                                                             |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Click a key          | Runs it, as pressing it would. That works for any key shown in a footer, a box or the `?` help. In a pair such as `↑↓`, each key can be clicked on its own.                                                                                                                                        |
-| Click a row          | Selects it. That works for sidebar rows, a project's routes, the passthroughs and documents rows, a server's always allowed rows, the entries of the full-screen log and every list in a form. Clicking a route, passthrough, document or always allowed row moves into those rows, as `tab` does. |
-| Click `‹` or `›`     | On the selected route of a form, changes its role, as `←` and `→` do.                                                                                                                                                                                                                              |
-| Click a text field   | Puts the cursor where you click. That includes the filter.                                                                                                                                                                                                                                         |
-| Double-click a row   | Opens it: collapses or expands a server, opens a passthrough or a document, opens a request in the full-screen log, or picks an item in a form's list. Rows that have nothing to open are just selected.                                                                                           |
-| Wheel                | Over the sidebar or a form's list, moves the selection. Over a log, scrolls it.                                                                                                                                                                                                                    |
-| Drag                 | Selects text within the panel or box where the drag starts, and copies it when you let go. A toast at the bottom right says what was copied.                                                                                                                                                       |
-| Double-click on text | Copies the word under the pointer.                                                                                                                                                                                                                                                                 |
-| Click an address     | Opens an `http` or `https` address in your browser, whether it is a link or written in a log line.                                                                                                                                                                                                 |
+| Action               | Effect                                                                                                                                                                                                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Click a key          | Runs it, as pressing it would. That works for any key shown in a footer, a box or the `?` help. In a pair such as `↑↓`, each key can be clicked on its own.                                                                                                                                |
+| Click a row          | Selects it. That works for sidebar rows, a project's routes, the passthroughs and files rows, a server's always allowed rows, the entries of the full-screen log and every list in a form. Clicking a route, passthrough, file or always allowed row moves into those rows, as `tab` does. |
+| Click `‹` or `›`     | On the selected route of a form, changes its role, as `←` and `→` do.                                                                                                                                                                                                                      |
+| Click a text field   | Puts the cursor where you click. That includes the filter.                                                                                                                                                                                                                                 |
+| Double-click a row   | Opens it: collapses or expands a server, opens a passthrough or a row of files, opens a request in the full-screen log, or picks an item in a form's list. Rows that have nothing to open are just selected.                                                                               |
+| Wheel                | Over the sidebar or a form's list, moves the selection. Over a log, scrolls it.                                                                                                                                                                                                            |
+| Drag                 | Selects text within the panel or box where the drag starts, and copies it when you let go. A toast at the bottom right says what was copied.                                                                                                                                               |
+| Double-click on text | Copies the word under the pointer.                                                                                                                                                                                                                                                         |
+| Click an address     | Opens an `http` or `https` address in your browser, whether it is a link or written in a log line.                                                                                                                                                                                         |
 
 A double-click never starts or stops a project, changes a route or saves anything, so a stray one is safe. Those happen only when you click their key, such as `enter start` in the footer. Clicking a key twice in quick succession presses it once.
 
@@ -96,20 +96,20 @@ On a project on this machine, a route is only `web` or `ignore`.
 
 On `local`, only `enter` and `tab` work.
 
-## Passthroughs and documents
+## Passthroughs and files
 
-The `passthroughs` and `documents` rows sit at the bottom of the sidebar. Select one, then press `tab` to move into its rows.
+The `passthroughs` and `files` rows sit at the bottom of the sidebar. Select one, then press `tab` to move into its rows.
 
-| Key          | Action                                                                 |
-| ------------ | ---------------------------------------------------------------------- |
-| `↑`, `↓`     | Choose a row. `k` and `j` too.                                         |
-| `o`          | Open the passthrough's address, or the document, in your browser.      |
-| `enter`      | Open the selected document. Documents only.                            |
-| `y`          | Copy the passthrough's address. Passthroughs only.                     |
-| `x`          | Close the passthrough, or stop serving the document after you confirm. |
-| `tab`, `esc` | Done.                                                                  |
+| Key          | Action                                                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `↑`, `↓`     | Choose a row. `k` and `j` too.                                                                                               |
+| `o`          | Open the passthrough's address, the folder's newest document, or the page with the images, video and audio, in your browser. |
+| `enter`      | The same as `o`. Files only.                                                                                                 |
+| `y`          | Copy the passthrough's address. Passthroughs only.                                                                           |
+| `x`          | Close the passthrough, or stop serving the files after you confirm.                                                          |
+| `tab`, `esc` | Done.                                                                                                                        |
 
-See [Browser previews](/docs/coding-agents/browser-previews/#see-what-is-open) and [Documents](/docs/coding-agents/documents/#when-a-served-folder-goes-away).
+See [Browser previews](/docs/coding-agents/browser-previews/#see-what-is-open), [Documents](/docs/coding-agents/documents/#when-a-served-folder-goes-away) and [Images, video and audio](/docs/coding-agents/media/#stop-showing-them).
 
 ## Full-screen log
 
@@ -136,18 +136,18 @@ See [The request log](/docs/concepts/the-request-log/).
 
 `esc` goes back a step, and from the first step closes the form. The footer of each step lists its keys.
 
-| Where         | Keys                                                                                                               |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Lists         | `↑`, `↓` to choose, `enter` to pick.                                                                               |
-| Path          | `tab` or `→` accepts the suggestion, `↑`, `↓` choose a match, `enter` uses the path as typed, `ctrl+r` reconnects. |
-| Presets       | `space` ticks or unticks, `enter` goes on.                                                                         |
-| Routes        | `space` serves or ignores a port, `←`, `→` change its role, `h` edits a web route's hosts.                         |
-| Name          | `tab` moves between name and alias.                                                                                |
-| Server check  | `r` checks again after a failure.                                                                                  |
-| Confirm       | `enter` adds or saves. The last step lists anything that needs approval, which `enter` approves.                   |
-| Review        | `y` approves, `n` declines, `esc` leaves it for later.                                                             |
-| Remove        | `y` removes, `n` or `esc` keeps.                                                                                   |
-| Agent request | `y` allows, `A` always allows when offered, `n` or `esc` refuses.                                                  |
+| Where         | Keys                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Lists         | `↑`, `↓` to choose, `enter` to pick.                                                                                           |
+| Path          | `tab` or `→` accepts the suggestion, `↑`, `↓` choose a match, `enter` uses the path as typed, `ctrl+r` reconnects.             |
+| Presets       | `space` ticks or unticks, `enter` goes on.                                                                                     |
+| Routes        | `space` serves or ignores a port, `←`, `→` change its role, `h` edits a web route's hosts.                                     |
+| Name          | `tab` moves between name and alias.                                                                                            |
+| Server check  | `r` checks again after a failure.                                                                                              |
+| Confirm       | `enter` adds or saves. The last step lists anything that needs approval, which `enter` approves.                               |
+| Review        | `y` approves, `n` declines, `esc` leaves it for later.                                                                         |
+| Remove        | `y` removes, `n` or `esc` keeps.                                                                                               |
+| Agent request | `y` allows, `A` always allows when offered, `n` or `esc` refuses. When it lists files, `m` shows them all and `↑`, `↓` scroll. |
 
 ## Welcome, password, quit and alert boxes
 

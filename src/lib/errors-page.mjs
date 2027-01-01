@@ -78,7 +78,7 @@ export const sections = [
   {
     label: 'Documents',
     areas: ['documents'],
-    see: '[Documents](/docs/coding-agents/documents/)',
+    see: '[Documents](/docs/coding-agents/documents/) and [Images, video and audio](/docs/coding-agents/media/)',
   },
   {
     label: 'The Herdr panel',

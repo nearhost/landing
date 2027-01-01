@@ -2,7 +2,7 @@
 title: When agents cannot reach Nearhost
 description: Fix an sshd that refuses Nearhost's socket forward, or an agent sandbox that blocks the socket.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 Three things can stop an agent reaching Nearhost: the server's sshd, the agent's own sandbox, or Nearhost having nowhere to ask you.

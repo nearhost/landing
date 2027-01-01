@@ -77,7 +77,7 @@ The core serves [Nearhost's page](/docs/concepts/tls-and-the-proxy/) at `https:/
 
 - **Status.** The servers with their health, the projects with their state and address, the open passthroughs, and the core's version and when it started.
 - **Waiting for your answer.** Each request from a coding agent has its own page, with the same choices as the interface's prompt: Yes, No, and Always allow where it applies. Each change to a project's `.nearhostrc` that needs your approval has one too, with Approve and Decline. The first answer wins, whether it comes from the page or the interface.
-- **Documents** that agents have shown.
+- **Files.** The [documents](/docs/coding-agents/documents/) and the [images, video and audio](/docs/coding-agents/media/) that agents have shown.
 
 The page shows its project list and approvals only to a browser that holds its cookie. `nearhost status` prints the address that sets it when you run it at a terminal, and the interface opens the page with the same kind of link. An approval link on its own, without the cookie, shows nothing and approves nothing.
 

@@ -1149,7 +1149,7 @@ The doctor could not check what an agent asked about.
 
 **Error** · status 502
 
-Nearhost could not read or show the document an agent asked to show.
+Nearhost could not read or show the document or media an agent asked to show.
 
 <h3 id="agent.document-not-there"><code>agent.document-not-there</code></h3>
 
@@ -1169,6 +1169,18 @@ Nearhost could not read the grants that let an agent's requests open without ask
 
 A passthrough of this machine's own port was asked for on a core that is not networked.
 
+<h3 id="agent.media-not-there"><code>agent.media-not-there</code></h3>
+
+**Error** · status 404
+
+The media files an agent asked to show are not there.
+
+<h3 id="agent.media-too-many"><code>agent.media-too-many</code></h3>
+
+**Error** · status 400
+
+An agent asked to show more files, or named more paths, than Nearhost takes at once.
+
 <h3 id="agent.nearhostrc-unread"><code>agent.nearhostrc-unread</code></h3>
 
 **Error** · status 422
@@ -1179,7 +1191,7 @@ Nearhost could not take a project's .nearhostrc into account when an agent asked
 
 **Error** · status 409
 
-Nearhost's page is not served, so it cannot show an agent's document.
+Nearhost's page is not served, so it cannot show an agent's document or media.
 
 <h3 id="agent.no-project"><code>agent.no-project</code></h3>
 
@@ -1223,11 +1235,23 @@ What an agent asked to show is not a document Nearhost can show.
 
 Nearhost is not connected to the agent's server.
 
+<h3 id="agent.not-media"><code>agent.not-media</code></h3>
+
+**Error** · status 400
+
+A file an agent asked to show is not an image, video or audio file Nearhost can show.
+
 <h3 id="agent.passthrough-failed"><code>agent.passthrough-failed</code></h3>
 
 **Error** · status 502
 
 A passthrough's forward could not be opened or closed.
+
+<h3 id="agent.path-unconfirmed"><code>agent.path-unconfirmed</code></h3>
+
+**Error** · status 400
+
+A document or media file an agent asked to show is there, but the system does not confirm where, so its page would say it is missing.
 
 <h3 id="agent.port-held"><code>agent.port-held</code></h3>
 
@@ -1251,7 +1275,7 @@ Nearhost could not read a project's .nearhostrc again for an agent.
 
 **Error** · status 404
 
-The proposal, passthrough or document request an agent asked about is not known; it may have ended long ago.
+The proposal, passthrough, document or media request an agent asked about is not known; it may have ended long ago.
 
 <h3 id="agent.token-revoked"><code>agent.token-revoked</code></h3>
 
@@ -1321,7 +1345,7 @@ Coding agents on a server cannot reach Nearhost.
 
 ## Documents
 
-See [Documents](/docs/coding-agents/documents/).
+See [Documents](/docs/coding-agents/documents/) and [Images, video and audio](/docs/coding-agents/media/).
 
 <h3 id="documents.changing"><code>documents.changing</code></h3>
 

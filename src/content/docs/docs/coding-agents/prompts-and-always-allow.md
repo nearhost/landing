@@ -1,11 +1,11 @@
 ---
 title: Prompts and Always allow
-description: How Nearhost asks before an agent opens a preview or a document, what Always allow covers, and how to revoke it.
+description: How Nearhost asks before an agent opens a preview or shows you a document or media, what Always allow covers, and how to revoke it.
 sidebar:
-  order: 6
+  order: 7
 ---
 
-Browser previews and documents ask you first, in the same way.
+Nearhost asks you before an agent opens a browser preview, shows a [document](/docs/coding-agents/documents/), or shows [images, video and audio](/docs/coding-agents/media/). The docs call the last of these media, as the prompts do.
 
 ## The prompt
 
@@ -13,7 +13,11 @@ Press `y` to allow it, `n` to refuse, or `A` (shift-a) for Always allow. `esc` c
 
 For the first 750 ms after a prompt opens, it ignores every key but ctrl+c and hides its keys, then shows them. A key you meant for the screen behind it, pressed as the request arrived, does nothing. The add form an agent's proposal opens waits the same way, and each prompt in a queue waits again when it opens. Lowercase `a` does nothing in a prompt.
 
-When you refuse a preview or a document, that server's requests of the same kind are held back for 30 seconds: a new one is refused at once, with no prompt, and Nearhost tells the agent when it may ask again. Its other waiting requests of that kind are dropped. A request that carries a valid Always allow token still goes through. The prompt queues with proposals and passthroughs, and Home shows the same hint as for a [proposal](/docs/coding-agents/add-a-project/).
+A prompt for media lists the first four files. Press `m` to list them all, and `↑` and `↓` to scroll when they don't fit. In a window too short to say what Always allow covers, the prompt doesn't offer it.
+
+The names and words in a prompt come from the agent, so Nearhost shows what would otherwise be hidden in them. A character that doesn't show, such as a zero-width space, appears as its code, `<U+200B>`, in names, paths, titles, captions and labels. Check what a name with a code in it is before you say yes.
+
+When you refuse a preview, that server's requests for previews are held back for 30 seconds: a new one is refused at once, with no prompt, and Nearhost tells the agent when it may ask again. Its other waiting requests for previews are dropped. Documents and media count as one kind here, so a No to either holds back both. A request that carries a valid Always allow token still goes through. The prompt queues with proposals and passthroughs, and Home shows the same hint as for a [proposal](/docs/coding-agents/add-a-project/).
 
 ## Answer from the page
 
@@ -29,21 +33,25 @@ For a proposal, it says to run `nearhost` on the laptop to review it, and gives 
 
 With no interface attached and the page off, because you gave `--web-port 0` or its port was taken, there is nowhere to ask, and Nearhost tells the agent so. See [Nearhost has no page or window to ask you in](/docs/coding-agents/troubleshooting/#nearhost-has-no-page-or-window-to-ask-you-in).
 
-On a [networked core](/docs/other-devices/), the skill prints the link at the core's network address, such as `https://nearhost.lab.example.com:6327/approve/k3f9q2`, so it opens on a paired device: open it in the web app or the browser there and answer. For a document, Show opens it in the reader. The web app also shows the request in its approvals. See [Approvals](/docs/other-devices/the-web-app/#approvals).
+On a [networked core](/docs/other-devices/), the skill prints the link at the core's network address, such as `https://nearhost.lab.example.com:6327/approve/k3f9q2`, so it opens on a paired device: open it in the web app or the browser there and answer. For a document, Show opens it in the reader, and for media it opens the page with the files. The web app also shows the request in its approvals. See [Approvals](/docs/other-devices/the-web-app/#approvals).
 
 ## Always allow
 
 Always allow covers one tool on one server, such as Claude Code on `mini`. Another server, or another tool on `mini`, still prompts. Only Claude Code is offered it. Codex documents no variable that identifies it, so Nearhost shows Codex and other agents as `An agent` and always prompts them.
 
-Previews and documents are approved separately, so revoking one leaves the other working.
+Previews, documents and media are approved separately, so revoking one leaves the others working.
 
 For documents, Always allow covers the folders you have approved, not every folder on the server. A document in a folder you approved opens without a prompt. One in any other folder prompts, and the prompt names the folder. Always allow there adds that folder to the same approval; Yes opens the document and adds nothing. Approvals saved by an earlier version name no folders, so after you update, each folder prompts once.
 
-To revoke one, press `tab` on the server's panel to reach its `always allowed` section, and `x` on a row. Nearhost asks you to confirm first. Revoking leaves open passthroughs and documents in place. They are listed under `passthroughs` and `documents` at the bottom of the sidebar, not on the server's panel.
+Nearhost keeps an approved folder by the system's own name for it. From 0.24.0, a folder on Nearhost's own machine that you approved earlier through a mapped drive letter, or under another spelling, prompts once more.
+
+For media, Always allow covers any image, video or audio file the agent lists on that server, whatever folder it is in. The prompt says so: `Always allow lets Claude Code on mini show any image, video or audio file it can read there, without asking.` It doesn't let the agent show documents, and Always allow for documents doesn't let it show media.
+
+To revoke one, press `tab` on the server's panel to reach its `always allowed` section, and `x` on a row. Nearhost asks you to confirm first. Revoking leaves open passthroughs, documents and media in place. They are listed under `passthroughs` and `files` at the bottom of the sidebar, not on the server's panel.
 
 ## What the token protects
 
-When you choose Always allow, Nearhost makes a token for that tool on that server. The skill keeps the token on the server, in `${XDG_STATE_HOME:-~/.local/state}/nearhost/tokens/<laptop id>/<requester>`, readable by your account only. For documents, the file ends in `.documents`, beside the preview token. The skill sends it with later requests, so Nearhost does not ask again. The laptop keeps only a SHA-256 hash of the token, in `grants.json` beside the install id in `~/.config/nearhost` (`%APPDATA%\nearhost` on Windows, or under `XDG_CONFIG_HOME`).
+When you choose Always allow, Nearhost makes a token for that tool on that server. The skill keeps the token on the server, in `${XDG_STATE_HOME:-~/.local/state}/nearhost/tokens/<laptop id>/<requester>`, readable by your account only. For documents the file ends in `.documents`, and for media in `.media`, beside the preview token. The skill sends it with later requests, so Nearhost does not ask again. The laptop keeps only a SHA-256 hash of the token, in `grants.json` beside the install id in `~/.config/nearhost` (`%APPDATA%\nearhost` on Windows, or under `XDG_CONFIG_HOME`).
 
 The token stops a different tool from borrowing an approval, and it stops anything from using one after you revoke it. It does not protect against anything else running as your account on the server: such a process can read the token file and use the approval. Treat Always allow as trust in everything that runs as you on that server. A wrong or revoked token gets a `401`; the skill drops it and asks again, so you are prompted.
 
@@ -53,7 +61,7 @@ If `grants.json` cannot be read, Nearhost still serves coding agents but turns p
 
 ## Turn notifications off
 
-The interface notifies the terminal it runs in when an agent asks to add a project, open a preview or show a document. To stop that, add this to the [config](/docs/reference/config/). The prompts still open in Nearhost:
+The interface notifies the terminal it runs in when an agent asks to add a project, open a preview, or show a document or media. To stop that, add this to the [config](/docs/reference/config/). The prompts still open in Nearhost:
 
 ```yaml
 notifications: false

@@ -34,13 +34,13 @@ Turn them on for each device you want to notify. If the app says "Notifications 
 
 Each device has a switch for each of these, under "From Nearhost" in Notification settings. All start on.
 
-| Switch                                    | You hear when                                                                                                                            |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Requests waiting for you                  | An agent asks to add a project, open a port or show a document, or a project's `.nearhostrc` asks for a change. These are high priority. |
-| Documents and ports opened without asking | An agent you [always allow](/docs/coding-agents/prompts-and-always-allow/) shows a document or opens a port.                             |
-| New projects                              | A project appears that you didn't save in the app or the interface, such as one from `nearhost add`.                                     |
-| Projects and servers with problems        | A project fails, or Nearhost has tried to reach a server for 2 minutes. You hear once for each problem, and once more when it is over.   |
-| New devices                               | Another device is paired with this core.                                                                                                 |
+| Switch                                           | You hear when                                                                                                                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Requests waiting for you                         | An agent asks to add a project, open a port, or show a document or media, or a project's `.nearhostrc` asks for a change. These are high priority.                  |
+| Documents, media and ports opened without asking | An agent you [always allow](/docs/coding-agents/prompts-and-always-allow/) shows a document, [images, video or audio](/docs/coding-agents/media/), or opens a port. |
+| New projects                                     | A project appears that you didn't save in the app or the interface, such as one from `nearhost add`.                                                                |
+| Projects and servers with problems               | A project fails, or Nearhost has tried to reach a server for 2 minutes. You hear once for each problem, and once more when it is over.                              |
+| New devices                                      | Another device is paired with this core.                                                                                                                            |
 
 Tap a request and its page opens, where you can answer it. Nearhost stops trying to push a request once somebody has answered it or it has expired.
 

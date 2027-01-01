@@ -49,7 +49,7 @@ The address looks like `https://nearhost.localhost:6327/d/<random>/plans/checkou
 
 Nearhost serves the plan's git repository, so images and linked documents work too. A plan in a hidden folder such as `~/.claude` opens as well, but there Nearhost serves only Markdown, HTML and web assets. See [What is served](/docs/coding-agents/documents/#what-is-served).
 
-To open a plan again later, select the `documents` row (0.16 or later) at the bottom of the sidebar, move into the rows with `tab`, and press `enter` on one. Press `x` to stop serving it and confirm. See [When a served folder goes away](/docs/coding-agents/documents/#when-a-served-folder-goes-away).
+To open a plan again later, select the `files` row (`documents` before 0.24.0) at the bottom of the sidebar, move into the rows with `tab`, and press `enter` on one. Press `x` to stop serving it and confirm. See [When a served folder goes away](/docs/coding-agents/documents/#when-a-served-folder-goes-away).
 
 ## If it doesn't work
 
