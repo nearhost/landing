@@ -68,7 +68,7 @@ Notifications in the sidebar, or Alerts in the bar on a phone, lists them newest
 
 Tap one to read all of it. **Mark all read** clears the unread dots on every device.
 
-While the app is open on a device, new ones show as a banner in the app and aren't pushed to that device. A banner goes after 8 seconds, but a high priority one stays until you close it or read it. The pages where you approve something, and the forms for a project or server, show no banners, so nothing a sender wrote can cover what you're deciding on. An alert that comes while you're on one arrives as a push.
+While the app is open on a device, new ones show as a banner in the app and aren't pushed to that device. A banner goes after 8 seconds, but a high priority one stays until you close it or read it. The pages where you approve something, and the forms for a project or server, show no banners, so nothing a sender wrote can cover what you're deciding on. An alert that comes while you're on one arrives as a push. So does every one from a [linked machine](https://nearhost.dev/pr-preview/pr-207/docs/other-devices/link-two-machines.md), whatever the app shows.
 
 ## On an iPhone or iPad
 
