@@ -59,7 +59,7 @@ Your devices stay paired with leto, and you change nothing on them. mini sends i
 
 mini's own app says "Notifications come through Nearhost on leto." If a device got notifications from mini's app before, linking turned them off there, so that nothing comes twice. On a device that doesn't have leto's app, tap **Turn on here too** in mini's.
 
-Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, the device has to resolve mini's name and trust its [certificate](/docs/other-devices/certificates/), as for leto. With `certificates: ca` on both, an iPhone or iPad can't trust the two at once, because one machine's profile replaces the other's. [Pair it](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone.
+Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, the device has to resolve mini's name and trust its [certificate](/docs/other-devices/certificates/), as for leto. [Pair it](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone.
 
 ## What the two share
 
@@ -168,7 +168,7 @@ Then, on each device:
 
 - **If it uses the app of the machine you keep,** open that app. It gets a new address for pushes, which the lost machine doesn't know. If notifications are off there, [turn them on](/docs/other-devices/notifications/#turn-them-on).
 - **If it uses the lost machine's app,** remove that app. On Android or a computer, also delete the site data for the lost machine's address in the browser's settings. Then [pair the device](/docs/other-devices/pairing/) with the machine you keep, and turn notifications on there.
-- **If you installed the lost machine's certificate on it,** for `certificates: ca`, remove that. Whoever has the machine [has its key](/docs/concepts/tls-and-the-proxy/#where-its-key-is-kept) and can sign for any site. On an iPhone or iPad, remove the profile under Settings → General → VPN & Device Management. Elsewhere, delete it from the certificate store you added it to.
+- **If you installed the lost machine's certificate on it,** for `certificates: ca`, remove that. Whoever has the machine [has its key](/docs/concepts/tls-and-the-proxy/#where-its-key-is-kept) and can sign for any site. On an iPhone or iPad, remove the profile under Settings → General → VPN & Device Management. It is called "Nearhost on leto" if you lost leto, or "Nearhost: Nearhost Local CA" if you installed it before 0.25.0. Elsewhere, delete it from the certificate store you added it to.
 
 Check the machine you keep for that certificate too. Linking doesn't add it, and `nearhost untrust` removes only the machine's own. Both are called "Nearhost Local CA": the one to keep has the fingerprint that `nearhost pair` prints there.
 
