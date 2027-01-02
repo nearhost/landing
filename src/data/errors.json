@@ -826,7 +826,7 @@
       "code": "pair.too-many-tries",
       "level": "error",
       "status": 429,
-      "summary": "A device made too many wrong attempts to pair or sign in, so it must wait."
+      "summary": "A device or another core made too many wrong attempts to pair, sign in or link, so it must wait."
     },
     {
       "code": "pair.needed",
@@ -1263,6 +1263,12 @@
       "summary": "The request is about one device's notifications, so only a paired device can make it, for itself."
     },
     {
+      "code": "notify.through-link",
+      "level": "error",
+      "status": 409,
+      "summary": "This core joined another, so a device's notifications come through that one unless its user asks for them from this one too."
+    },
+    {
       "code": "notify.token-exists",
       "level": "error",
       "status": 409,
@@ -1311,6 +1317,113 @@
       "level": "error",
       "status": 500,
       "summary": "nearhost notify could not read ~/.nearhost, where the sockets it sends to are."
+    },
+    {
+      "code": "link.exists",
+      "level": "error",
+      "status": 409,
+      "summary": "This core, or the other one, is already linked, and a core links to one other.",
+      "steps": [
+        {
+          "text": "End the link that is there, on the machine that has it:",
+          "command": "nearhost unlink"
+        }
+      ]
+    },
+    {
+      "code": "link.none",
+      "level": "error",
+      "status": 404,
+      "summary": "The request is about the link to another core, and this core has none.",
+      "steps": [{ "text": "Link this core with another:", "command": "nearhost link" }]
+    },
+    {
+      "code": "link.code-invalid",
+      "level": "error",
+      "status": 400,
+      "summary": "The link code is wrong, has been used or has expired.",
+      "steps": [{ "text": "Get a new link on the other machine:", "command": "nearhost link" }]
+    },
+    {
+      "code": "link.unreachable",
+      "level": "error",
+      "status": 502,
+      "summary": "Nearhost could not reach the other core over https."
+    },
+    {
+      "code": "link.certificate",
+      "level": "error",
+      "status": 502,
+      "summary": "Nearhost could not verify the other core's certificate, so it sent nothing to it."
+    },
+    {
+      "code": "link.refused",
+      "level": "error",
+      "status": 502,
+      "summary": "The other core refused a call, or answered something Nearhost could not use."
+    },
+    {
+      "code": "link.same-core",
+      "level": "error",
+      "status": 409,
+      "summary": "The two cores to link are one and the same."
+    },
+    {
+      "code": "link.file",
+      "level": "error",
+      "status": 500,
+      "summary": "Nearhost could not read or understand link.json, which holds the link to another core, so it left the file as it is.",
+      "steps": [
+        { "text": "End the link, then link the two cores again:", "command": "nearhost unlink" }
+      ]
+    },
+    {
+      "code": "link.other-token",
+      "level": "error",
+      "status": 409,
+      "summary": "A token that sends notifications was made on the other core, which alone can remove it."
+    },
+    {
+      "code": "link.no-device",
+      "level": "error",
+      "status": 404,
+      "summary": "The other core asked this one to push to an address that no device here takes pushes at, so it was not called."
+    },
+    {
+      "code": "link.not-linked",
+      "level": "error",
+      "status": 401,
+      "summary": "A core that calls another for the link between them is not the one that is linked with it, as the link was ended there."
+    },
+    {
+      "code": "link.other-left",
+      "level": "info",
+      "summary": "The other core said that it was stopped or is restarting, so it does not answer."
+    },
+    {
+      "code": "link.behind",
+      "level": "warning",
+      "summary": "The other core answers, but this one has not taken all that it shares for over a minute."
+    },
+    {
+      "code": "link.too-much",
+      "level": "error",
+      "status": 500,
+      "summary": "What a core shares with the one it is linked with is more than fits in one answer, even without notifications."
+    },
+    {
+      "code": "link.keys-differ",
+      "level": "error",
+      "status": 409,
+      "summary": "The two linked cores have different push keys, so neither can push to the other's devices.",
+      "steps": [
+        { "text": "End the link, then link the two cores again:", "command": "nearhost unlink" }
+      ]
+    },
+    {
+      "code": "link.clocks-differ",
+      "level": "warning",
+      "summary": "The clocks of the two linked cores are over a minute apart, so an older notification can replace a newer one."
     },
     {
       "code": "doctor.not-checked",

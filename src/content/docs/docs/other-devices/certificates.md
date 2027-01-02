@@ -75,7 +75,7 @@ local CA (install the profile on each device from http://192.168.1.20/profile.mo
 ### On an iPhone or iPad
 
 1. Run `nearhost pair` on the core's machine. It prints the profile address on the machine's main network address first, with a QR code. On the device, scan the QR code in the Camera app, or open `http://192.168.1.20/profile.mobileconfig` in Safari.
-2. Allow the download when it asks. The profile is called "Nearhost: Nearhost Local CA".
+2. Allow the download when it asks. The profile is called "Nearhost on leto", with your machine's name. Before Nearhost 0.25.0 it was "Nearhost: Nearhost Local CA". An old one stays beside the new one until you remove it.
 3. Open Settings. Tap "Profile Downloaded", or find it under General → VPN & Device Management. Tap More Details and check that the SHA-256 fingerprint matches the one `nearhost pair` printed. If it doesn't, don't install the profile.
 4. Install the profile. Enter your passcode if asked.
 5. Turn on trust for it. Go to Settings → General → About → Certificate Trust Settings and switch on "Nearhost Local CA".

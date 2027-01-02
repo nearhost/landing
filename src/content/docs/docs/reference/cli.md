@@ -16,6 +16,8 @@ nearhost daemon                the background Nearhost, run in the foreground; w
 nearhost pair                  Pair a device, such as an iPad, with this Nearhost
 nearhost devices               List the devices paired with this Nearhost
 nearhost devices revoke <name> Unpair a device
+nearhost link [link]           Link this Nearhost with the one on another machine
+nearhost unlink                End the link with the Nearhost on another machine
 nearhost network token         Save the DNS provider's API token for the network's certificate
 nearhost network firewall      Let other devices reach Nearhost through Windows Firewall
 nearhost notify <title> [body] send a notification to your devices
@@ -108,6 +110,8 @@ These are the exit statuses a script can rely on:
 | `nearhost up`               | 1      | Nothing can be served once every project has tried to start.                                                               |
 | `nearhost notify`           | 0      | A Nearhost listed the notification, pushed or not.                                                                         |
 |                             | 1      | No Nearhost took it, or with `--require-push`, nothing was pushed.                                                         |
+| `nearhost link`             | 1      | The link expired before the other machine used it, or the two could not be linked.                                         |
+|                             | 130    | Ctrl-C interrupted it while it waited for the other machine.                                                               |
 | `nearhost add`              | 130    | Ctrl-C or another stop signal interrupted it, and nothing was added.                                                       |
 | `nearhost untrust`          | not 0  | While trust remains: a system or browser store still trusts the CA, or could not be reached.                               |
 | `nearhost doctor`           | 1      | A check failed, or a project has an error. Warnings leave it at 0.                                                         |
@@ -255,7 +259,7 @@ Stops the running Nearhost, whoever started it, and waits until it has stopped s
 Stopped.
 ```
 
-With nothing running it prints `Nearhost is not running.` and exits 0. It waits up to 35 seconds, then fails with `Error: Nearhost has not stopped after 35s.` and the path of the core log, which says why. A service does not start the core again after a stop, because the stop is a clean exit: the core stays stopped until you start it with `nearhost` or `nearhost -d`, or log in again.
+With nothing running it prints `Nearhost is not running.` and exits 0. It waits up to 35 seconds, then fails with `Error: Nearhost has not stopped after 35s.` and the path of the core log, which says why. A service does not start the core again after a stop, because the stop is a clean exit: the core stays stopped until you start it with `nearhost` or `nearhost -d`, or log in again. A [linked machine](/docs/other-devices/link-two-machines/#when-one-is-down) is told that you stopped it, and sends no alert.
 
 ## nearhost status
 
@@ -279,6 +283,8 @@ Page: https://nearhost.localhost:6327
 The `Waiting for your answer` list is left out when nothing waits. With no project served, a note says `No projects are being served.`, with `nearhost add <path>` as the step to add one.
 
 With networked mode on, a `Network:` line follows the page: `Network: <url> (Let's Encrypt)` or `Network: <url> (local CA)`, with ` (warning: <problem>)` added when something is wrong, or `Network: off (<problem>)` when the core does not serve the network. The project table gets a `NETWORK` column with each project's name on the network. See [Turn on networked mode](/docs/other-devices/turn-it-on/#check-that-it-works).
+
+On a linked machine, a `Link:` line comes last, such as `Link: leto (answered 12 seconds ago, notifications in step)`. It ends with `; the watch is off` inside the parentheses when you turned the alerts off. With `--json`, `link` holds the same. See [Check the link](/docs/other-devices/link-two-machines/#check-the-link).
 
 Notes go to stderr, so they stay out of a pipe. When a newer release is out, one says `Note: Nearhost <version> is available.`, with the command to update, or, when this copy is already that release, `Note: This copy is <version>; restart Nearhost to run it.`, with the commands to stop and start it. A Nearhost started by `nearhost up` with project names gets `Note: Nearhost serves the projects it was started with and does not reload the config.`
 
@@ -346,7 +352,7 @@ It prints notes to stderr first, when there are any: about a copy under an nvm o
 
 ### nearhost service uninstall
 
-Stops the Nearhost that the service started, and removes the service. A Nearhost started any other way is left running.
+Stops the Nearhost that the service started, and removes the service. A Nearhost started any other way is left running. On a [linked machine](/docs/other-devices/link-two-machines/#when-one-is-down), run `nearhost stop` first, or the other machine alerts you after 10 minutes.
 
 | It prints                                                                                                | When                                                           |
 | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -431,6 +437,23 @@ Ada's iPad  2026-12-01  just now    192.168.1.40
 
 With no Nearhost running, it edits the list of devices directly. An unknown name exits 1 with `No paired device is called "<name>".` ([`devices.unknown`](/docs/reference/errors/#devices.unknown)). See [List and revoke devices](/docs/other-devices/pairing/#list-and-revoke-devices).
 
+## nearhost link
+
+Links the running Nearhost with the one on another machine, so that either can notify the same devices. Both need [networked mode](/docs/other-devices/turn-it-on/). From Nearhost 0.25.0. [Link two machines](/docs/other-devices/link-two-machines/) has the steps and what the two share.
+
+- `nearhost link` prints a link for the other machine, and waits until it is used. The link works once and expires after 10 minutes. Run this on the machine whose app your devices use.
+- `nearhost link '<link>'` joins the machine that printed the link. Keep the quotes, or a shell may drop what follows the `#`.
+
+| Flag            | Effect                                                                                                                                                                 |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--watch=false` | On a linked machine, stop sending an alert when it can't reach the other one. `--watch=true` starts again. It applies to the machine you run it on, and takes no link. |
+
+A machine links with one other. With a link already there, it exits 1 with [`link.exists`](/docs/reference/errors/#link.exists). With networked mode off, it exits 1 with [`network.off`](/docs/reference/errors/#network.off).
+
+## nearhost unlink
+
+Ends the link on both machines. Each then notifies only the devices that use its own app, and those of the machine you run it on get notifications again once its app is next opened on them. What it prints depends on which machine joined. If the other machine can't be reached, it warns with [`link.unreachable`](/docs/reference/errors/#link.unreachable) and exits 0: run `nearhost unlink` there too. With no link, it exits 1 with [`link.none`](/docs/reference/errors/#link.none). See [Unlink them](/docs/other-devices/link-two-machines/#unlink-them).
+
 ## nearhost network
 
 `nearhost network` groups the commands that set up networked mode. With no subcommand, it prints its help and exits 0. The `network:` section itself is in [config.yaml](/docs/reference/config/#the-network-section).
@@ -488,6 +511,8 @@ Without a second argument, the body is what you pipe or redirect in. Piped input
 
 It sends to a Nearhost this machine can reach on a socket in `~/.nearhost`: its own, or one connected to it over SSH. One that can push comes first, and its own comes first among those. If that one can't push, it tries the next, with the same ID. `NEARHOST_SOCKET` names the only one to use.
 
+When this machine's own Nearhost doesn't answer, it tries the [linked machine](/docs/other-devices/link-two-machines/#scripts-on-the-machine-that-is-down) last, unless `NEARHOST_SOCKET` is set. From Nearhost 0.25.0.
+
 It exits 0 once a Nearhost has listed the notification. If nothing was pushed, it warns with the reason ([`notify.not-pushed`](/docs/reference/errors/#notify.not-pushed)), except for a `low` one. With `--require-push` that is an error ([`notify.push-required`](/docs/reference/errors/#notify.push-required)). At a terminal it says how many devices it went to. Elsewhere it prints nothing when it works, so cron sends no mail.
 
 ### nearhost notify token
@@ -496,7 +521,7 @@ Manages the tokens that let a script or an app elsewhere on your network send no
 
 - `nearhost notify token add <name>` makes a token and prints it, alone, on stdout, so `TOKEN=$(nearhost notify token add ci)` holds it. A note on stderr says to keep it, because it isn't shown again ([`notify.token-made`](/docs/reference/errors/#notify.token-made)). The name is up to 32 letters, digits, dots, underscores or hyphens, and shows with the notifications it sends.
 - `nearhost notify token list` lists each token's name, when it was made and when it was last used.
-- `nearhost notify token remove <name>` ends a token. It is refused from then on.
+- `nearhost notify token remove <name>` ends a token. It is refused from then on. A token made on a linked machine has to be removed there ([`link.other-token`](/docs/reference/errors/#link.other-token)).
 
 See [Over HTTPS, with a token](/docs/guides/send-notifications/#over-https-with-a-token).
 
@@ -702,8 +727,12 @@ Each line prints as soon as its check finishes, so a slow server does not hold b
 | `Network page`                     | Whether the core serves its page, which devices pair on. It fails when the core runs with `--web-port 0`. ([`network.no-page`](/docs/reference/errors/#network.no-page))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `Network certificate`              | Where the page's certificate comes from: `Let's Encrypt, expires YYYY-MM-DD`, or `local CA (install the profile on each device from http://<address>/profile.mobileconfig)`. It fails when the core cannot read or load the certificate. ([`network.cert`](/docs/reference/errors/#network.cert))                                                                                                                                                                                                                                                                                                                                                        |
 | `Network firewall`                 | On Windows, whether the firewall rule is in place. The fix is to run `nearhost network firewall` in a terminal. ([`network.firewall`](/docs/reference/errors/#network.firewall))                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `Link`                             | Only on a [linked machine](/docs/other-devices/link-two-machines/): whether the other one answers and the two have the same notifications. It warns when this machine's calls fail, or when it has been out of step for over a minute, with the reason. A machine that said it was stopped or is restarting is a note, and so is a link that can't be checked because Nearhost isn't running here.                                                                                                                                                                                                                                                       |
+| `Link push keys`                   | Only shown when the two linked machines have different push keys, so neither can push to the other's devices. It fails. The fix is `nearhost unlink`, then to link them again. ([`link.keys-differ`](/docs/reference/errors/#link.keys-differ))                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `Link clocks`                      | Only shown when the clocks of the two linked machines are over a minute apart. It warns, because an older notification can then replace a newer one. ([`link.clocks-differ`](/docs/reference/errors/#link.clocks-differ))                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `Link file`                        | Only shown when Nearhost cannot use `link.json`. It fails. Repair the file, or run `nearhost unlink` and link the two again. ([`link.file`](/docs/reference/errors/#link.file))                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `Push to <device>`                 | Only for a device with [notifications](/docs/other-devices/notifications/) on, or whose subscription ended: when its app last confirmed them, and when a push service last accepted a push. It warns when the latest push failed. ([`notify.push-failed`](/docs/reference/errors/#notify.push-failed))                                                                                                                                                                                                                                                                                                                                                   |
-| `Push`                             | Only shown when a device has notifications on and networked mode is off, so none is pushed to it ([`notify.push-off`](/docs/reference/errors/#notify.push-off)), or when pushes could not be checked. It warns.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `Push`                             | Only shown when a device has notifications on and networked mode is off, so none is pushed to it ([`notify.push-off`](/docs/reference/errors/#notify.push-off)), or when pushes could not be checked. It warns. It is also shown on a machine that joined another with `nearhost link`, where it passes with `notifications from this machine go through the app from <machine>`.                                                                                                                                                                                                                                                                        |
 | `Push file`                        | Only shown when Nearhost cannot use `push.json`. It fails. Repair the file, or delete it: every device then has to turn notifications on again. ([`notify.push-file`](/docs/reference/errors/#notify.push-file))                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `Token file`                       | Only shown when Nearhost cannot use `notify-tokens.json`. It fails, and no sender's token works. Repair the file, or delete it and make each sender a new token. ([`notify.token-file`](/docs/reference/errors/#notify.token-file))                                                                                                                                                                                                                                                                                                                                                                                                                      |
 

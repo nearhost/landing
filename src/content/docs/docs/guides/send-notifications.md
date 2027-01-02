@@ -46,6 +46,8 @@ Nearhost pushes that `low` one, because it pushed the alert before it. A key doe
 
 The command also works on a server that has `nearhost` installed and no core of its own: it sends to the Nearhost connected to that server over SSH. The [CLI reference](/docs/reference/cli/#nearhost-notify) says which it picks when there are several.
 
+If the machine is [linked with another](/docs/other-devices/link-two-machines/#scripts-on-the-machine-that-is-down), the command still works while the machine's own Nearhost isn't running. It sends through the other one.
+
 ### Have a fallback
 
 `nearhost notify` exits 0 once a Nearhost has listed the notification, even if it reached no device. Add `--require-push` when your script has another way to reach you:
@@ -134,7 +136,7 @@ The body and the answer are the same as on the socket, so check `delivered` here
 - With `certificates: ca`, the default, the sender has to trust Nearhost's local CA. Copy `root.crt` to it from [the folder on the core's machine](/docs/guides/container-callbacks/#trusting-the-local-ca), and name it with `--cacert`, as above. Copy only that file: the CA's private key is beside it.
 - With `certificates: acme`, leave `--cacert` out. A sender that can't be given a CA file needs this setting, which gets [Let's Encrypt certificates](/docs/other-devices/certificates/#acme-lets-encrypt).
 
-`nearhost notify token list` shows when each token was last used, and `nearhost notify token remove ci` ends one.
+`nearhost notify token list` shows when each token was last used, and `nearhost notify token remove ci` ends one. On [linked machines](/docs/other-devices/link-two-machines/) a token works at either address. List it and remove it on the machine that made it. With `certificates: ca`, each address needs its own machine's `root.crt`.
 
 ## From a tool that sends to ntfy
 
