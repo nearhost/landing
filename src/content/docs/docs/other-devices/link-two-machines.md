@@ -59,7 +59,7 @@ Your devices stay paired with leto, and you change nothing on them. mini sends i
 
 mini's own app says "Notifications come through Nearhost on leto." If a device got notifications from mini's app before, linking turned them off there, so that nothing comes twice. On a device that doesn't have leto's app, tap **Turn on here too** in mini's.
 
-Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, the device has to resolve mini's name and trust its [certificate](/docs/other-devices/certificates/), as for leto. [Pair it](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone.
+Tap a notification about something in mini's Nearhost, such as a request or a failed project, and it opens at mini's own address. A device that isn't paired with mini sees the pairing page there. To open these, the device has to resolve mini's name and trust its [certificate](/docs/other-devices/certificates/), as for leto. [Pair it](/docs/other-devices/pairing/) with mini too, and leave **Turn on here too** alone. On an iPhone or iPad, pair it in Safari: the tap opens mini there, and Safari [doesn't share its pairing](/docs/other-devices/pairing/#on-an-iphone-or-ipad) with an app on the Home Screen.
 
 ## What the two share
 
@@ -154,7 +154,7 @@ Unlinked from mini. This machine's devices get notifications again once its app 
 
 So run it on mini if you can: the devices that use leto's app then go on getting leto's. If you run it on leto, open leto's app once on each of them. Either way, mini's reach only the devices that have notifications on in mini's own app.
 
-Each machine then lists only its own notifications. If the other one can't be reached, the command warns you: run `nearhost unlink` there too.
+Each machine then lists only its own notifications. If the other one can't be reached, the command warns you: run `nearhost unlink` there too once it is back. Until you do, it keeps its half of the link, and its alerts may reach nobody.
 
 ## If you lose one of the machines
 
